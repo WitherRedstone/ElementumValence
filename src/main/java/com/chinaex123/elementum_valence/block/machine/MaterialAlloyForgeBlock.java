@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.block.machine;
 
+import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.blockentity.machine.MaterialAlloyForgeBlockEntity;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -58,7 +59,7 @@ public class MaterialAlloyForgeBlock extends BaseEntityBlock {
     public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide()
                 ? null
-                : createTickerHelper(type, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), MaterialAlloyForgeBlockEntity::tick);
+                : createTickerHelper(type, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), AbstractMachineBlockEntity::serverTick);
     }
 
     @Override

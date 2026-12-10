@@ -243,6 +243,7 @@
   "container.elementum_valence.material_alloy_forge": "物质合金炉",
   "jei.category.elementum_valence.material_alloy_forge": "物质合金炉",
   "jei.elementum_valence.material_alloy_forge.energy": "所需能量：%s FE（%s FE/t）",
+  "jei.elementum_valence.energy.tooltip": "所需能量：%s FE（%s FE/t）",
   "jei.elementum_valence.category.smelting": "熔炉加工",
   "gui.elementum_valence.recipe_time": "配方时间：%s",
   "gui.elementum_valence.energy": "能量：%s / %s FE",

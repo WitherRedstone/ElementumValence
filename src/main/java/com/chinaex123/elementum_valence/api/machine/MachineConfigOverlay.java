@@ -1,12 +1,11 @@
-package com.chinaex123.elementum_valence.client.machine;
+package com.chinaex123.elementum_valence.api.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.client.menu.MaterialAlloyForgeMenu;
-import com.chinaex123.elementum_valence.util.machine.IOMode;
-import com.chinaex123.elementum_valence.util.machine.IOType;
 import com.chinaex123.elementum_valence.network.SetMachineConfigPagePayload;
 import com.chinaex123.elementum_valence.network.SetMachineIOModePayload;
 import com.chinaex123.elementum_valence.network.ToggleAutoEjectPayload;
+import com.chinaex123.elementum_valence.util.machine.IOMode;
+import com.chinaex123.elementum_valence.util.machine.IOType;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -20,6 +19,9 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import java.util.List;
 
+/**
+ * 机器配置窗口：显示机器支持的 IO 类型页签、六面 IO 模式按钮与自动输出开关。
+ */
 public class MachineConfigOverlay {
     private static final Identifier GUI_TEXTURE = ElementumValence.id("textures/gui/config/config_gui.png");
     private static final Identifier TAB_TEXTURE = ElementumValence.id("textures/gui/config/config_tab.png");
@@ -69,7 +71,7 @@ public class MachineConfigOverlay {
     private int windowX = 10;
     private int windowY = 8;
     private int page;
-    private IOType selectedType = IOType.ITEM;
+    private IOType selectedType = IOType.ENERGY;
 
     public boolean isOpen() {
         return this.open;
@@ -84,27 +86,27 @@ public class MachineConfigOverlay {
         return mouseX >= x && mouseX < x + WINDOW_WIDTH && mouseY >= y && mouseY < y + WINDOW_HEIGHT;
     }
 
-    public void open(MaterialAlloyForgeMenu menu) {
+    public void open(AbstractMachineMenu menu) {
         this.open = true;
         this.dragging = false;
         this.page = 0;
-        this.selectedType = IOType.ITEM;
+        this.selectedType = menu.getSupportedTypes().get(0);
         this.windowX = (GUI_WIDTH - WINDOW_WIDTH) / 2;
         this.windowY = 8;
         this.sendPage(menu, 0);
     }
 
-    public void close(MaterialAlloyForgeMenu menu) {
+    public void close(AbstractMachineMenu menu) {
         this.open = false;
         this.dragging = false;
         this.sendPage(menu, -1);
     }
 
-    private void sendPage(MaterialAlloyForgeMenu menu, int page) {
+    private void sendPage(AbstractMachineMenu menu, int page) {
         ClientPacketDistributor.sendToServer(new SetMachineConfigPagePayload(menu.getBlockPos(), page));
     }
 
-    public void render(GuiGraphicsExtractor graphics, MaterialAlloyForgeMenu menu, int leftPos, int topPos,
+    public void render(GuiGraphicsExtractor graphics, AbstractMachineMenu menu, int leftPos, int topPos,
                        int mouseX, int mouseY) {
         if (!this.open) {
             return;
@@ -125,14 +127,14 @@ public class MachineConfigOverlay {
         this.renderDirectionButtons(graphics, menu, x, y, mouseX, mouseY);
     }
 
-    private void renderTabs(GuiGraphicsExtractor graphics, MaterialAlloyForgeMenu menu, int x, int y, int mouseX, int mouseY) {
-        IOType[] types = IOType.values();
-        for (int i = 0; i < types.length; i++) {
+    private void renderTabs(GuiGraphicsExtractor graphics, AbstractMachineMenu menu, int x, int y, int mouseX, int mouseY) {
+        List<IOType> types = menu.getSupportedTypes();
+        for (int i = 0; i < types.size(); i++) {
             int tabY = y + TITLE_HEIGHT + 4 + i * (TAB_SIZE + 2);
             boolean selected = this.page == i;
             Identifier texture = selected ? TAB_SELECTED_TEXTURE : TAB_TEXTURE;
             graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x + TAB_X, tabY, 0.0F, 0.0F, TAB_SIZE, TAB_SIZE, TAB_SIZE, TAB_SIZE);
-            Component label = this.tabLabel(i);
+            Component label = this.tabLabel(types.get(i));
             int labelX = x + TAB_X + (TAB_SIZE - Minecraft.getInstance().font.width(label)) / 2;
             int labelY = tabY + (TAB_SIZE - Minecraft.getInstance().font.lineHeight) / 2 + 1;
             graphics.text(Minecraft.getInstance().font, label, labelX, labelY, TEXT_LIGHT, false);
@@ -150,7 +152,7 @@ public class MachineConfigOverlay {
                 closeX, closeY, 0.0F, 0.0F, CLOSE_SIZE, CLOSE_SIZE, CLOSE_SIZE, CLOSE_SIZE);
     }
 
-    private void renderPopupButton(GuiGraphicsExtractor graphics, MaterialAlloyForgeMenu menu, int x, int y,
+    private void renderPopupButton(GuiGraphicsExtractor graphics, AbstractMachineMenu menu, int x, int y,
                                    int mouseX, int mouseY) {
         int popupX = x + POPUP_X;
         int popupY = y + POPUP_Y;
@@ -166,7 +168,7 @@ public class MachineConfigOverlay {
         }
     }
 
-    private void renderDirectionButtons(GuiGraphicsExtractor graphics, MaterialAlloyForgeMenu menu, int x, int y,
+    private void renderDirectionButtons(GuiGraphicsExtractor graphics, AbstractMachineMenu menu, int x, int y,
                                         int mouseX, int mouseY) {
         for (int i = 0; i < 6; i++) {
             int bx = DIRECTION_BUTTON[i][0];
@@ -196,7 +198,7 @@ public class MachineConfigOverlay {
         }
     }
 
-    private Direction directionAt(MaterialAlloyForgeMenu menu, int index) {
+    private Direction directionAt(AbstractMachineMenu menu, int index) {
         Direction front = menu.getFacing();
         return switch (index) {
             case 0 -> Direction.UP;
@@ -219,16 +221,16 @@ public class MachineConfigOverlay {
         };
     }
 
-    private Component tabLabel(int index) {
-        return switch (index) {
-            case 0 -> Component.translatable("gui.elementum_valence.config.item");
-            case 1 -> Component.translatable("gui.elementum_valence.config.fluid");
-            case 2 -> Component.translatable("gui.elementum_valence.config.gas");
-            default -> Component.translatable("gui.elementum_valence.config.energy");
+    private Component tabLabel(IOType type) {
+        return switch (type) {
+            case ITEM -> Component.translatable("gui.elementum_valence.config.item");
+            case FLUID -> Component.translatable("gui.elementum_valence.config.fluid");
+            case GAS -> Component.translatable("gui.elementum_valence.config.gas");
+            case ENERGY -> Component.translatable("gui.elementum_valence.config.energy");
         };
     }
 
-    public boolean mouseClicked(MaterialAlloyForgeMenu menu, double mouseX, double mouseY, int button,
+    public boolean mouseClicked(AbstractMachineMenu menu, double mouseX, double mouseY, int button,
                                 int leftPos, int topPos) {
         if (!this.open) {
             return false;
@@ -262,11 +264,12 @@ public class MachineConfigOverlay {
             return true;
         }
 
-        for (int i = 0; i < IOType.values().length; i++) {
+        List<IOType> types = menu.getSupportedTypes();
+        for (int i = 0; i < types.size(); i++) {
             int tabY = y + TITLE_HEIGHT + 4 + i * (TAB_SIZE + 2);
             if (this.inRect(mx, my, x + TAB_X, tabY, TAB_SIZE, TAB_SIZE)) {
                 this.page = i;
-                this.selectedType = IOType.values()[i];
+                this.selectedType = types.get(i);
                 playClick();
                 this.sendPage(menu, i);
                 return true;
@@ -317,7 +320,7 @@ public class MachineConfigOverlay {
         return true;
     }
 
-    public boolean keyPressed(boolean escape, MaterialAlloyForgeMenu menu) {
+    public boolean keyPressed(boolean escape, AbstractMachineMenu menu) {
         if (!this.open) {
             return false;
         }
@@ -330,19 +333,5 @@ public class MachineConfigOverlay {
 
     private boolean inRect(int mx, int my, int x, int y, int width, int height) {
         return mx >= x && mx < x + width && my >= y && my < y + height;
-    }
-
-    private static int darken(int argb) {
-        int r = (argb >> 16 & 0xFF) / 2;
-        int g = (argb >> 8 & 0xFF) / 2;
-        int b = (argb & 0xFF) / 2;
-        return 0xFF000000 | (r << 16) | (g << 8) | b;
-    }
-
-    private static int brighten(int argb) {
-        int r = Math.min(255, (argb >> 16 & 0xFF) + 40);
-        int g = Math.min(255, (argb >> 8 & 0xFF) + 40);
-        int b = Math.min(255, (argb & 0xFF) + 40);
-        return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 }

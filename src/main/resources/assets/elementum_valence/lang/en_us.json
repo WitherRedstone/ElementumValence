@@ -243,6 +243,7 @@
   "container.elementum_valence.material_alloy_forge": "Material Alloy Forge",
   "jei.category.elementum_valence.material_alloy_forge": "Material Alloy Forge",
   "jei.elementum_valence.material_alloy_forge.energy": "Energy: %s FE (%s FE/t)",
+  "jei.elementum_valence.energy.tooltip": "Energy: %s FE (%s FE/t)",
   "jei.elementum_valence.category.smelting": "Smelting",
   "gui.elementum_valence.recipe_time": "Recipe time: %s",
   "gui.elementum_valence.energy": "Energy: %s / %s FE",

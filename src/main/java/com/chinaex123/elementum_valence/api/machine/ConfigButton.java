@@ -1,4 +1,4 @@
-package com.chinaex123.elementum_valence.client.machine;
+package com.chinaex123.elementum_valence.api.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

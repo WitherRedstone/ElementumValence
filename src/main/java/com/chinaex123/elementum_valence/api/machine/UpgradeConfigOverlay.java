@@ -1,13 +1,15 @@
-package com.chinaex123.elementum_valence.client.machine;
+package com.chinaex123.elementum_valence.api.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.client.menu.MaterialAlloyForgeMenu;
 import com.chinaex123.elementum_valence.network.SetMachineConfigPagePayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
+/**
+ * 升级模块窗口：显示升级槽并允许拖动、关闭。
+ */
 public class UpgradeConfigOverlay {
     private static final Identifier TEXTURE = ElementumValence.id("textures/gui/config/upgrade_gui.png");
     private static final Identifier CLOSE_NORMAL = ElementumValence.id("textures/gui/slot/close_button.png");
@@ -37,7 +39,7 @@ public class UpgradeConfigOverlay {
         return this.open;
     }
 
-    public void open(MaterialAlloyForgeMenu menu) {
+    public void open(AbstractMachineMenu menu) {
         this.open = true;
         this.dragging = false;
         this.windowX = 10;
@@ -45,7 +47,7 @@ public class UpgradeConfigOverlay {
         this.sendPage(menu, 4);
     }
 
-    public void close(MaterialAlloyForgeMenu menu) {
+    public void close(AbstractMachineMenu menu) {
         if (!this.open) {
             return;
         }
@@ -53,7 +55,7 @@ public class UpgradeConfigOverlay {
         this.sendPage(menu, -1);
     }
 
-    private void sendPage(MaterialAlloyForgeMenu menu, int page) {
+    private void sendPage(AbstractMachineMenu menu, int page) {
         ClientPacketDistributor.sendToServer(new SetMachineConfigPagePayload(menu.getBlockPos(), page));
     }
 
@@ -94,7 +96,7 @@ public class UpgradeConfigOverlay {
                 closeX, closeY, 0.0F, 0.0F, CLOSE_SIZE, CLOSE_SIZE, CLOSE_SIZE, CLOSE_SIZE);
     }
 
-    public boolean mouseClicked(MaterialAlloyForgeMenu menu, double mouseX, double mouseY, int button,
+    public boolean mouseClicked(AbstractMachineMenu menu, double mouseX, double mouseY, int button,
                                 int leftPos, int topPos) {
         if (!this.open) {
             return false;
@@ -137,7 +139,7 @@ public class UpgradeConfigOverlay {
         return true;
     }
 
-    public boolean keyPressed(boolean escape, MaterialAlloyForgeMenu menu) {
+    public boolean keyPressed(boolean escape, AbstractMachineMenu menu) {
         if (!this.open) {
             return false;
         }
