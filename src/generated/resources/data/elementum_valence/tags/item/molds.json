@@ -1,0 +1,16 @@
+{
+  "values": [
+    "elementum_valence:mold_ingot",
+    "elementum_valence:mold_nugget",
+    "elementum_valence:mold_dust",
+    "elementum_valence:mold_plate",
+    "elementum_valence:mold_wire",
+    "elementum_valence:mold_rod",
+    "elementum_valence:mold_gear",
+    "elementum_valence:mold_pcb",
+    "elementum_valence:mold_advanced_pcb",
+    "elementum_valence:mold_unpacking",
+    "elementum_valence:mold_packing_4",
+    "elementum_valence:mold_packing_9"
+  ]
+}

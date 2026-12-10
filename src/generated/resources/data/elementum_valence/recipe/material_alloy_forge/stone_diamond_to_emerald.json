@@ -1,0 +1,8 @@
+{
+  "type": "elementum_valence:material_alloy_forge",
+  "input1": "minecraft:stone",
+  "input2": "minecraft:diamond",
+  "result": {
+    "id": "minecraft:emerald"
+  }
+}

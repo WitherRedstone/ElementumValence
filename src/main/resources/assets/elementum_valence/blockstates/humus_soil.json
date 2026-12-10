@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": [ 
+      {
+        "model": "elementum_valence:block/humus_soil"
+      }
+    ]
+  }
+}

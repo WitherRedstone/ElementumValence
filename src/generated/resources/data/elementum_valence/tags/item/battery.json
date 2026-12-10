@@ -1,0 +1,10 @@
+{
+  "values": [
+    "elementum_valence:lithium_ion_battery",
+    "elementum_valence:tritium_battery",
+    "elementum_valence:radioisotope_battery",
+    "elementum_valence:fluoride_ion_battery",
+    "elementum_valence:quantum_battery",
+    "elementum_valence:creative_battery"
+  ]
+}

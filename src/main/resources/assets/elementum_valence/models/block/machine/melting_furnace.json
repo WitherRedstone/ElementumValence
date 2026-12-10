@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "elementum_valence:block/machine/material_alloy_forge",
+    "side": "elementum_valence:block/machine/machine_side",
+    "top": "elementum_valence:block/machine/machine_top",
+    "down": "elementum_valence:block/machine/machine_bottom"
+  }
+}

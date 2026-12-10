@@ -1,0 +1,28 @@
+{
+  "type": "elementum_valence:material_alloy_forge",
+  "chanced_outputs": [
+    {
+      "chance": 0.5,
+      "stack": {
+        "id": "minecraft:gold_ingot"
+      }
+    },
+    {
+      "chance": 0.25,
+      "stack": {
+        "id": "minecraft:quartz"
+      }
+    },
+    {
+      "chance": 0.1,
+      "stack": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ],
+  "input1": "minecraft:iron_ore",
+  "input2": "minecraft:coal",
+  "result": {
+    "id": "minecraft:iron_ingot"
+  }
+}

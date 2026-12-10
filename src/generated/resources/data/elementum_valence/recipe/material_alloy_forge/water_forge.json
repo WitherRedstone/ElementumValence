@@ -1,0 +1,12 @@
+{
+  "type": "elementum_valence:material_alloy_forge",
+  "cooking_time": 100,
+  "energy_per_tick": 100,
+  "fluid_amount": 100,
+  "fluid_output": "minecraft:water",
+  "input1": "minecraft:cobblestone",
+  "input2": "minecraft:glass",
+  "result": {
+    "id": "minecraft:glass_bottle"
+  }
+}

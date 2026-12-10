@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.chinaex123.elementum_valence.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CropBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

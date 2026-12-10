@@ -1,0 +1,9 @@
+package com.chinaex123.elementum_valence.compat.jei;
+
+import com.chinaex123.elementum_valence.ElementumValence;
+import com.chinaex123.elementum_valence.crafting.recipe.MaterialAlloyForgeRecipe;
+import mezz.jei.api.recipe.types.IRecipeHolderType;
+
+public final class EVJeiRecipeTypes {
+    public static final IRecipeHolderType<MaterialAlloyForgeRecipe> MATERIAL_ALLOY_FORGE = IRecipeHolderType.create(ElementumValence.id("material_alloy_forge"));
+}

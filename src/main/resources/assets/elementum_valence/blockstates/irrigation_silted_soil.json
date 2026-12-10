@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": [ 
+      {
+        "model": "elementum_valence:block/irrigation_silted_soil"
+      }
+    ]
+  }
+}

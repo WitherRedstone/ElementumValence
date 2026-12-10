@@ -1,0 +1,18 @@
+{
+  "type": "elementum_valence:material_alloy_forge",
+  "chanced_outputs": [
+    {
+      "chance": 0.1,
+      "stack": {
+        "id": "minecraft:emerald"
+      }
+    }
+  ],
+  "cooking_time": 100,
+  "energy_per_tick": 100,
+  "input1": "minecraft:gold_ore",
+  "input2": "minecraft:coal",
+  "result": {
+    "id": "minecraft:gold_ingot"
+  }
+}

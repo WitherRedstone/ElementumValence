@@ -1,0 +1,18 @@
+{
+  "values": [
+    "elementum_valence:module_overclock",
+    "elementum_valence:module_overdrive",
+    "elementum_valence:module_expansion",
+    "elementum_valence:module_density",
+    "elementum_valence:module_energy_saver",
+    "elementum_valence:module_muffler",
+    "elementum_valence:module_ejector",
+    "elementum_valence:module_puller",
+    "elementum_valence:module_partition",
+    "elementum_valence:module_grow_light",
+    "elementum_valence:module_nutrient",
+    "elementum_valence:module_telemetry",
+    "elementum_valence:module_blast_guard",
+    "elementum_valence:module_force_load"
+  ]
+}
