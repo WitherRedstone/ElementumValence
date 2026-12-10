@@ -2,9 +2,9 @@ package com.chinaex123.elementum_valence.network;
 
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.client.menu.MachineConfigMenu;
-import com.chinaex123.elementum_valence.common.blockentity.machine.MaterialAlloyForgeBlockEntity;
-import com.chinaex123.elementum_valence.common.machine.IOMode;
-import com.chinaex123.elementum_valence.common.machine.IOType;
+import com.chinaex123.elementum_valence.blockentity.machine.MaterialAlloyForgeBlockEntity;
+import com.chinaex123.elementum_valence.util.machine.IOMode;
+import com.chinaex123.elementum_valence.util.machine.IOType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;

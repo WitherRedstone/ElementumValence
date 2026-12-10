@@ -1,4 +1,4 @@
-package com.chinaex123.elementum_valence.common.item;
+package com.chinaex123.elementum_valence.item;
 
 import com.chinaex123.elementum_valence.init.EVDataComponents;
 import net.minecraft.ChatFormatting;

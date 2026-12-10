@@ -1,4 +1,4 @@
-package com.chinaex123.elementum_valence.common.event;
+package com.chinaex123.elementum_valence.event;
 
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.compat.jei.EVRecipeCache;

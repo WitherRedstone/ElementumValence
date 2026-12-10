@@ -1,8 +1,8 @@
 package com.chinaex123.elementum_valence.init;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.common.blockentity.SoilFarmlandBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.MaterialAlloyForgeBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.SoilFarmlandBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.machine.MaterialAlloyForgeBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;

@@ -1,4 +1,4 @@
-package com.chinaex123.elementum_valence.common.block;
+package com.chinaex123.elementum_valence.block;
 
 import net.minecraft.world.level.block.state.BlockState;
 

@@ -1,7 +1,7 @@
 package com.chinaex123.elementum_valence.mixin;
 
-import com.chinaex123.elementum_valence.common.block.FertilizerCarrier;
-import com.chinaex123.elementum_valence.common.block.VariantFarmlandBlock;
+import com.chinaex123.elementum_valence.block.FertilizerCarrier;
+import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

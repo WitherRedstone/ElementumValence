@@ -2,8 +2,8 @@ package com.chinaex123.elementum_valence.client.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.client.menu.MaterialAlloyForgeMenu;
-import com.chinaex123.elementum_valence.common.machine.IOMode;
-import com.chinaex123.elementum_valence.common.machine.IOType;
+import com.chinaex123.elementum_valence.util.machine.IOMode;
+import com.chinaex123.elementum_valence.util.machine.IOType;
 import com.chinaex123.elementum_valence.network.SetMachineConfigPagePayload;
 import com.chinaex123.elementum_valence.network.SetMachineIOModePayload;
 import com.chinaex123.elementum_valence.network.ToggleAutoEjectPayload;

@@ -1,7 +1,7 @@
 package com.chinaex123.elementum_valence.compat.jei.block;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.common.blockentity.machine.MaterialAlloyForgeBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.machine.MaterialAlloyForgeBlockEntity;
 import com.chinaex123.elementum_valence.compat.jei.EVJeiRecipeTypes;
 import com.chinaex123.elementum_valence.crafting.recipe.MaterialAlloyForgeRecipe;
 import com.chinaex123.elementum_valence.init.EVBlocks;

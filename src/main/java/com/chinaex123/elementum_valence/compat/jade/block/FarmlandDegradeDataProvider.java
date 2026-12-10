@@ -1,9 +1,9 @@
 package com.chinaex123.elementum_valence.compat.jade.block;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.common.block.FertilizerCarrier;
-import com.chinaex123.elementum_valence.common.block.VariantFarmlandBlock;
-import com.chinaex123.elementum_valence.common.blockentity.SoilFarmlandBlockEntity;
+import com.chinaex123.elementum_valence.block.FertilizerCarrier;
+import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
+import com.chinaex123.elementum_valence.blockentity.SoilFarmlandBlockEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.state.BlockState;

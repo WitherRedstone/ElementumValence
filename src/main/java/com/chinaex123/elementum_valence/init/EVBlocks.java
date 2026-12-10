@@ -1,11 +1,11 @@
 package com.chinaex123.elementum_valence.init;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.common.block.FertilizedFarmlandBlock;
-import com.chinaex123.elementum_valence.common.block.LouSoilFarmlandBlock;
-import com.chinaex123.elementum_valence.common.block.VariantFarmlandBlock;
-import com.chinaex123.elementum_valence.common.block.VariantSoilBlock;
-import com.chinaex123.elementum_valence.common.block.machine.MaterialAlloyForgeBlock;
+import com.chinaex123.elementum_valence.block.FertilizedFarmlandBlock;
+import com.chinaex123.elementum_valence.block.LouSoilFarmlandBlock;
+import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
+import com.chinaex123.elementum_valence.block.VariantSoilBlock;
+import com.chinaex123.elementum_valence.block.machine.MaterialAlloyForgeBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;

@@ -1,6 +1,6 @@
-package com.chinaex123.elementum_valence.common.block.machine;
+package com.chinaex123.elementum_valence.block.machine;
 
-import com.chinaex123.elementum_valence.common.blockentity.machine.MaterialAlloyForgeBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.machine.MaterialAlloyForgeBlockEntity;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

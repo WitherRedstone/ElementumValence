@@ -1,6 +1,6 @@
-package com.chinaex123.elementum_valence.common.block;
+package com.chinaex123.elementum_valence.block;
 
-import com.chinaex123.elementum_valence.common.blockentity.SoilFarmlandBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.SoilFarmlandBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;

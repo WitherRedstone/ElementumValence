@@ -1,6 +1,6 @@
-package com.chinaex123.elementum_valence.common.block;
+package com.chinaex123.elementum_valence.block;
 
-import com.chinaex123.elementum_valence.common.blockentity.SoilFarmlandBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.SoilFarmlandBlockEntity;
 import com.chinaex123.elementum_valence.init.EVDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;

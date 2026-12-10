@@ -1,4 +1,4 @@
-package com.chinaex123.elementum_valence.common.machine;
+package com.chinaex123.elementum_valence.util.machine;
 
 /**
  * 机器可配置的输入输出能力类型。

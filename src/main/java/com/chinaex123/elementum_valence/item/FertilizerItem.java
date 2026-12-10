@@ -1,8 +1,8 @@
-package com.chinaex123.elementum_valence.common.item;
+package com.chinaex123.elementum_valence.item;
 
-import com.chinaex123.elementum_valence.common.block.FertilizedFarmlandBlock;
-import com.chinaex123.elementum_valence.common.block.FertilizerType;
-import com.chinaex123.elementum_valence.common.block.VariantFarmlandBlock;
+import com.chinaex123.elementum_valence.block.FertilizedFarmlandBlock;
+import com.chinaex123.elementum_valence.block.FertilizerType;
+import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
 import com.chinaex123.elementum_valence.init.EVBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;

@@ -1,8 +1,8 @@
 package com.chinaex123.elementum_valence.compat.jade;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.common.block.FertilizedFarmlandBlock;
-import com.chinaex123.elementum_valence.common.block.VariantFarmlandBlock;
+import com.chinaex123.elementum_valence.block.FertilizedFarmlandBlock;
+import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
 import com.chinaex123.elementum_valence.compat.jade.block.FarmlandDegradeComponentProvider;
 import com.chinaex123.elementum_valence.compat.jade.block.FarmlandDegradeDataProvider;
 import snownee.jade.api.IWailaClientRegistration;

@@ -1,9 +1,9 @@
 package com.chinaex123.elementum_valence.init;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.common.block.FertilizerType;
-import com.chinaex123.elementum_valence.common.item.FertilizerItem;
-import com.chinaex123.elementum_valence.common.item.VariantSoilItem;
+import com.chinaex123.elementum_valence.block.FertilizerType;
+import com.chinaex123.elementum_valence.item.FertilizerItem;
+import com.chinaex123.elementum_valence.item.VariantSoilItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;

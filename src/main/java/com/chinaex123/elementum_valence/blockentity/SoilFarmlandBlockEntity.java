@@ -1,4 +1,4 @@
-package com.chinaex123.elementum_valence.common.blockentity;
+package com.chinaex123.elementum_valence.blockentity;
 
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import net.minecraft.core.BlockPos;

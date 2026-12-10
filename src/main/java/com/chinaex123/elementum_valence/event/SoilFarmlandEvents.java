@@ -1,9 +1,9 @@
-package com.chinaex123.elementum_valence.common.event;
+package com.chinaex123.elementum_valence.event;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.common.block.VariantFarmlandBlock;
-import com.chinaex123.elementum_valence.common.blockentity.SoilFarmlandBlockEntity;
-import com.chinaex123.elementum_valence.common.item.VariantSoilItem;
+import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
+import com.chinaex123.elementum_valence.blockentity.SoilFarmlandBlockEntity;
+import com.chinaex123.elementum_valence.item.VariantSoilItem;
 import com.chinaex123.elementum_valence.init.EVDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.item.ItemEntity;

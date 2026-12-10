@@ -1,8 +1,8 @@
 package com.chinaex123.elementum_valence.compat.jade.block;
 
-import com.chinaex123.elementum_valence.common.block.FertilizerCarrier;
-import com.chinaex123.elementum_valence.common.block.FertilizerType;
-import com.chinaex123.elementum_valence.common.block.VariantFarmlandBlock;
+import com.chinaex123.elementum_valence.block.FertilizerCarrier;
+import com.chinaex123.elementum_valence.block.FertilizerType;
+import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;

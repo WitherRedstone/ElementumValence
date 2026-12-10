@@ -1,4 +1,4 @@
-package com.chinaex123.elementum_valence.common.machine;
+package com.chinaex123.elementum_valence.util.machine;
 
 /**
  * 某一方向和能力类型的输入输出模式。
