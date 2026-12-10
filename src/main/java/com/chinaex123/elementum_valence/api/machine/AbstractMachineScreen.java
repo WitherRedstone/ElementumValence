@@ -1,6 +1,7 @@
 package com.chinaex123.elementum_valence.api.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
+import com.chinaex123.elementum_valence.network.SetRedstoneModePayload;
 import com.chinaex123.elementum_valence.util.EnergyFormat;
 import com.chinaex123.elementum_valence.util.machine.IOType;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -18,6 +19,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.ArrayList;
@@ -41,6 +43,7 @@ public abstract class AbstractMachineScreen<T extends AbstractMachineMenu> exten
     protected final UpgradeConfigOverlay upgradeConfig = new UpgradeConfigOverlay();
     protected ConfigButton configButton;
     protected UpgradeConfigButton upgradeConfigButton;
+    protected RedstoneModeButton redstoneButton;
     private Slot upgradeClickSlot;
 
     public record Rect(int x, int y, int width, int height) {
@@ -75,6 +78,20 @@ public abstract class AbstractMachineScreen<T extends AbstractMachineMenu> exten
         this.upgradeConfigButton = new UpgradeConfigButton(this.leftPos + CONFIG_X, this.topPos + CONFIG_Y + 28,
                 button -> this.upgradeConfig.open(this.menu));
         this.addRenderableWidget(this.upgradeConfigButton);
+        this.redstoneButton = new RedstoneModeButton(
+                this.leftPos + CONFIG_X, this.topPos + this.imageHeight - 26,
+                this.menu::getRedstoneMode,
+                mode -> {
+                    int count = RedstoneMode.values().length;
+                    ClientPacketDistributor.sendToServer(new SetRedstoneModePayload(
+                            this.menu.getBlockPos(), Math.floorMod(mode.ordinal() + 1, count)));
+                },
+                mode -> {
+                    int count = RedstoneMode.values().length;
+                    ClientPacketDistributor.sendToServer(new SetRedstoneModePayload(
+                            this.menu.getBlockPos(), Math.floorMod(mode.ordinal() - 1, count)));
+                });
+        this.addRenderableWidget(this.redstoneButton);
     }
 
     @Override

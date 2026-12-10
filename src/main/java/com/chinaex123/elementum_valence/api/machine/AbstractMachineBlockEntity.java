@@ -53,7 +53,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     public static final int GAS_CAPACITY_INDEX = 38;
     public static final int GAS_ID_INDEX = 39;
     public static final int TYPE_MASK_INDEX = 40;
-    public static final int DATA_COUNT = 41;
+    public static final int REDSTONE_MODE_INDEX = 41;
+    public static final int DATA_COUNT = 42;
 
     protected final MachineSpec spec;
     protected final SimpleContainer inventory;
@@ -67,6 +68,9 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     protected FluidStack fluidOutput = FluidStack.EMPTY;
     protected FluidStack gasOutput = FluidStack.EMPTY;
     protected boolean autoEject;
+    protected RedstoneMode redstoneMode = RedstoneMode.IGNORED;
+    private int redstonePulse;
+    private int lastSignal;
     private int configPage = -1;
 
     protected final ContainerData data = new ContainerData() {
@@ -102,6 +106,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 case GAS_ID_INDEX ->
                         spec.hasGas() && !gasOutput.isEmpty() ? BuiltInRegistries.FLUID.getId(gasOutput.getFluid()) : 0;
                 case TYPE_MASK_INDEX -> AbstractMachineBlockEntity.this.getTypeMask();
+                case REDSTONE_MODE_INDEX -> AbstractMachineBlockEntity.this.redstoneMode.ordinal();
                 default -> 0;
             };
         }
@@ -219,6 +224,15 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
 
     public void setAutoEject(boolean autoEject) {
         this.autoEject = autoEject;
+        this.setChanged();
+    }
+
+    public RedstoneMode getRedstoneMode() {
+        return this.redstoneMode;
+    }
+
+    public void setRedstoneMode(RedstoneMode mode) {
+        this.redstoneMode = mode == null ? RedstoneMode.IGNORED : mode;
         this.setChanged();
     }
 
@@ -378,7 +392,31 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         if (be.autoEject) {
             be.ejectOutputs(level, pos);
         }
-        be.processRecipe((ServerLevel) level, pos);
+        be.updateRedstonePulse(level, pos);
+        if (be.isRedstoneAllowed(level, pos)) {
+            be.processRecipe((ServerLevel) level, pos);
+        }
+    }
+
+    protected void updateRedstonePulse(Level level, BlockPos pos) {
+        int signal = level.getBestNeighborSignal(pos);
+        if (this.redstoneMode == RedstoneMode.PULSE && signal > 0 && this.lastSignal == 0) {
+            this.redstonePulse = 20;
+        }
+        this.lastSignal = signal;
+        if (this.redstonePulse > 0) {
+            this.redstonePulse--;
+        }
+    }
+
+    public boolean isRedstoneAllowed(Level level, BlockPos pos) {
+        int signal = level.getBestNeighborSignal(pos);
+        return switch (this.redstoneMode) {
+            case IGNORED -> true;
+            case NO_SIGNAL, INVERTED -> signal == 0;
+            case WITH_SIGNAL -> signal > 0;
+            case PULSE -> this.redstonePulse > 0;
+        };
     }
 
     protected void ejectOutputs(Level level, BlockPos pos) {
@@ -535,6 +573,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         super.saveAdditional(output);
         output.putLong("Energy", this.energy);
         output.putBoolean("AutoEject", this.autoEject);
+        output.putInt("RedstoneMode", this.redstoneMode.ordinal());
         output.putInt("Progress", this.progress);
         output.putInt("CurrentProcessTime", this.currentProcessTime);
         output.store("FluidOutput", FluidStack.OPTIONAL_CODEC, this.fluidOutput);
@@ -560,6 +599,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         super.loadAdditional(input);
         this.energy = input.getLongOr("Energy", 0L);
         this.autoEject = input.getBooleanOr("AutoEject", false);
+        RedstoneMode[] redstoneModes = RedstoneMode.values();
+        this.redstoneMode = redstoneModes[Math.floorMod(input.getIntOr("RedstoneMode", 0), redstoneModes.length)];
         this.progress = input.getIntOr("Progress", 0);
         this.currentProcessTime = input.getIntOr("CurrentProcessTime", 0);
         input.read("FluidOutput", FluidStack.OPTIONAL_CODEC).ifPresent(stack -> this.fluidOutput = stack);

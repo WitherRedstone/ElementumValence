@@ -122,6 +122,11 @@ public abstract class AbstractMachineMenu extends AbstractContainerMenu {
         return this.data.get(AbstractMachineBlockEntity.AUTO_EJECT_INDEX) != 0;
     }
 
+    public RedstoneMode getRedstoneMode() {
+        RedstoneMode[] modes = RedstoneMode.values();
+        return modes[Math.floorMod(this.data.get(AbstractMachineBlockEntity.REDSTONE_MODE_INDEX), modes.length)];
+    }
+
     public IOMode getMode(IOType type, Direction direction) {
         int index = AbstractMachineBlockEntity.MODE_BASE + type.ordinal() * 6 + direction.ordinal();
         return IOMode.values()[Math.floorMod(this.data.get(index), IOMode.values().length)];

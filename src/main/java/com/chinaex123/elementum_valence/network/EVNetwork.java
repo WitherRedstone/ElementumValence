@@ -1,6 +1,8 @@
 package com.chinaex123.elementum_valence.network;
 
 import com.chinaex123.elementum_valence.ElementumValence;
+import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
+import com.chinaex123.elementum_valence.api.machine.RedstoneMode;
 import com.chinaex123.elementum_valence.client.menu.MachineConfigMenu;
 import com.chinaex123.elementum_valence.blockentity.machine.MaterialAlloyForgeBlockEntity;
 import com.chinaex123.elementum_valence.util.machine.IOMode;
@@ -21,6 +23,7 @@ public final class EVNetwork {
         registrar.playToServer(SetMachineIOModePayload.TYPE, SetMachineIOModePayload.STREAM_CODEC, EVNetwork::handleSetMode);
         registrar.playToServer(SetMachineConfigPagePayload.TYPE, SetMachineConfigPagePayload.STREAM_CODEC, EVNetwork::handleSetPage);
         registrar.playToServer(ToggleAutoEjectPayload.TYPE, ToggleAutoEjectPayload.STREAM_CODEC, EVNetwork::handleToggleAutoEject);
+        registrar.playToServer(SetRedstoneModePayload.TYPE, SetRedstoneModePayload.STREAM_CODEC, EVNetwork::handleSetRedstoneMode);
     }
 
     private static void handleOpenConfig(OpenMachineConfigPayload payload, IPayloadContext context) {
@@ -72,6 +75,14 @@ public final class EVNetwork {
         if (context.player() instanceof ServerPlayer player
                 && player.level().getBlockEntity(payload.pos()) instanceof MaterialAlloyForgeBlockEntity forge) {
             forge.setAutoEject(!forge.isAutoEject());
+        }
+    }
+
+    private static void handleSetRedstoneMode(SetRedstoneModePayload payload, IPayloadContext context) {
+        if (context.player() instanceof ServerPlayer player
+                && player.level().getBlockEntity(payload.pos()) instanceof AbstractMachineBlockEntity machine) {
+            RedstoneMode[] modes = RedstoneMode.values();
+            machine.setRedstoneMode(modes[Math.floorMod(payload.mode(), modes.length)]);
         }
     }
 }
