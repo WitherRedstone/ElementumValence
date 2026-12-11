@@ -138,10 +138,22 @@ public class ModModelProvider extends ModelProvider {
             EVBlocks.FERTILIZED_FARMLAND.get(),
             EVBlocks.MACHINE_CORE.get(),
             EVBlocks.MATERIAL_ALLOY_FORGE.get(),
-            EVBlocks.ENERGY_PIPE.get(),
-            EVBlocks.FLUID_PIPE.get(),
-            EVBlocks.ITEM_PIPE.get(),
-            EVBlocks.GAS_PIPE.get()
+            EVBlocks.STEEL_ENERGY_PIPE.get(),
+            EVBlocks.STAINLESS_STEEL_ENERGY_PIPE.get(),
+            EVBlocks.TITANIUM_GRADE_ENERGY_PIPE.get(),
+            EVBlocks.NEODYMIUM_ENERGY_PIPE.get(),
+            EVBlocks.STEEL_FLUID_PIPE.get(),
+            EVBlocks.STAINLESS_STEEL_FLUID_PIPE.get(),
+            EVBlocks.TITANIUM_GRADE_FLUID_PIPE.get(),
+            EVBlocks.NEODYMIUM_FLUID_PIPE.get(),
+            EVBlocks.STEEL_ITEM_PIPE.get(),
+            EVBlocks.STAINLESS_STEEL_ITEM_PIPE.get(),
+            EVBlocks.TITANIUM_GRADE_ITEM_PIPE.get(),
+            EVBlocks.NEODYMIUM_ITEM_PIPE.get(),
+            EVBlocks.STEEL_GAS_PIPE.get(),
+            EVBlocks.STAINLESS_STEEL_GAS_PIPE.get(),
+            EVBlocks.TITANIUM_GRADE_GAS_PIPE.get(),
+            EVBlocks.NEODYMIUM_GAS_PIPE.get()
     );
 
     @Override

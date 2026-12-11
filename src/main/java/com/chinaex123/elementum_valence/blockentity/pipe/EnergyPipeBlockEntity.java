@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.blockentity.pipe;
 
+import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.EnergyPipeBlock;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -26,6 +27,7 @@ import java.util.*;
 public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler {
 
     public static final int CAPACITY = 4_000;
+    private final int capacity;
     private static final int MAX_NETWORK_SIZE = 1_024;
 
     private List<EnergyPipeBlockEntity> network;
@@ -51,12 +53,13 @@ public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler 
 
     public EnergyPipeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.ENERGY_PIPE.get(), pos, state);
+        this.capacity = state.getBlock() instanceof AbstractPipeBlock pipeBlock ? pipeBlock.getPipeCapacity() : CAPACITY;
     }
 
     public static void serverTick(EnergyPipeBlockEntity pipe, ServerLevel level) {
         BlockPos pos = pipe.getBlockPos();
         List<EnergyPipeBlockEntity> net = pipe.network();
-        long capacity = (long) net.size() * CAPACITY;
+        long capacity = pipe.networkCapacity(net);
         long total = 0L;
         for (EnergyPipeBlockEntity member : net) {
             total += member.energy;
@@ -159,7 +162,7 @@ public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler 
     }
 
     public long getNetworkCapacity() {
-        return (long) this.network().size() * CAPACITY;
+        return this.networkCapacity(this.network());
     }
 
     @Override
@@ -186,7 +189,7 @@ public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler 
             if (remaining <= 0) {
                 break;
             }
-            long room = CAPACITY - member.energy;
+            long room = member.capacity - member.energy;
             if (room <= 0L) {
                 continue;
             }
@@ -230,5 +233,13 @@ public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler 
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.energy = input.getLongOr("Energy", 0L);
+    }
+
+    private long networkCapacity(List<? extends EnergyPipeBlockEntity> net) {
+        long sum = 0L;
+        for (EnergyPipeBlockEntity member : net) {
+            sum += member.capacity;
+        }
+        return sum;
     }
 }

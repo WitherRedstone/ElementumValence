@@ -1,0 +1,7 @@
+{
+  "parent": "elementum_valence:block/pipe/pipe_arm",
+  "textures": {
+    "pipe": "elementum_valence:block/pipe/neodymium_fluid_pipe",
+    "particle": "elementum_valence:block/pipe/neodymium_fluid_pipe"
+  }
+}

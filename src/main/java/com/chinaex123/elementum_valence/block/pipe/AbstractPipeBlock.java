@@ -52,8 +52,21 @@ public abstract class AbstractPipeBlock extends Block implements EntityBlock {
             Block.box(11, 5, 5, 16, 11, 11),
     };
 
-    protected AbstractPipeBlock(Properties properties) {
+    private final int pipeCapacity;
+    private final int pipeTransferRate;
+
+    public int getPipeCapacity() {
+        return this.pipeCapacity;
+    }
+
+    public int getPipeTransferRate() {
+        return this.pipeTransferRate;
+    }
+
+    protected AbstractPipeBlock(Properties properties, int pipeCapacity, int pipeTransferRate) {
         super(properties);
+        this.pipeCapacity = pipeCapacity;
+        this.pipeTransferRate = pipeTransferRate;
         BlockState state = this.stateDefinition.any();
         for (Direction direction : Direction.values()) {
             state = state.setValue(CONNECTIONS[direction.ordinal()], Boolean.FALSE);

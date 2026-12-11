@@ -1,7 +1,0 @@
-{
-  "parent": "elementum_valence:block/pipe/pipe_core",
-  "textures": {
-    "pipe": "elementum_valence:block/pipe/pipe_item",
-    "particle": "elementum_valence:block/pipe/pipe_item"
-  }
-}

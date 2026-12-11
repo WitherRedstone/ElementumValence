@@ -1,0 +1,7 @@
+{
+  "parent": "elementum_valence:block/pipe/pipe_core",
+  "textures": {
+    "pipe": "elementum_valence:block/pipe/titanium_grade_energy_pipe",
+    "particle": "elementum_valence:block/pipe/titanium_grade_energy_pipe"
+  }
+}

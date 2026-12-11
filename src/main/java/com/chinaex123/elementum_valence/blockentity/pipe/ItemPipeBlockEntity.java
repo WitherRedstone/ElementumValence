@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.blockentity.pipe;
 
+import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.ItemPipeBlock;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -27,6 +28,7 @@ import java.util.*;
 public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<ItemResource> {
 
     public static final int CAPACITY = 64;
+    private final int capacity;
     private static final int MAX_NETWORK_SIZE = 1_024;
 
     private ItemStack stack = ItemStack.EMPTY;
@@ -35,12 +37,13 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
 
     public ItemPipeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.ITEM_PIPE.get(), pos, state);
+        this.capacity = state.getBlock() instanceof AbstractPipeBlock pipeBlock ? pipeBlock.getPipeCapacity() : CAPACITY;
     }
 
     public static void serverTick(ItemPipeBlockEntity pipe, ServerLevel level) {
         BlockPos pos = pipe.getBlockPos();
         List<ItemPipeBlockEntity> net = pipe.network();
-        long capacity = (long) net.size() * CAPACITY;
+        long capacity = pipe.networkCapacity(net);
         long total = 0L;
         for (ItemPipeBlockEntity member : net) {
             total += member.stack.getCount();
@@ -171,7 +174,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
     }
 
     public long getNetworkCapacity() {
-        return (long) this.network().size() * CAPACITY;
+        return this.networkCapacity(this.network());
     }
 
     public long getNetworkAmount() {
@@ -199,7 +202,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
             return 0;
         }
         List<ItemPipeBlockEntity> net = this.network();
-        long capacity = (long) net.size() * CAPACITY;
+        long capacity = this.networkCapacity(net);
         long total = 0L;
         for (ItemPipeBlockEntity member : net) {
             total += member.stack.getCount();
@@ -217,7 +220,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
                     && !ItemStack.isSameItemSameComponents(member.stack, resource.toStack(1))) {
                 continue;
             }
-            int room = CAPACITY - member.stack.getCount();
+            int room = member.capacity - member.stack.getCount();
             if (room <= 0) {
                 continue;
             }
@@ -314,5 +317,13 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.stack = input.read("Item", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
+    }
+
+    private long networkCapacity(List<? extends ItemPipeBlockEntity> net) {
+        long sum = 0L;
+        for (ItemPipeBlockEntity member : net) {
+            sum += member.capacity;
+        }
+        return sum;
     }
 }

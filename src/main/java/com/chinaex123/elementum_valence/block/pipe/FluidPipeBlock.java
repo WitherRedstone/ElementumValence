@@ -18,8 +18,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public class FluidPipeBlock extends AbstractPipeBlock {
 
-    public FluidPipeBlock(Properties properties) {
-        super(properties);
+    public FluidPipeBlock(Properties properties, int capacity, int transferRate) {
+        super(properties, capacity, transferRate);
     }
 
     @Override

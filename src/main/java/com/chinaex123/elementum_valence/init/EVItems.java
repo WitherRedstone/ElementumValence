@@ -314,14 +314,38 @@ public interface EVItems {
     DeferredItem<Item> CREATIVE_BATTERY = ITEMS.registerItem("creative_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
 
     // ==================== 管道 ====================
-    /** 能量管道 */
-    DeferredItem<BlockItem> ENERGY_PIPE = ITEMS.registerItem("energy_pipe", props -> new BlockItem(EVBlocks.ENERGY_PIPE.get(), props), Item.Properties::new);
-    /** 流体管道 */
-    DeferredItem<BlockItem> FLUID_PIPE = ITEMS.registerItem("fluid_pipe", props -> new BlockItem(EVBlocks.FLUID_PIPE.get(), props), Item.Properties::new);
-    /** 物品管道 */
-    DeferredItem<BlockItem> ITEM_PIPE = ITEMS.registerItem("item_pipe", props -> new BlockItem(EVBlocks.ITEM_PIPE.get(), props), Item.Properties::new);
-    /** 气体管道 */
-    DeferredItem<BlockItem> GAS_PIPE = ITEMS.registerItem("gas_pipe", props -> new BlockItem(EVBlocks.GAS_PIPE.get(), props), Item.Properties::new);
+    /** 能量管道（钢） */
+    DeferredItem<BlockItem> STEEL_ENERGY_PIPE = ITEMS.registerItem("steel_energy_pipe", props -> new BlockItem(EVBlocks.STEEL_ENERGY_PIPE.get(), props), Item.Properties::new);
+    /** 能量管道（不锈钢） */
+    DeferredItem<BlockItem> STAINLESS_STEEL_ENERGY_PIPE = ITEMS.registerItem("stainless_steel_energy_pipe", props -> new BlockItem(EVBlocks.STAINLESS_STEEL_ENERGY_PIPE.get(), props), Item.Properties::new);
+    /** 能量管道（钛合金） */
+    DeferredItem<BlockItem> TITANIUM_GRADE_ENERGY_PIPE = ITEMS.registerItem("titanium_grade_energy_pipe", props -> new BlockItem(EVBlocks.TITANIUM_GRADE_ENERGY_PIPE.get(), props), Item.Properties::new);
+    /** 能量管道（钕） */
+    DeferredItem<BlockItem> NEODYMIUM_ENERGY_PIPE = ITEMS.registerItem("neodymium_energy_pipe", props -> new BlockItem(EVBlocks.NEODYMIUM_ENERGY_PIPE.get(), props), Item.Properties::new);
+    /** 物品管道（铜） */
+    DeferredItem<BlockItem> STEEL_ITEM_PIPE = ITEMS.registerItem("steel_item_pipe", props -> new BlockItem(EVBlocks.STEEL_ITEM_PIPE.get(), props), Item.Properties::new);
+    /** 物品管道（不锈钢） */
+    DeferredItem<BlockItem> STAINLESS_STEEL_ITEM_PIPE = ITEMS.registerItem("stainless_steel_item_pipe", props -> new BlockItem(EVBlocks.STAINLESS_STEEL_ITEM_PIPE.get(), props), Item.Properties::new);
+    /** 物品管道（钛合金） */
+    DeferredItem<BlockItem> TITANIUM_GRADE_ITEM_PIPE = ITEMS.registerItem("titanium_grade_item_pipe", props -> new BlockItem(EVBlocks.TITANIUM_GRADE_ITEM_PIPE.get(), props), Item.Properties::new);
+    /** 物品管道（钕） */
+    DeferredItem<BlockItem> NEODYMIUM_ITEM_PIPE = ITEMS.registerItem("neodymium_item_pipe", props -> new BlockItem(EVBlocks.NEODYMIUM_ITEM_PIPE.get(), props), Item.Properties::new);
+    /** 流体管道（铜） */
+    DeferredItem<BlockItem> STEEL_FLUID_PIPE = ITEMS.registerItem("steel_fluid_pipe", props -> new BlockItem(EVBlocks.STEEL_FLUID_PIPE.get(), props), Item.Properties::new);
+    /** 流体管道（不锈钢） */
+    DeferredItem<BlockItem> STAINLESS_STEEL_FLUID_PIPE = ITEMS.registerItem("stainless_steel_fluid_pipe", props -> new BlockItem(EVBlocks.STAINLESS_STEEL_FLUID_PIPE.get(), props), Item.Properties::new);
+    /** 流体管道（钛合金） */
+    DeferredItem<BlockItem> TITANIUM_GRADE_FLUID_PIPE = ITEMS.registerItem("titanium_grade_fluid_pipe", props -> new BlockItem(EVBlocks.TITANIUM_GRADE_FLUID_PIPE.get(), props), Item.Properties::new);
+    /** 流体管道（钕） */
+    DeferredItem<BlockItem> NEODYMIUM_FLUID_PIPE = ITEMS.registerItem("neodymium_fluid_pipe", props -> new BlockItem(EVBlocks.NEODYMIUM_FLUID_PIPE.get(), props), Item.Properties::new);
+    /** 气体管道（钢） */
+    DeferredItem<BlockItem> STEEL_GAS_PIPE = ITEMS.registerItem("steel_gas_pipe", props -> new BlockItem(EVBlocks.STEEL_GAS_PIPE.get(), props), Item.Properties::new);
+    /** 气体管道（不锈钢） */
+    DeferredItem<BlockItem> STAINLESS_STEEL_GAS_PIPE = ITEMS.registerItem("stainless_steel_gas_pipe", props -> new BlockItem(EVBlocks.STAINLESS_STEEL_GAS_PIPE.get(), props), Item.Properties::new);
+    /** 气体管道（钛合金） */
+    DeferredItem<BlockItem> TITANIUM_GRADE_GAS_PIPE = ITEMS.registerItem("titanium_grade_gas_pipe", props -> new BlockItem(EVBlocks.TITANIUM_GRADE_GAS_PIPE.get(), props), Item.Properties::new);
+    /** 气体管道（钕） */
+    DeferredItem<BlockItem> NEODYMIUM_GAS_PIPE = ITEMS.registerItem("neodymium_gas_pipe", props -> new BlockItem(EVBlocks.NEODYMIUM_GAS_PIPE.get(), props), Item.Properties::new);
 
     // ==================== 材料 ====================
     /** 湿泥炭 */

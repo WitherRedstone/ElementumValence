@@ -7,6 +7,7 @@ import com.chinaex123.elementum_core.api.gas.IGasProvider;
 import com.chinaex123.elementum_core.api.radiation.ECRadiationManager;
 import com.chinaex123.elementum_core.init.ECCapabilities;
 import com.chinaex123.elementum_core.init.ECGas;
+import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.GasPipeBlock;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -35,6 +36,7 @@ import java.util.*;
 public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
 
     public static final int CAPACITY = 4_000;
+    private final int capacity;
     private static final int MAX_NETWORK_SIZE = 1_024;
 
     private GasStack gas = GasStack.EMPTY;
@@ -43,12 +45,13 @@ public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
 
     public GasPipeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.GAS_PIPE.get(), pos, state);
+        this.capacity = state.getBlock() instanceof AbstractPipeBlock pipeBlock ? pipeBlock.getPipeCapacity() : CAPACITY;
     }
 
     public static void serverTick(GasPipeBlockEntity pipe, ServerLevel level) {
         BlockPos pos = pipe.getBlockPos();
         List<GasPipeBlockEntity> net = pipe.network();
-        long capacity = (long) net.size() * CAPACITY;
+        long capacity = pipe.networkCapacity(net);
         long total = 0L;
         for (GasPipeBlockEntity member : net) {
             total += member.gas.amount();
@@ -201,7 +204,7 @@ public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
 
     @Override
     public long getTankCapacity(int tank) {
-        return (long) this.network().size() * CAPACITY;
+        return this.networkCapacity(this.network());
     }
 
     @Override
@@ -219,7 +222,7 @@ public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
             return 0;
         }
         List<GasPipeBlockEntity> net = this.network();
-        long capacity = (long) net.size() * CAPACITY;
+        long capacity = this.networkCapacity(net);
         long total = 0L;
         for (GasPipeBlockEntity member : net) {
             total += member.gas.amount();
@@ -236,7 +239,7 @@ public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
             if (remaining <= 0) {
                 break;
             }
-            int memberRoom = CAPACITY - member.gas.amount();
+            int memberRoom = member.capacity - member.gas.amount();
             if (memberRoom <= 0) {
                 continue;
             }
@@ -371,5 +374,13 @@ public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
                 }
             }
         });
+    }
+
+    private long networkCapacity(List<? extends GasPipeBlockEntity> net) {
+        long sum = 0L;
+        for (GasPipeBlockEntity member : net) {
+            sum += member.capacity;
+        }
+        return sum;
     }
 }

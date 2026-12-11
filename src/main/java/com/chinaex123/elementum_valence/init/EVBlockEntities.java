@@ -32,13 +32,16 @@ public interface EVBlockEntities {
 
     /** 能量管道方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyPipeBlockEntity>> ENERGY_PIPE = BLOCK_ENTITY_TYPES.register("energy_pipe",
-            () -> new BlockEntityType<>(EnergyPipeBlockEntity::new, EVBlocks.ENERGY_PIPE.get()));
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> FLUID_PIPE = BLOCK_ENTITY_TYPES.register("fluid_pipe",
-            () -> new BlockEntityType<>(FluidPipeBlockEntity::new, EVBlocks.FLUID_PIPE.get()));
+            () -> new BlockEntityType<>(EnergyPipeBlockEntity::new, EVBlocks.STEEL_ENERGY_PIPE.get(), EVBlocks.STAINLESS_STEEL_ENERGY_PIPE.get(), EVBlocks.TITANIUM_GRADE_ENERGY_PIPE.get(), EVBlocks.NEODYMIUM_ENERGY_PIPE.get()));
+    /** 物品管道方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<ItemPipeBlockEntity>> ITEM_PIPE = BLOCK_ENTITY_TYPES.register("item_pipe",
-            () -> new BlockEntityType<>(ItemPipeBlockEntity::new, EVBlocks.ITEM_PIPE.get()));
+            () -> new BlockEntityType<>(ItemPipeBlockEntity::new, EVBlocks.STEEL_ITEM_PIPE.get(), EVBlocks.STAINLESS_STEEL_ITEM_PIPE.get(), EVBlocks.TITANIUM_GRADE_ITEM_PIPE.get(), EVBlocks.NEODYMIUM_ITEM_PIPE.get()));
+    /** 流体管道方块实体 */
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPipeBlockEntity>> FLUID_PIPE = BLOCK_ENTITY_TYPES.register("fluid_pipe",
+            () -> new BlockEntityType<>(FluidPipeBlockEntity::new, EVBlocks.STEEL_FLUID_PIPE.get(), EVBlocks.STAINLESS_STEEL_FLUID_PIPE.get(), EVBlocks.TITANIUM_GRADE_FLUID_PIPE.get(), EVBlocks.NEODYMIUM_FLUID_PIPE.get()));
+    /** 气体管道方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<GasPipeBlockEntity>> GAS_PIPE = BLOCK_ENTITY_TYPES.register("gas_pipe",
-            () -> new BlockEntityType<>(GasPipeBlockEntity::new, EVBlocks.GAS_PIPE.get()));
+            () -> new BlockEntityType<>(GasPipeBlockEntity::new, EVBlocks.STEEL_GAS_PIPE.get(), EVBlocks.STAINLESS_STEEL_GAS_PIPE.get(), EVBlocks.TITANIUM_GRADE_GAS_PIPE.get(), EVBlocks.NEODYMIUM_GAS_PIPE.get()));
 
     static void register(IEventBus eventBus) {
         BLOCK_ENTITY_TYPES.register(eventBus);

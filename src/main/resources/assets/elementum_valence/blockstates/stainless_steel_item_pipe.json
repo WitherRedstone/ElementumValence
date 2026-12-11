@@ -1,0 +1,115 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_core"
+      }
+    },
+    {
+      "when": {
+        "connect_north": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_arm"
+      }
+    },
+    {
+      "when": {
+        "connect_south": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "connect_east": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "connect_west": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_arm",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "connect_up": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "connect_down": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "extract_north": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_extract"
+      }
+    },
+    {
+      "when": {
+        "extract_south": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_extract",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "extract_east": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_extract",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "extract_west": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_extract",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "extract_up": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_extract",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "extract_down": "true"
+      },
+      "apply": {
+        "model": "elementum_valence:block/pipe/stainless_steel_item_pipe_extract",
+        "x": 90
+      }
+    }
+  ]
+}

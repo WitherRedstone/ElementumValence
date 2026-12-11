@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.blockentity.pipe;
 
+import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.FluidPipeBlock;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -29,6 +30,7 @@ import java.util.*;
 public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler<FluidResource> {
 
     public static final int CAPACITY = 4_000;
+    private final int capacity;
     private static final int MAX_NETWORK_SIZE = 1_024;
 
     private FluidStack fluid = FluidStack.EMPTY;
@@ -37,12 +39,13 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
 
     public FluidPipeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.FLUID_PIPE.get(), pos, state);
+        this.capacity = state.getBlock() instanceof AbstractPipeBlock pipeBlock ? pipeBlock.getPipeCapacity() : CAPACITY;
     }
 
     public static void serverTick(FluidPipeBlockEntity pipe, ServerLevel level) {
         BlockPos pos = pipe.getBlockPos();
         List<FluidPipeBlockEntity> net = pipe.network();
-        long capacity = (long) net.size() * CAPACITY;
+        long capacity = pipe.networkCapacity(net);
         long total = 0L;
         for (FluidPipeBlockEntity member : net) {
             total += member.fluid.getAmount();
@@ -209,7 +212,7 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
 
     @Override
     public long getCapacityAsLong(int index, FluidResource resource) {
-        return (long) this.network().size() * CAPACITY;
+        return this.networkCapacity(this.network());
     }
 
     @Override
@@ -231,7 +234,7 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
         if (fluidType != null && fluidType != resource.getFluid()) {
             return 0;
         }
-        long capacity = (long) net.size() * CAPACITY;
+        long capacity = this.networkCapacity(net);
         long total = 0L;
         for (FluidPipeBlockEntity member : net) {
             total += member.fluid.getAmount();
@@ -245,7 +248,7 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
             if (remaining <= 0) {
                 break;
             }
-            int memberRoom = CAPACITY - member.fluid.getAmount();
+            int memberRoom = member.capacity - member.fluid.getAmount();
             if (memberRoom <= 0) {
                 continue;
             }
@@ -309,5 +312,13 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
         int amount = input.getIntOr("FluidAmount", 0);
         Fluid fluid = fluidId >= 0 ? BuiltInRegistries.FLUID.byId(fluidId) : null;
         this.fluid = fluid == null || amount <= 0 ? FluidStack.EMPTY : new FluidStack(fluid, amount);
+    }
+
+    private long networkCapacity(List<? extends FluidPipeBlockEntity> net) {
+        long sum = 0L;
+        for (FluidPipeBlockEntity member : net) {
+            sum += member.capacity;
+        }
+        return sum;
     }
 }

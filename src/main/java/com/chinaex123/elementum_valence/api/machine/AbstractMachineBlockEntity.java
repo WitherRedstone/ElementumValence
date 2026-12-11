@@ -155,6 +155,21 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
             }
             this.ioConfig.put(direction, modes);
         }
+        for (Direction direction : Direction.values()) {
+            this.ioConfig.get(direction).put(IOType.ENERGY, IOMode.INPUT);
+        }
+        if (state.hasProperty(HorizontalDirectionalBlock.FACING)) {
+            Direction front = state.getValue(HorizontalDirectionalBlock.FACING);
+            Direction left = front.getClockWise();
+            Direction right = front.getCounterClockWise();
+            for (IOType ioType : IOType.values()) {
+                if (ioType == IOType.ENERGY || !this.supports(ioType)) {
+                    continue;
+                }
+                this.ioConfig.get(left).put(ioType, IOMode.INPUT);
+                this.ioConfig.get(right).put(ioType, IOMode.OUTPUT);
+            }
+        }
     }
 
     protected abstract void processRecipe(ServerLevel level, BlockPos pos);

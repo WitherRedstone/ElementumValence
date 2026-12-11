@@ -121,10 +121,22 @@ public class EVCreativeModeTabs {
         output.accept(EVItems.SUPERCRITICAL_GENERATOR.get());
         output.accept(EVItems.MOLTEN_SALT_POWER_STATION.get());
         // ==================== 管道 ====================
-        output.accept(EVItems.ENERGY_PIPE.get());
-        output.accept(EVItems.FLUID_PIPE.get());
-        output.accept(EVItems.ITEM_PIPE.get());
-        output.accept(EVItems.GAS_PIPE.get());
+        output.accept(EVItems.STEEL_ENERGY_PIPE.get());
+        output.accept(EVItems.STAINLESS_STEEL_ENERGY_PIPE.get());
+        output.accept(EVItems.TITANIUM_GRADE_ENERGY_PIPE.get());
+        output.accept(EVItems.NEODYMIUM_ENERGY_PIPE.get());
+        output.accept(EVItems.STEEL_ITEM_PIPE.get());
+        output.accept(EVItems.STAINLESS_STEEL_ITEM_PIPE.get());
+        output.accept(EVItems.TITANIUM_GRADE_ITEM_PIPE.get());
+        output.accept(EVItems.NEODYMIUM_ITEM_PIPE.get());
+        output.accept(EVItems.STEEL_FLUID_PIPE.get());
+        output.accept(EVItems.STAINLESS_STEEL_FLUID_PIPE.get());
+        output.accept(EVItems.TITANIUM_GRADE_FLUID_PIPE.get());
+        output.accept(EVItems.NEODYMIUM_FLUID_PIPE.get());
+        output.accept(EVItems.STEEL_GAS_PIPE.get());
+        output.accept(EVItems.STAINLESS_STEEL_GAS_PIPE.get());
+        output.accept(EVItems.TITANIUM_GRADE_GAS_PIPE.get());
+        output.accept(EVItems.NEODYMIUM_GAS_PIPE.get());
 
 
         // ==================== 材料 ====================

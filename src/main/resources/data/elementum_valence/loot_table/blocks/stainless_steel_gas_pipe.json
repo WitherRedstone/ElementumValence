@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "elementum_valence:stainless_steel_gas_pipe"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "elementum_valence:blocks/stainless_steel_gas_pipe"
+}
