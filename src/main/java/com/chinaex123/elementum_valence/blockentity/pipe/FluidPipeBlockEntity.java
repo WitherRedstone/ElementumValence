@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.blockentity.pipe;
 
+import com.chinaex123.elementum_valence.block.pipe.PipeFaceConfig;
 import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.FluidPipeBlock;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
@@ -27,7 +28,8 @@ import java.util.*;
  * 相邻的流体管道视作同一网络：总容量为「管道数量 × 单管容量」，
  * 流体在网络成员间共享存取。
  */
-public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler<FluidResource> {
+public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler<FluidResource> , PipeFaceConfig {
+    private int disconnectedMask;
 
     public static final int CAPACITY = 4_000;
     private final int capacity;
@@ -160,8 +162,12 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
             members.add(member);
             for (Direction direction : Direction.values()) {
                 BlockPos neighbor = current.relative(direction);
+                BlockState currentState = serverLevel.getBlockState(current);
+                BlockState neighborState = serverLevel.getBlockState(neighbor);
                 if (seen.add(neighbor)
-                        && serverLevel.getBlockState(neighbor).getBlock() instanceof FluidPipeBlock) {
+                        && currentState.getValue(FluidPipeBlock.CONNECTIONS[direction.ordinal()])
+                        && neighborState.getBlock() instanceof FluidPipeBlock
+                        && neighborState.getValue(FluidPipeBlock.CONNECTIONS[direction.getOpposite().ordinal()])) {
                     queue.add(neighbor);
                 }
             }
@@ -297,8 +303,24 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
     }
 
     @Override
+    public boolean isFaceDisconnected(net.minecraft.core.Direction direction) {
+        return (this.disconnectedMask & (1 << direction.ordinal())) != 0;
+    }
+
+    @Override
+    public void setFaceDisconnected(net.minecraft.core.Direction direction, boolean disconnected) {
+        int bit = 1 << direction.ordinal();
+        if (disconnected) {
+            this.disconnectedMask |= bit;
+        } else {
+            this.disconnectedMask &= ~bit;
+        }
+        this.setChanged();
+    }
+
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
+        output.putInt("Disconnected", this.disconnectedMask);
         if (!this.fluid.isEmpty()) {
             output.putInt("FluidId", BuiltInRegistries.FLUID.getId(this.fluid.getFluid()));
             output.putInt("FluidAmount", this.fluid.getAmount());
@@ -308,6 +330,7 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        this.disconnectedMask = input.getIntOr("Disconnected", 0);
         int fluidId = input.getIntOr("FluidId", -1);
         int amount = input.getIntOr("FluidAmount", 0);
         Fluid fluid = fluidId >= 0 ? BuiltInRegistries.FLUID.byId(fluidId) : null;

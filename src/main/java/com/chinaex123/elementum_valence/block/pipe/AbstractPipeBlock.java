@@ -27,9 +27,11 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * 管道方块基类
+ * 管道方块基类。
  * <p>
- * 连接状态、碰撞形状、抽取面切换。
+ * 连接状态、碰撞箱、抽取面切换（扳手潜行右键循环）。
+ * 强制断开的配置保存在方块实体（{@link PipeFaceConfig}）里，不占用方块状态属性，
+ * 避免每个方块的状态组合数量爆炸导致启动时分配上百万个 BlockState。
  */
 public abstract class AbstractPipeBlock extends Block implements EntityBlock {
     public static final BooleanProperty[] CONNECTIONS = new BooleanProperty[6];
@@ -89,7 +91,7 @@ public abstract class AbstractPipeBlock extends Block implements EntityBlock {
         BlockState state = this.defaultBlockState();
         for (Direction direction : Direction.values()) {
             state = state.setValue(CONNECTIONS[direction.ordinal()],
-                    this.canConnectTo(context.getLevel(), context.getClickedPos(), direction));
+                    this.connected(state, context.getLevel(), context.getClickedPos(), direction));
         }
         return state;
     }
@@ -97,7 +99,7 @@ public abstract class AbstractPipeBlock extends Block implements EntityBlock {
     @Override
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
                                      Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
-        return state.setValue(CONNECTIONS[direction.ordinal()], this.canConnectTo(level, pos, direction));
+        return state.setValue(CONNECTIONS[direction.ordinal()], this.connected(state, level, pos, direction));
     }
 
     @Override
@@ -109,6 +111,17 @@ public abstract class AbstractPipeBlock extends Block implements EntityBlock {
             }
         }
         return shape;
+    }
+
+    protected boolean connected(BlockState state, LevelReader level, BlockPos pos, Direction direction) {
+        if (this.isFaceDisconnected(level, pos, direction)) {
+            return false;
+        }
+        return this.canConnectTo(level, pos, direction);
+    }
+
+    protected boolean isFaceDisconnected(BlockGetter level, BlockPos pos, Direction direction) {
+        return level.getBlockEntity(pos) instanceof PipeFaceConfig config && config.isFaceDisconnected(direction);
     }
 
     protected Direction getSelection(BlockState state, BlockPos pos, Vec3 hit) {
@@ -131,30 +144,49 @@ public abstract class AbstractPipeBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                           Player player, InteractionHand hand, BlockHitResult hit) {
-        if (stack.is(EVItems.WRENCH.get()) && player.isShiftKeyDown()) {
-            return this.toggleExtract(state, level, pos, hit);
+        if (player.isShiftKeyDown() && stack.is(EVItems.WRENCH.get())) {
+            return this.cycleFace(state, level, pos, hit);
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (player.getMainHandItem().is(EVItems.WRENCH.get()) && player.isShiftKeyDown()) {
-            return this.toggleExtract(state, level, pos, hit);
+        if (player.isShiftKeyDown() && player.getMainHandItem().is(EVItems.WRENCH.get())) {
+            return this.cycleFace(state, level, pos, hit);
         }
         return super.useWithoutItem(state, level, pos, player, hit);
     }
 
-    protected InteractionResult toggleExtract(BlockState state, Level level, BlockPos pos, BlockHitResult hit) {
+    /**
+     * 与 Pipez 一致的潜行右键循环：默认（自动连接）→ 抽取模式 → 不连接 → 默认。
+     */
+    protected InteractionResult cycleFace(BlockState state, Level level, BlockPos pos, BlockHitResult hit) {
         if (!level.isClientSide()) {
             Direction face = this.getSelection(state, pos, hit.getLocation());
             if (face == null) {
                 face = hit.getDirection();
             }
-            BooleanProperty property = EXTRACTS[face.ordinal()];
-            boolean extract = !state.getValue(property);
-            level.setBlockAndUpdate(pos, state.setValue(property, extract));
-            level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.6F, extract ? 1.4F : 1.0F);
+            boolean extracting = state.getValue(EXTRACTS[face.ordinal()]);
+            boolean disconnected = this.isFaceDisconnected(level, pos, face);
+            if (level.getBlockEntity(pos) instanceof PipeFaceConfig config) {
+                config.setFaceDisconnected(face, !disconnected && extracting);
+            }
+            BlockState updated;
+            float pitch;
+            if (disconnected) {
+                updated = state.setValue(EXTRACTS[face.ordinal()], false);
+                pitch = 1.0F;
+            } else if (extracting) {
+                updated = state.setValue(EXTRACTS[face.ordinal()], false);
+                pitch = 1.3F;
+            } else {
+                updated = state.setValue(EXTRACTS[face.ordinal()], true);
+                pitch = 1.6F;
+            }
+            updated = updated.setValue(CONNECTIONS[face.ordinal()], this.connected(updated, level, pos, face));
+            level.setBlockAndUpdate(pos, updated);
+            level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.6F, pitch);
         }
         return InteractionResult.SUCCESS;
     }

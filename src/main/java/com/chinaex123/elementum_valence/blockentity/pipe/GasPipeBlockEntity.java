@@ -7,6 +7,7 @@ import com.chinaex123.elementum_core.api.gas.IGasProvider;
 import com.chinaex123.elementum_core.api.radiation.ECRadiationManager;
 import com.chinaex123.elementum_core.init.ECCapabilities;
 import com.chinaex123.elementum_core.init.ECGas;
+import com.chinaex123.elementum_valence.block.pipe.PipeFaceConfig;
 import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.GasPipeBlock;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
@@ -33,7 +34,8 @@ import java.util.*;
  * 相邻的气体管道视作同一网络：总容量为「管道数量 × 单管容量」，
  * 气体在网络成员间共享存取。
  */
-public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
+public class GasPipeBlockEntity extends BlockEntity implements IGasHandler , PipeFaceConfig {
+    private int disconnectedMask;
 
     public static final int CAPACITY = 4_000;
     private final int capacity;
@@ -140,8 +142,12 @@ public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
             members.add(member);
             for (Direction direction : Direction.values()) {
                 BlockPos neighbor = current.relative(direction);
+                BlockState currentState = serverLevel.getBlockState(current);
+                BlockState neighborState = serverLevel.getBlockState(neighbor);
                 if (seen.add(neighbor)
-                        && serverLevel.getBlockState(neighbor).getBlock() instanceof GasPipeBlock) {
+                        && currentState.getValue(GasPipeBlock.CONNECTIONS[direction.ordinal()])
+                        && neighborState.getBlock() instanceof GasPipeBlock
+                        && neighborState.getValue(GasPipeBlock.CONNECTIONS[direction.getOpposite().ordinal()])) {
                     queue.add(neighbor);
                 }
             }
@@ -347,8 +353,24 @@ public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
     }
 
     @Override
+    public boolean isFaceDisconnected(net.minecraft.core.Direction direction) {
+        return (this.disconnectedMask & (1 << direction.ordinal())) != 0;
+    }
+
+    @Override
+    public void setFaceDisconnected(net.minecraft.core.Direction direction, boolean disconnected) {
+        int bit = 1 << direction.ordinal();
+        if (disconnected) {
+            this.disconnectedMask |= bit;
+        } else {
+            this.disconnectedMask &= ~bit;
+        }
+        this.setChanged();
+    }
+
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
+        output.putInt("Disconnected", this.disconnectedMask);
         if (!this.gas.isEmpty()) {
             Identifier id = gasId(this.gas.gas());
             if (id != null) {
@@ -361,6 +383,7 @@ public class GasPipeBlockEntity extends BlockEntity implements IGasHandler {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        this.disconnectedMask = input.getIntOr("Disconnected", 0);
         this.gas = GasStack.EMPTY;
         input.read("Gas", Identifier.CODEC).ifPresent(id -> {
             int amount = input.getIntOr("GasAmount", 0);

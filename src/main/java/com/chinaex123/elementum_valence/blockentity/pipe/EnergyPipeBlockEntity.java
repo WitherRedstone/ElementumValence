@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.blockentity.pipe;
 
+import com.chinaex123.elementum_valence.block.pipe.PipeFaceConfig;
 import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.EnergyPipeBlock;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
@@ -24,7 +25,8 @@ import java.util.*;
  * <p>相邻的能量管道会被视为同一个网络：容量为「管道数量 × 单管容量」，
  * 能量在网络成员之间共享存取，而不是每根管道各自为政。</p>
  */
-public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler {
+public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler , PipeFaceConfig {
+    private int disconnectedMask;
 
     public static final int CAPACITY = 4_000;
     private final int capacity;
@@ -144,8 +146,12 @@ public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler 
             members.add(member);
             for (Direction direction : Direction.values()) {
                 BlockPos neighbor = current.relative(direction);
+                BlockState currentState = serverLevel.getBlockState(current);
+                BlockState neighborState = serverLevel.getBlockState(neighbor);
                 if (seen.add(neighbor)
-                        && serverLevel.getBlockState(neighbor).getBlock() instanceof EnergyPipeBlock) {
+                        && currentState.getValue(EnergyPipeBlock.CONNECTIONS[direction.ordinal()])
+                        && neighborState.getBlock() instanceof EnergyPipeBlock
+                        && neighborState.getValue(EnergyPipeBlock.CONNECTIONS[direction.getOpposite().ordinal()])) {
                     queue.add(neighbor);
                 }
             }
@@ -224,14 +230,31 @@ public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler 
     }
 
     @Override
+    public boolean isFaceDisconnected(net.minecraft.core.Direction direction) {
+        return (this.disconnectedMask & (1 << direction.ordinal())) != 0;
+    }
+
+    @Override
+    public void setFaceDisconnected(net.minecraft.core.Direction direction, boolean disconnected) {
+        int bit = 1 << direction.ordinal();
+        if (disconnected) {
+            this.disconnectedMask |= bit;
+        } else {
+            this.disconnectedMask &= ~bit;
+        }
+        this.setChanged();
+    }
+
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
+        output.putInt("Disconnected", this.disconnectedMask);
         output.putLong("Energy", this.energy);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        this.disconnectedMask = input.getIntOr("Disconnected", 0);
         this.energy = input.getLongOr("Energy", 0L);
     }
 

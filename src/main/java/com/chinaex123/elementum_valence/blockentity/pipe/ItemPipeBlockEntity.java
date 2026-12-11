@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.blockentity.pipe;
 
+import com.chinaex123.elementum_valence.block.pipe.PipeFaceConfig;
 import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.ItemPipeBlock;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
@@ -25,7 +26,8 @@ import java.util.*;
  * 相邻的物品管道视作同一网络：总容量为「管道数量 × 单管容量」，
  * 物品在网络成员间共享存取；每 tick 的传输上限同样是网络总容量。
  */
-public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<ItemResource> {
+public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<ItemResource> , PipeFaceConfig {
+    private int disconnectedMask;
 
     public static final int CAPACITY = 64;
     private final int capacity;
@@ -158,8 +160,12 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
             members.add(member);
             for (Direction direction : Direction.values()) {
                 BlockPos neighbor = current.relative(direction);
+                BlockState currentState = serverLevel.getBlockState(current);
+                BlockState neighborState = serverLevel.getBlockState(neighbor);
                 if (seen.add(neighbor)
-                        && serverLevel.getBlockState(neighbor).getBlock() instanceof ItemPipeBlock) {
+                        && currentState.getValue(ItemPipeBlock.CONNECTIONS[direction.ordinal()])
+                        && neighborState.getBlock() instanceof ItemPipeBlock
+                        && neighborState.getValue(ItemPipeBlock.CONNECTIONS[direction.getOpposite().ordinal()])) {
                     queue.add(neighbor);
                 }
             }
@@ -308,14 +314,31 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
     }
 
     @Override
+    public boolean isFaceDisconnected(net.minecraft.core.Direction direction) {
+        return (this.disconnectedMask & (1 << direction.ordinal())) != 0;
+    }
+
+    @Override
+    public void setFaceDisconnected(net.minecraft.core.Direction direction, boolean disconnected) {
+        int bit = 1 << direction.ordinal();
+        if (disconnected) {
+            this.disconnectedMask |= bit;
+        } else {
+            this.disconnectedMask &= ~bit;
+        }
+        this.setChanged();
+    }
+
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
+        output.putInt("Disconnected", this.disconnectedMask);
         output.store("Item", ItemStack.OPTIONAL_CODEC, this.stack);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        this.disconnectedMask = input.getIntOr("Disconnected", 0);
         this.stack = input.read("Item", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY);
     }
 
