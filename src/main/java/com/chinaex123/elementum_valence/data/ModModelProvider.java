@@ -38,6 +38,7 @@ public class ModModelProvider extends ModelProvider {
         // ==================== 材料 ====================
         itemModels.generateFlatItem(EVItems.WER_PEAT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EVItems.DRIED_PEAT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(EVItems.WRENCH.get(), ModelTemplates.FLAT_ITEM);
         // ==================== 化肥 ====================
         itemModels.generateFlatItem(EVItems.NITROGEN_FERTILIZER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EVItems.PHOSPHORUS_FERTILIZER.get(), ModelTemplates.FLAT_ITEM);
@@ -67,14 +68,13 @@ public class ModModelProvider extends ModelProvider {
         circuitItem(itemModels, EVItems.PCB_ADVANCED_BLUE.get(), ModelTemplates.FLAT_ITEM);
         circuitItem(itemModels, EVItems.PCB_ADVANCED_RED.get(), ModelTemplates.FLAT_ITEM);
         // ==================== 升级模块 ====================
-        moduleItem(itemModels, EVItems.MODULE_OVERCLOCK.get(), ModelTemplates.FLAT_ITEM);
-        moduleItem(itemModels, EVItems.MODULE_OVERDRIVE.get(), ModelTemplates.FLAT_ITEM);
+        moduleItem(itemModels, EVItems.MODULE_OVERCLOCK_1.get(), ModelTemplates.FLAT_ITEM);
+        moduleItem(itemModels, EVItems.MODULE_OVERCLOCK_2.get(), ModelTemplates.FLAT_ITEM);
+        moduleItem(itemModels, EVItems.MODULE_OVERCLOCK_3.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_EXPANSION.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_DENSITY.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_ENERGY_SAVER.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_MUFFLER.get(), ModelTemplates.FLAT_ITEM);
-        moduleItem(itemModels, EVItems.MODULE_EJECTOR.get(), ModelTemplates.FLAT_ITEM);
-        moduleItem(itemModels, EVItems.MODULE_PULLER.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_PARTITION.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_GROW_LIGHT.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_NUTRIENT.get(), ModelTemplates.FLAT_ITEM);
@@ -137,7 +137,11 @@ public class ModModelProvider extends ModelProvider {
             EVBlocks.LOU_SOIL_FARMLAND.get(),
             EVBlocks.FERTILIZED_FARMLAND.get(),
             EVBlocks.MACHINE_CORE.get(),
-            EVBlocks.MATERIAL_ALLOY_FORGE.get()
+            EVBlocks.MATERIAL_ALLOY_FORGE.get(),
+            EVBlocks.ENERGY_PIPE.get(),
+            EVBlocks.FLUID_PIPE.get(),
+            EVBlocks.ITEM_PIPE.get(),
+            EVBlocks.GAS_PIPE.get()
     );
 
     @Override

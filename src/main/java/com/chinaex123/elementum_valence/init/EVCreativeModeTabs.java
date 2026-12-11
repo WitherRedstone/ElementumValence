@@ -120,6 +120,11 @@ public class EVCreativeModeTabs {
         output.accept(EVItems.DECAY_GENERATOR.get());
         output.accept(EVItems.SUPERCRITICAL_GENERATOR.get());
         output.accept(EVItems.MOLTEN_SALT_POWER_STATION.get());
+        // ==================== 管道 ====================
+        output.accept(EVItems.ENERGY_PIPE.get());
+        output.accept(EVItems.FLUID_PIPE.get());
+        output.accept(EVItems.ITEM_PIPE.get());
+        output.accept(EVItems.GAS_PIPE.get());
 
 
         // ==================== 材料 ====================
@@ -154,14 +159,13 @@ public class EVCreativeModeTabs {
         output.accept(EVItems.PCB_ADVANCED_BLUE.get());
         output.accept(EVItems.PCB_ADVANCED_RED.get());
         // ==================== 升级模块 ====================
-        output.accept(EVItems.MODULE_OVERCLOCK.get());
-        output.accept(EVItems.MODULE_OVERDRIVE.get());
+        output.accept(EVItems.MODULE_OVERCLOCK_1.get());
+        output.accept(EVItems.MODULE_OVERCLOCK_2.get());
+        output.accept(EVItems.MODULE_OVERCLOCK_3.get());
         output.accept(EVItems.MODULE_EXPANSION.get());
         output.accept(EVItems.MODULE_DENSITY.get());
         output.accept(EVItems.MODULE_ENERGY_SAVER.get());
         output.accept(EVItems.MODULE_MUFFLER.get());
-        output.accept(EVItems.MODULE_EJECTOR.get());
-        output.accept(EVItems.MODULE_PULLER.get());
         output.accept(EVItems.MODULE_PARTITION.get());
         output.accept(EVItems.MODULE_GROW_LIGHT.get());
         output.accept(EVItems.MODULE_NUTRIENT.get());

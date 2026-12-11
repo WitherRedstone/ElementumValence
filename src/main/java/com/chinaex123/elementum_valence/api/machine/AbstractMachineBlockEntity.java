@@ -1,10 +1,17 @@
 package com.chinaex123.elementum_valence.api.machine;
 
+import com.chinaex123.elementum_core.api.gas.Gas;
+import com.chinaex123.elementum_core.api.gas.GasStack;
+import com.chinaex123.elementum_core.api.gas.IGasHandler;
+import com.chinaex123.elementum_core.api.gas.IGasProvider;
+import com.chinaex123.elementum_core.init.ECCapabilities;
+import com.chinaex123.elementum_core.init.ECGas;
 import com.chinaex123.elementum_valence.util.machine.IOMode;
 import com.chinaex123.elementum_valence.util.machine.IOType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
@@ -20,10 +27,13 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -66,7 +76,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     protected int progress;
     protected int currentProcessTime;
     protected FluidStack fluidOutput = FluidStack.EMPTY;
-    protected FluidStack gasOutput = FluidStack.EMPTY;
+    protected GasStack gasOutput = GasStack.EMPTY;
     protected boolean autoEject;
     protected RedstoneMode redstoneMode = RedstoneMode.IGNORED;
     private int redstonePulse;
@@ -87,7 +97,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 case MAX_ENERGY_INDEX -> spec.energyCapacity();
                 case PROGRESS_INDEX -> progress;
                 case MAX_PROGRESS_INDEX -> currentProcessTime;
-                case FLUID_AMOUNT_INDEX -> spec.hasFluid() ? fluidOutput.getAmount() : 0;
+                case FLUID_AMOUNT_INDEX -> spec.hasFluid() ? fluidOutput.amount() : 0;
                 case FLUID_CAPACITY_INDEX -> spec.fluidCapacity();
                 case FLUID_ID_INDEX ->
                         spec.hasFluid() && !fluidOutput.isEmpty() ? BuiltInRegistries.FLUID.getId(fluidOutput.getFluid()) : 0;
@@ -101,10 +111,10 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                             ? state.getValue(HorizontalDirectionalBlock.FACING).ordinal() : 0;
                 }
                 case AUTO_EJECT_INDEX -> AbstractMachineBlockEntity.this.autoEject ? 1 : 0;
-                case GAS_AMOUNT_INDEX -> spec.hasGas() ? gasOutput.getAmount() : 0;
+                case GAS_AMOUNT_INDEX -> spec.hasGas() ? gasOutput.amount() : 0;
                 case GAS_CAPACITY_INDEX -> spec.gasCapacity();
-                case GAS_ID_INDEX ->
-                        spec.hasGas() && !gasOutput.isEmpty() ? BuiltInRegistries.FLUID.getId(gasOutput.getFluid()) : 0;
+                case GAS_ID_INDEX -> spec.hasGas() && !gasOutput.isEmpty()
+                        ? AbstractMachineBlockEntity.this.gasRegistryId(gasOutput.gas()) : 0;
                 case TYPE_MASK_INDEX -> AbstractMachineBlockEntity.this.getTypeMask();
                 case REDSTONE_MODE_INDEX -> AbstractMachineBlockEntity.this.redstoneMode.ordinal();
                 default -> 0;
@@ -268,7 +278,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         return this.spec.fluidCapacity();
     }
 
-    public FluidStack getGasOutput() {
+    public GasStack getGasOutput() {
         return this.gasOutput;
     }
 
@@ -283,11 +293,17 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         return this.fluidOutput.copy();
     }
 
-    public FluidStack getGasOutputForDisplay() {
+    public GasStack getGasOutputForDisplay() {
         if (!this.spec.hasGas()) {
-            return FluidStack.EMPTY;
+            return GasStack.EMPTY;
         }
-        return this.gasOutput.copy();
+        int amount = this.data.get(GAS_AMOUNT_INDEX);
+        int id = this.data.get(GAS_ID_INDEX);
+        if (amount <= 0 || id <= 0) {
+            return GasStack.EMPTY;
+        }
+        Gas gas = this.gasById(id);
+        return gas == null ? GasStack.EMPTY : new GasStack(gas, amount);
     }
 
     public int getInputSlots() {
@@ -351,37 +367,37 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
             return true;
         }
         return FluidStack.isSameFluidSameComponents(this.fluidOutput, fluid)
-                && this.fluidOutput.getAmount() + fluid.getAmount() <= this.spec.fluidCapacity();
+                && this.fluidOutput.amount() + fluid.amount() <= this.spec.fluidCapacity();
     }
 
     protected void addFluid(FluidStack fluid) {
         if (!this.spec.hasFluid()) {
             return;
         }
-        int total = this.fluidOutput.isEmpty() ? 0 : this.fluidOutput.getAmount();
+        int total = this.fluidOutput.isEmpty() ? 0 : this.fluidOutput.amount();
         this.fluidOutput = new FluidStack(fluid.getFluid(),
-                Math.min(this.spec.fluidCapacity(), total + fluid.getAmount()));
+                Math.min(this.spec.fluidCapacity(), total + fluid.amount()));
         this.setChanged();
     }
 
-    protected boolean canAcceptGas(FluidStack gas) {
+    protected boolean canAcceptGas(GasStack gas) {
         if (!this.spec.hasGas()) {
             return false;
         }
         if (this.gasOutput.isEmpty()) {
             return true;
         }
-        return FluidStack.isSameFluidSameComponents(this.gasOutput, gas)
-                && this.gasOutput.getAmount() + gas.getAmount() <= this.spec.gasCapacity();
+        return this.gasOutput.is(gas)
+                && this.gasOutput.amount() + gas.amount() <= this.spec.gasCapacity();
     }
 
-    protected void addGas(FluidStack gas) {
+    protected void addGas(GasStack gas) {
         if (!this.spec.hasGas()) {
             return;
         }
-        int total = this.gasOutput.isEmpty() ? 0 : this.gasOutput.getAmount();
-        this.gasOutput = new FluidStack(gas.getFluid(),
-                Math.min(this.spec.gasCapacity(), total + gas.getAmount()));
+        int total = this.gasOutput.isEmpty() ? 0 : this.gasOutput.amount();
+        this.gasOutput = new GasStack(gas.gas(),
+                Math.min(this.spec.gasCapacity(), total + gas.amount()));
         this.setChanged();
     }
 
@@ -438,10 +454,10 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
             }
         }
         // 流体
-        ejectFluid(level, pos, this.fluidOutput, IOType.FLUID);
+        ejectFluid(level, pos);
         // 气体
         if (this.spec.hasGas()) {
-            ejectFluid(level, pos, this.gasOutput, IOType.GAS);
+            ejectGas(level, pos);
         }
         // 能量
         if (this.energy > 0) {
@@ -470,12 +486,12 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         }
     }
 
-    private void ejectFluid(Level level, BlockPos pos, FluidStack stack, IOType type) {
-        if (stack.isEmpty()) {
+    private void ejectFluid(Level level, BlockPos pos) {
+        if (this.fluidOutput.isEmpty()) {
             return;
         }
         for (Direction direction : Direction.values()) {
-            IOMode mode = this.getIOMode(direction, type);
+            IOMode mode = this.getIOMode(direction, IOType.FLUID);
             if (mode != IOMode.OUTPUT && mode != IOMode.BOTH) {
                 continue;
             }
@@ -488,26 +504,42 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 continue;
             }
             try (Transaction transaction = Transaction.openRoot()) {
-                FluidResource resource = FluidResource.of(stack);
-                int inserted = handler.insert(resource, stack.getAmount(), transaction);
+                FluidResource resource = FluidResource.of(this.fluidOutput);
+                int inserted = handler.insert(resource, this.fluidOutput.amount(), transaction);
                 if (inserted > 0) {
-                    stack.shrink(inserted);
-                    if (stack.isEmpty()) {
-                        stack = FluidStack.EMPTY;
-                        // 写回字段
-                        if (type == IOType.FLUID) {
-                            this.fluidOutput = FluidStack.EMPTY;
-                        } else {
-                            this.gasOutput = FluidStack.EMPTY;
-                        }
-                    } else if (type == IOType.FLUID) {
-                        this.fluidOutput = stack;
-                    } else {
-                        this.gasOutput = stack;
+                    this.fluidOutput.shrink(inserted);
+                    if (this.fluidOutput.isEmpty()) {
+                        this.fluidOutput = FluidStack.EMPTY;
                     }
                     transaction.commit();
                     this.setChanged();
                 }
+            }
+        }
+    }
+
+    private void ejectGas(Level level, BlockPos pos) {
+        if (this.gasOutput.isEmpty()) {
+            return;
+        }
+        for (Direction direction : Direction.values()) {
+            IOMode mode = this.getIOMode(direction, IOType.GAS);
+            if (mode != IOMode.OUTPUT && mode != IOMode.BOTH) {
+                continue;
+            }
+            BlockPos target = pos.relative(direction);
+            BlockState state = level.getBlockState(target);
+            BlockEntity neighbor = level.getBlockEntity(target);
+            IGasHandler handler = ECCapabilities.GAS.getCapability(level, target, state, neighbor,
+                    direction.getOpposite());
+            if (handler == null) {
+                continue;
+            }
+            int inserted = handler.insertGas(new GasStack(this.gasOutput.gas(), this.gasOutput.amount()),
+                    IGasProvider.Action.EXECUTE);
+            if (inserted > 0) {
+                this.gasOutput = this.gasOutput.shrink(inserted);
+                this.setChanged();
             }
         }
     }
@@ -568,6 +600,281 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         return taken;
     }
 
+    public @Nullable ResourceHandler<ItemResource> itemHandler(@Nullable Direction side) {
+        if (side == null) {
+            return null;
+        }
+        IOMode mode = this.getIOMode(side, IOType.ITEM);
+        if (mode == IOMode.NONE) {
+            return null;
+        }
+        int inputSlots = this.spec.inputSlots();
+        int totalSlots = this.spec.totalSlots();
+        return new ResourceHandler<ItemResource>() {
+            @Override
+            public int size() {
+                return totalSlots;
+            }
+
+            @Override
+            public ItemResource getResource(int index) {
+                return ItemResource.of(AbstractMachineBlockEntity.this.inventory.getItem(index));
+            }
+
+            @Override
+            public long getAmountAsLong(int index) {
+                return AbstractMachineBlockEntity.this.inventory.getItem(index).getCount();
+            }
+
+            @Override
+            public long getCapacityAsLong(int index, ItemResource resource) {
+                return AbstractMachineBlockEntity.this.inventory.getMaxStackSize();
+            }
+
+            @Override
+            public boolean isValid(int index, ItemResource resource) {
+                return !resource.isEmpty() && index >= 0 && index < inputSlots
+                        && (mode == IOMode.INPUT || mode == IOMode.BOTH);
+            }
+
+            @Override
+            public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
+                if (!this.isValid(index, resource) || amount <= 0) {
+                    return 0;
+                }
+                int maxStack = Math.min(AbstractMachineBlockEntity.this.inventory.getMaxStackSize(), resource.getMaxStackSize());
+                ItemStack current = AbstractMachineBlockEntity.this.inventory.getItem(index);
+                if (current.isEmpty()) {
+                    ItemStack stack = resource.toStack(Math.min(amount, maxStack));
+                    int inserted = stack.getCount();
+                    AbstractMachineBlockEntity.this.inventory.setItem(index, stack);
+                    return inserted;
+                }
+                if (!ItemStack.isSameItemSameComponents(current, resource.toStack(1))) {
+                    return 0;
+                }
+                int inserted = Math.min(amount, maxStack - current.getCount());
+                if (inserted > 0) {
+                    current.grow(inserted);
+                    AbstractMachineBlockEntity.this.inventory.setItem(index, current);
+                }
+                return inserted;
+            }
+
+            @Override
+            public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+                if (amount <= 0 || resource.isEmpty() || index < inputSlots || index >= totalSlots
+                        || (mode != IOMode.OUTPUT && mode != IOMode.BOTH)) {
+                    return 0;
+                }
+                ItemStack current = AbstractMachineBlockEntity.this.inventory.getItem(index);
+                if (current.isEmpty() || !ItemStack.isSameItemSameComponents(current, resource.toStack(1))) {
+                    return 0;
+                }
+                int taken = Math.min(amount, current.getCount());
+                current.shrink(taken);
+                AbstractMachineBlockEntity.this.inventory.setItem(index, current.isEmpty() ? ItemStack.EMPTY : current);
+                return taken;
+            }
+        };
+    }
+
+    public @Nullable ResourceHandler<FluidResource> fluidHandler(@Nullable Direction side) {
+        if (side == null || !this.spec.hasFluid()) {
+            return null;
+        }
+        IOMode mode = this.getIOMode(side, IOType.FLUID);
+        if (mode == IOMode.NONE) {
+            return null;
+        }
+        int capacity = this.spec.fluidCapacity();
+        return new ResourceHandler<FluidResource>() {
+            @Override
+            public int size() {
+                return 1;
+            }
+
+            @Override
+            public FluidResource getResource(int index) {
+                return FluidResource.of(AbstractMachineBlockEntity.this.fluidOutput);
+            }
+
+            @Override
+            public long getAmountAsLong(int index) {
+                return AbstractMachineBlockEntity.this.fluidOutput.amount();
+            }
+
+            @Override
+            public long getCapacityAsLong(int index, FluidResource resource) {
+                return capacity;
+            }
+
+            @Override
+            public boolean isValid(int index, FluidResource resource) {
+                return !resource.isEmpty() && (mode == IOMode.INPUT || mode == IOMode.BOTH);
+            }
+
+            @Override
+            public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
+                if (!this.isValid(index, resource) || amount <= 0) {
+                    return 0;
+                }
+                FluidStack current = AbstractMachineBlockEntity.this.fluidOutput;
+                if (!current.isEmpty() && current.getFluid() != resource.getFluid()) {
+                    return 0;
+                }
+                int inserted = Math.min(amount, capacity - current.amount());
+                if (inserted <= 0) {
+                    return 0;
+                }
+                if (current.isEmpty()) {
+                    AbstractMachineBlockEntity.this.fluidOutput = new FluidStack(resource.getFluid(), inserted);
+                } else {
+                    current.grow(inserted);
+                }
+                AbstractMachineBlockEntity.this.setChanged();
+                return inserted;
+            }
+
+            @Override
+            public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
+                if (amount <= 0 || resource.isEmpty() || (mode != IOMode.OUTPUT && mode != IOMode.BOTH)) {
+                    return 0;
+                }
+                FluidStack current = AbstractMachineBlockEntity.this.fluidOutput;
+                if (current.isEmpty() || current.getFluid() != resource.getFluid()) {
+                    return 0;
+                }
+                int taken = Math.min(amount, current.amount());
+                current.shrink(taken);
+                AbstractMachineBlockEntity.this.setChanged();
+                return taken;
+            }
+        };
+    }
+
+    public @Nullable IGasHandler gasHandler(@Nullable Direction side) {
+        if (side == null || !this.spec.hasGas()) {
+            return null;
+        }
+        IOMode mode = this.getIOMode(side, IOType.GAS);
+        if (mode == IOMode.NONE) {
+            return null;
+        }
+        return new IGasHandler() {
+            @Override
+            public int getTanks() {
+                return 1;
+            }
+
+            @Override
+            public GasStack getGasInTank(int tank) {
+                return AbstractMachineBlockEntity.this.gasOutput;
+            }
+
+            @Override
+            public long getTankCapacity(int tank) {
+                return AbstractMachineBlockEntity.this.spec.gasCapacity();
+            }
+
+            @Override
+            public boolean isGasValid(int tank, GasStack stack) {
+                if (stack.isEmpty()) {
+                    return false;
+                }
+                return AbstractMachineBlockEntity.this.gasOutput.isEmpty()
+                        || AbstractMachineBlockEntity.this.gasOutput.is(stack);
+            }
+
+            @Override
+            public int insertGas(GasStack stack, IGasProvider.Action action) {
+                if (mode != IOMode.INPUT && mode != IOMode.BOTH) {
+                    return 0;
+                }
+                if (!this.isGasValid(0, stack)) {
+                    return 0;
+                }
+                int room = AbstractMachineBlockEntity.this.spec.gasCapacity()
+                        - AbstractMachineBlockEntity.this.gasOutput.amount();
+                int accepted = Math.min(stack.amount(), room);
+                if (accepted <= 0) {
+                    return 0;
+                }
+                if (action == IGasProvider.Action.EXECUTE) {
+                    if (AbstractMachineBlockEntity.this.gasOutput.isEmpty()) {
+                        AbstractMachineBlockEntity.this.gasOutput = new GasStack(stack.gas(), accepted);
+                    } else {
+                        AbstractMachineBlockEntity.this.gasOutput =
+                                AbstractMachineBlockEntity.this.gasOutput.grow(accepted);
+                    }
+                    AbstractMachineBlockEntity.this.setChanged();
+                }
+                return accepted;
+            }
+
+            @Override
+            public GasStack extractGas(long amount, IGasProvider.Action action) {
+                if (AbstractMachineBlockEntity.this.gasOutput.isEmpty() || amount <= 0) {
+                    return GasStack.EMPTY;
+                }
+                return this.extractGas(new GasStack(AbstractMachineBlockEntity.this.gasOutput.gas(),
+                        (int) Math.min(amount, Integer.MAX_VALUE)), action);
+            }
+
+            @Override
+            public GasStack extractGas(GasStack stack, IGasProvider.Action action) {
+                if (mode != IOMode.OUTPUT && mode != IOMode.BOTH) {
+                    return GasStack.EMPTY;
+                }
+                if (AbstractMachineBlockEntity.this.gasOutput.isEmpty()
+                        || !AbstractMachineBlockEntity.this.gasOutput.is(stack)) {
+                    return GasStack.EMPTY;
+                }
+                int taken = Math.min(stack.amount(), AbstractMachineBlockEntity.this.gasOutput.amount());
+                if (taken <= 0) {
+                    return GasStack.EMPTY;
+                }
+                GasStack result = new GasStack(AbstractMachineBlockEntity.this.gasOutput.gas(), taken);
+                if (action == IGasProvider.Action.EXECUTE) {
+                    AbstractMachineBlockEntity.this.gasOutput =
+                            AbstractMachineBlockEntity.this.gasOutput.shrink(taken);
+                    AbstractMachineBlockEntity.this.setChanged();
+                }
+                return result;
+            }
+        };
+    }
+
+    private int gasRegistryId(Gas gas) {
+        if (this.level == null) {
+            return 0;
+        }
+        return this.level.registryAccess().lookupOrThrow(ECGas.GAS_REGISTRY_KEY).getId(gas);
+    }
+
+    private @Nullable Gas gasById(int id) {
+        if (this.level == null) {
+            return null;
+        }
+        return this.level.registryAccess().lookupOrThrow(ECGas.GAS_REGISTRY_KEY).byId(id);
+    }
+
+    private static @Nullable Gas gasById(Identifier id) {
+        for (var holder : ECGas.GASES.getEntries()) {
+            if (holder.getId().equals(id)) {
+                return holder.get();
+            }
+        }
+        return null;
+    }
+
+    private @Nullable Identifier gasIdOf(GasStack stack) {
+        if (!this.spec.hasGas() || stack.isEmpty() || this.level == null) {
+            return null;
+        }
+        return this.level.registryAccess().lookupOrThrow(ECGas.GAS_REGISTRY_KEY).getKey(stack.gas());
+    }
+
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
@@ -578,7 +885,11 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         output.putInt("CurrentProcessTime", this.currentProcessTime);
         output.store("FluidOutput", FluidStack.OPTIONAL_CODEC, this.fluidOutput);
         if (this.spec.hasGas()) {
-            output.store("GasOutput", FluidStack.OPTIONAL_CODEC, this.gasOutput);
+            Identifier gasId = this.gasIdOf(this.gasOutput);
+            if (gasId != null) {
+                output.store("GasId", Identifier.CODEC, gasId);
+                output.putInt("GasAmount", this.gasOutput.amount());
+            }
         }
         for (int slot = 0; slot < this.spec.totalSlots(); slot++) {
             output.store("Slot" + slot, ItemStack.OPTIONAL_CODEC, this.inventory.getItem(slot));
@@ -605,7 +916,14 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         this.currentProcessTime = input.getIntOr("CurrentProcessTime", 0);
         input.read("FluidOutput", FluidStack.OPTIONAL_CODEC).ifPresent(stack -> this.fluidOutput = stack);
         if (this.spec.hasGas()) {
-            input.read("GasOutput", FluidStack.OPTIONAL_CODEC).ifPresent(stack -> this.gasOutput = stack);
+            Identifier gasId = input.read("GasId", Identifier.CODEC).orElse(null);
+            int gasAmount = input.getIntOr("GasAmount", 0);
+            if (gasId != null && gasAmount > 0) {
+                Gas gas = gasById(gasId);
+                if (gas != null) {
+                    this.gasOutput = new GasStack(gas, gasAmount);
+                }
+            }
         }
         for (int slot = 0; slot < this.spec.totalSlots(); slot++) {
             final int index = slot;
@@ -623,7 +941,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
             for (IOType type : IOType.values()) {
                 int ordinal = input.getIntOr("io_" + direction.ordinal() + "_" + type.ordinal(), 0);
                 IOMode[] modes = IOMode.values();
-                this.ioConfig.get(direction).put(type, modes[Math.max(0, Math.min(modes.length - 1, ordinal))]);
+                this.ioConfig.get(direction).put(type, modes[Math.clamp(modes.length - 1, 0, ordinal)]);
             }
         }
     }

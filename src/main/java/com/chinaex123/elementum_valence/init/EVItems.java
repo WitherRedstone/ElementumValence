@@ -4,6 +4,7 @@ import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.block.FertilizerType;
 import com.chinaex123.elementum_valence.item.FertilizerItem;
 import com.chinaex123.elementum_valence.item.VariantSoilItem;
+import com.chinaex123.elementum_valence.item.WrenchItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -212,13 +213,6 @@ public interface EVItems {
     /** 熔盐塔发电站 */
     DeferredItem<BlockItem> MOLTEN_SALT_POWER_STATION = ITEMS.registerItem("molten_salt_power_station", props -> new BlockItem(EVBlocks.MOLTEN_SALT_POWER_STATION.get(), props), Item.Properties::new);
 
-
-    // ==================== 材料 ====================
-    /** 湿泥炭 */
-    DeferredItem<Item> WER_PEAT = ITEMS.registerItem("wet_peat", Item::new, Item.Properties::new);
-    /** 干泥炭 */
-    DeferredItem<Item> DRIED_PEAT = ITEMS.registerItem("dried_peat", Item::new, Item.Properties::new);
-
     // ==================== 化肥 ====================
     /** 氮肥 */
     DeferredItem<Item> NITROGEN_FERTILIZER = ITEMS.registerItem("nitrogen_fertilizer", props -> new FertilizerItem(FertilizerType.NITROGEN, props), () -> new Item.Properties().durability(8).rarity(Rarity.RARE));
@@ -276,22 +270,20 @@ public interface EVItems {
     DeferredItem<Item> PCB_ADVANCED_RED = ITEMS.registerItem("pcb_advanced_red", Item::new, Item.Properties::new);
 
     // ==================== 升级模块 ====================
-    /** 超频模块 */
-    DeferredItem<Item> MODULE_OVERCLOCK = ITEMS.registerItem("module_overclock", Item::new, Item.Properties::new);
-    /** 过载模块 */
-    DeferredItem<Item> MODULE_OVERDRIVE = ITEMS.registerItem("module_overdrive", Item::new, Item.Properties::new);
-    /** 扩容模块 */
-    DeferredItem<Item> MODULE_EXPANSION = ITEMS.registerItem("module_expansion", Item::new, Item.Properties::new);
+    /** 超频模块 I */
+    DeferredItem<Item> MODULE_OVERCLOCK_1 = ITEMS.registerItem("module_overclock_1", Item::new, Item.Properties::new);
+    /** 超频模块 II */
+    DeferredItem<Item> MODULE_OVERCLOCK_2 = ITEMS.registerItem("module_overclock_2", Item::new, Item.Properties::new);
+    /** 超频模块 III */
+    DeferredItem<Item> MODULE_OVERCLOCK_3 = ITEMS.registerItem("module_overclock_3", Item::new, Item.Properties::new);
     /** 高密模块 */
     DeferredItem<Item> MODULE_DENSITY = ITEMS.registerItem("module_density", Item::new, Item.Properties::new);
+    /** 扩容模块 */
+    DeferredItem<Item> MODULE_EXPANSION = ITEMS.registerItem("module_expansion", Item::new, Item.Properties::new);
     /** 节能模块 */
     DeferredItem<Item> MODULE_ENERGY_SAVER = ITEMS.registerItem("module_energy_saver", Item::new, Item.Properties::new);
     /** 静音模块 */
     DeferredItem<Item> MODULE_MUFFLER = ITEMS.registerItem("module_muffler", Item::new, Item.Properties::new);
-    /** 弹出模块 */
-    DeferredItem<Item> MODULE_EJECTOR = ITEMS.registerItem("module_ejector", Item::new, Item.Properties::new);
-    /** 抽取模块 */
-    DeferredItem<Item> MODULE_PULLER = ITEMS.registerItem("module_puller", Item::new, Item.Properties::new);
     /** 分格模块 */
     DeferredItem<Item> MODULE_PARTITION = ITEMS.registerItem("module_partition", Item::new, Item.Properties::new);
     /** 补光模块 */
@@ -320,6 +312,24 @@ public interface EVItems {
     DeferredItem<Item> QUANTUM_BATTERY = ITEMS.registerItem("quantum_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
     /** 创造电池 */
     DeferredItem<Item> CREATIVE_BATTERY = ITEMS.registerItem("creative_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
+
+    // ==================== 管道 ====================
+    /** 能量管道 */
+    DeferredItem<BlockItem> ENERGY_PIPE = ITEMS.registerItem("energy_pipe", props -> new BlockItem(EVBlocks.ENERGY_PIPE.get(), props), Item.Properties::new);
+    /** 流体管道 */
+    DeferredItem<BlockItem> FLUID_PIPE = ITEMS.registerItem("fluid_pipe", props -> new BlockItem(EVBlocks.FLUID_PIPE.get(), props), Item.Properties::new);
+    /** 物品管道 */
+    DeferredItem<BlockItem> ITEM_PIPE = ITEMS.registerItem("item_pipe", props -> new BlockItem(EVBlocks.ITEM_PIPE.get(), props), Item.Properties::new);
+    /** 气体管道 */
+    DeferredItem<BlockItem> GAS_PIPE = ITEMS.registerItem("gas_pipe", props -> new BlockItem(EVBlocks.GAS_PIPE.get(), props), Item.Properties::new);
+
+    // ==================== 材料 ====================
+    /** 湿泥炭 */
+    DeferredItem<Item> WER_PEAT = ITEMS.registerItem("wet_peat", Item::new, Item.Properties::new);
+    /** 干泥炭 */
+    DeferredItem<Item> DRIED_PEAT = ITEMS.registerItem("dried_peat", Item::new, Item.Properties::new);
+    /** 扳手 */
+    DeferredItem<Item> WRENCH = ITEMS.registerItem("wrench", WrenchItem::new, () -> new Item.Properties().durability(1));
 
     static void register(IEventBus eventBus){
         ITEMS.register(eventBus);

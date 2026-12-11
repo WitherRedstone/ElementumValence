@@ -1,25 +1,71 @@
 package com.chinaex123.elementum_valence.event;
 
 import com.chinaex123.elementum_valence.ElementumValence;
+import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
+import com.chinaex123.elementum_core.init.ECCapabilities;
 import com.chinaex123.elementum_valence.compat.jei.EVRecipeCache;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
+import com.chinaex123.elementum_valence.util.machine.IOMode;
+import com.chinaex123.elementum_valence.util.machine.IOType;
+import net.minecraft.core.Direction;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 @EventBusSubscriber(modid = ElementumValence.MODID)
 public final class EVForgeEvents {
 
     @SubscribeEvent
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(),
-                (forge, side) -> forge);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), EVForgeEvents::machineEnergyHandler);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), AbstractMachineBlockEntity::itemHandler);
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), AbstractMachineBlockEntity::fluidHandler);
+        event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), AbstractMachineBlockEntity::gasHandler);
+
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_PIPE.get(), (pipe, side) -> pipe);
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.FLUID_PIPE.get(), (pipe, side) -> pipe);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, EVBlockEntities.ITEM_PIPE.get(), (pipe, side) -> pipe);
+        event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.GAS_PIPE.get(), (pipe, side) -> pipe);
+    }
+
+    private static EnergyHandler machineEnergyHandler(AbstractMachineBlockEntity machine, Direction side) {
+        if (side == null) {
+            return null;
+        }
+        IOMode mode = machine.getIOMode(side, IOType.ENERGY);
+        if (mode == IOMode.NONE) {
+            return null;
+        }
+        return new EnergyHandler() {
+            @Override
+            public long getAmountAsLong() {
+                return machine.getAmountAsLong();
+            }
+
+            @Override
+            public long getCapacityAsLong() {
+                return machine.getCapacityAsLong();
+            }
+
+            @Override
+            public int insert(int amount, TransactionContext transaction) {
+                return mode == IOMode.INPUT || mode == IOMode.BOTH ? machine.insert(amount, transaction) : 0;
+            }
+
+            @Override
+            public int extract(int amount, TransactionContext transaction) {
+                return mode == IOMode.OUTPUT || mode == IOMode.BOTH ? machine.extract(amount, transaction) : 0;
+            }
+        };
     }
 
     @SubscribeEvent
     public static void onDatapackSync(OnDatapackSyncEvent event) {
         EVRecipeCache.update(event.getPlayerList().getServer().getRecipeManager().getRecipes());
     }
+
 }

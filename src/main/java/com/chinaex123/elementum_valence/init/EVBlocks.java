@@ -6,6 +6,10 @@ import com.chinaex123.elementum_valence.block.LouSoilFarmlandBlock;
 import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
 import com.chinaex123.elementum_valence.block.VariantSoilBlock;
 import com.chinaex123.elementum_valence.block.machine.MaterialAlloyForgeBlock;
+import com.chinaex123.elementum_valence.block.pipe.EnergyPipeBlock;
+import com.chinaex123.elementum_valence.block.pipe.FluidPipeBlock;
+import com.chinaex123.elementum_valence.block.pipe.GasPipeBlock;
+import com.chinaex123.elementum_valence.block.pipe.ItemPipeBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -109,6 +113,20 @@ public interface EVBlocks {
     /** 振动发电机 */
     DeferredBlock<Block> VIBRATION_GENERATOR = BLOCKS.registerBlock("vibration_generator", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+
+    // ==================== 管道 ====================
+    /** 能量管道 */
+    DeferredBlock<EnergyPipeBlock> ENERGY_PIPE = BLOCKS.registerBlock("energy_pipe", EnergyPipeBlock::new, () ->
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+    /** 流体管道 */
+    DeferredBlock<FluidPipeBlock> FLUID_PIPE = BLOCKS.registerBlock("fluid_pipe", FluidPipeBlock::new, () ->
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+    /** 物品管道 */
+    DeferredBlock<ItemPipeBlock> ITEM_PIPE = BLOCKS.registerBlock("item_pipe", ItemPipeBlock::new, () ->
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
+    /** 气体管道 */
+    DeferredBlock<GasPipeBlock> GAS_PIPE = BLOCKS.registerBlock("gas_pipe", GasPipeBlock::new, () ->
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion());
 
     // ==================== 单机器 ====================
     /** 物质合金炉 */

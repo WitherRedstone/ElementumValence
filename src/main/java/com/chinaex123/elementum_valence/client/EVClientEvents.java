@@ -3,11 +3,13 @@ package com.chinaex123.elementum_valence.client;
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.client.machine.MachineConfigScreen;
 import com.chinaex123.elementum_valence.client.machine.MaterialAlloyForgeScreen;
+import com.chinaex123.elementum_valence.client.pipe.GasPipeParticles;
 import com.chinaex123.elementum_valence.compat.jei.EVRecipeCache;
 import com.chinaex123.elementum_valence.init.EVMenus;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
@@ -25,5 +27,10 @@ public final class EVClientEvents {
     @SubscribeEvent
     public static void onRecipesReceived(RecipesReceivedEvent event) {
         EVRecipeCache.update(event.getRecipeMap().values());
+    }
+
+    @SubscribeEvent
+    public static void onClientTick(ClientTickEvent.Post event) {
+        GasPipeParticles.tick();
     }
 }

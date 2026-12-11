@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "elementum_valence:item/module/module_overdrive"
-  }
-}
