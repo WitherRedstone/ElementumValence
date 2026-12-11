@@ -20,7 +20,9 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import java.util.List;
 
 /**
- * 机器配置窗口：显示机器支持的 IO 类型页签、六面 IO 模式按钮与自动输出开关。
+ * 机器配置窗口
+ * <p>
+ * 显示机器支持的 IO 类型页签、六面 IO 模式按钮与自动输出开关。
  */
 public class MachineConfigOverlay {
     private static final Identifier GUI_TEXTURE = ElementumValence.id("textures/gui/config/config_gui.png");
@@ -90,7 +92,7 @@ public class MachineConfigOverlay {
         this.open = true;
         this.dragging = false;
         this.page = 0;
-        this.selectedType = menu.getSupportedTypes().get(0);
+        this.selectedType = menu.getSupportedTypes().getFirst();
         this.windowX = (GUI_WIDTH - WINDOW_WIDTH) / 2;
         this.windowY = 8;
         this.sendPage(menu, 0);
@@ -205,8 +207,8 @@ public class MachineConfigOverlay {
             case 1 -> Direction.DOWN;
             case 2 -> front;
             case 3 -> front.getOpposite();
-            case 4 -> front.getCounterClockWise();
-            default -> front.getClockWise();
+            case 4 -> front.getClockWise();
+            default -> front.getCounterClockWise();
         };
     }
 

@@ -16,14 +16,22 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
+import java.util.*;
+
 /**
  * 物品管道方块实体。
+ * <p>
+ * 相邻的物品管道视作同一网络：总容量为「管道数量 × 单管容量」，
+ * 物品在网络成员间共享存取；每 tick 的传输上限同样是网络总容量。
  */
 public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<ItemResource> {
+
     public static final int CAPACITY = 64;
-    public static final int TRANSFER_RATE = 8;
+    private static final int MAX_NETWORK_SIZE = 1_024;
 
     private ItemStack stack = ItemStack.EMPTY;
+    private List<ItemPipeBlockEntity> network;
+    private long networkScanTick = -1L;
 
     public ItemPipeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.ITEM_PIPE.get(), pos, state);
@@ -31,25 +39,19 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
 
     public static void serverTick(ItemPipeBlockEntity pipe, ServerLevel level) {
         BlockPos pos = pipe.getBlockPos();
+        List<ItemPipeBlockEntity> net = pipe.network();
+        long capacity = (long) net.size() * CAPACITY;
+        long total = 0L;
+        for (ItemPipeBlockEntity member : net) {
+            total += member.stack.getCount();
+        }
+
         for (Direction direction : Direction.values()) {
             BlockPos neighborPos = pos.relative(direction);
-            BlockState neighborState = level.getBlockState(neighborPos);
-            if (neighborState.getBlock() instanceof ItemPipeBlock) {
-                if (level.getBlockEntity(neighborPos) instanceof ItemPipeBlockEntity other) {
-                    if (!pipe.stack.isEmpty() && other.stack.isEmpty()) {
-                        other.stack = pipe.stack;
-                        pipe.stack = ItemStack.EMPTY;
-                        pipe.setChanged();
-                        other.setChanged();
-                    } else if (!pipe.stack.isEmpty() && !other.stack.isEmpty()
-                            && ItemStack.isSameItemSameComponents(pipe.stack, other.stack)
-                            && other.stack.getCount() < other.stack.getMaxStackSize()) {
-                        other.stack.grow(pipe.stack.getCount());
-                        pipe.stack = ItemStack.EMPTY;
-                        pipe.setChanged();
-                        other.setChanged();
-                    }
-                }
+            if (level.getBlockState(neighborPos).getBlock() instanceof ItemPipeBlock) {
+                continue;
+            }
+            if (!pipe.getBlockState().getValue(ItemPipeBlock.EXTRACTS[direction.ordinal()])) {
                 continue;
             }
             ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, neighborPos,
@@ -57,54 +59,209 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
             if (handler == null) {
                 continue;
             }
-            boolean extractFace = pipe.getBlockState().getValue(ItemPipeBlock.EXTRACTS[direction.ordinal()]);
-            if (extractFace) {
-                if (!pipe.stack.isEmpty() && pipe.stack.getCount() >= pipe.stack.getMaxStackSize()) {
-                    continue;
-                }
-                try (Transaction transaction = Transaction.openRoot()) {
-                    for (int i = 0; i < handler.size(); i++) {
-                        ItemResource resource = handler.getResource(i);
-                        if (resource.isEmpty()) {
-                            continue;
-                        }
-                        int amount = Math.min(TRANSFER_RATE, CAPACITY - (pipe.stack.isEmpty() ? 0 : pipe.stack.getCount()));
-                        int taken = handler.extract(i, resource, amount, transaction);
-                        if (taken > 0) {
-                            if (pipe.stack.isEmpty()) {
-                                pipe.stack = resource.toStack(taken);
-                            } else {
-                                pipe.stack.grow(taken);
-                            }
+            long room = capacity - total;
+            if (room <= 0L) {
+                continue;
+            }
+            try (Transaction transaction = Transaction.openRoot()) {
+                for (int i = 0; i < handler.size() && room > 0L; i++) {
+                    ItemResource resource = handler.getResource(i);
+                    if (resource.isEmpty()) {
+                        continue;
+                    }
+                    int amount = (int) Math.min(capacity, room);
+                    int taken = handler.extract(i, resource, amount, transaction);
+                    if (taken > 0) {
+                        int inserted = pipe.insertInternal(resource, taken);
+                        if (inserted > 0) {
+                            total += inserted;
+                            room -= inserted;
                             transaction.commit();
                             pipe.setChanged();
                         }
-                        break;
                     }
                 }
-            } else if (!pipe.stack.isEmpty()) {
-                ItemResource resource = ItemResource.of(pipe.stack);
+            }
+        }
+
+        for (Direction direction : Direction.values()) {
+            BlockPos neighborPos = pos.relative(direction);
+            if (level.getBlockState(neighborPos).getBlock() instanceof ItemPipeBlock) {
+                continue;
+            }
+            ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, neighborPos,
+                    direction.getOpposite());
+            if (handler == null) {
+                continue;
+            }
+            if (pipe.getBlockState().getValue(ItemPipeBlock.EXTRACTS[direction.ordinal()])) {
+                continue;
+            }
+            if (total <= 0L) {
+                continue;
+            }
+            for (ItemPipeBlockEntity member : net) {
+                if (member.stack.isEmpty()) {
+                    continue;
+                }
+                ItemResource resource = ItemResource.of(member.stack);
+                int amount = (int) Math.min(capacity, member.stack.getCount());
                 try (Transaction transaction = Transaction.openRoot()) {
-                    int remaining = pipe.stack.getCount();
-                    int insertedTotal = 0;
-                    for (int i = 0; i < handler.size() && remaining > 0; i++) {
-                        int inserted = handler.insert(i, resource, remaining, transaction);
-                        if (inserted > 0) {
-                            remaining -= inserted;
-                            insertedTotal += inserted;
+                    int inserted = 0;
+                    for (int i = 0; i < handler.size() && amount > 0; i++) {
+                        int ins = handler.insert(i, resource, amount, transaction);
+                        if (ins > 0) {
+                            inserted += ins;
+                            amount -= ins;
                         }
                     }
-                    if (insertedTotal > 0) {
-                        pipe.stack.shrink(insertedTotal);
-                        if (pipe.stack.isEmpty()) {
-                            pipe.stack = ItemStack.EMPTY;
+                    if (inserted > 0) {
+                        member.stack.shrink(inserted);
+                        if (member.stack.isEmpty()) {
+                            member.stack = ItemStack.EMPTY;
                         }
+                        total -= inserted;
                         transaction.commit();
                         pipe.setChanged();
                     }
                 }
             }
         }
+    }
+
+    public List<ItemPipeBlockEntity> network() {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return List.of(this);
+        }
+        long now = serverLevel.getGameTime();
+        if (this.network != null && this.networkScanTick == now) {
+            return this.network;
+        }
+
+        List<ItemPipeBlockEntity> members = new ArrayList<>();
+        Set<BlockPos> seen = new HashSet<>();
+        Deque<BlockPos> queue = new ArrayDeque<>();
+        seen.add(this.worldPosition);
+        queue.add(this.worldPosition);
+
+        while (!queue.isEmpty() && members.size() < MAX_NETWORK_SIZE) {
+            BlockPos current = queue.poll();
+            if (!serverLevel.isLoaded(current)) {
+                continue;
+            }
+            if (!(serverLevel.getBlockEntity(current) instanceof ItemPipeBlockEntity member)) {
+                continue;
+            }
+            members.add(member);
+            for (Direction direction : Direction.values()) {
+                BlockPos neighbor = current.relative(direction);
+                if (seen.add(neighbor)
+                        && serverLevel.getBlockState(neighbor).getBlock() instanceof ItemPipeBlock) {
+                    queue.add(neighbor);
+                }
+            }
+        }
+
+        if (members.isEmpty()) {
+            members.add(this);
+        }
+        this.network = members;
+        this.networkScanTick = now;
+        return members;
+    }
+
+    public long getNetworkCapacity() {
+        return (long) this.network().size() * CAPACITY;
+    }
+
+    public long getNetworkAmount() {
+        long total = 0L;
+        for (ItemPipeBlockEntity member : this.network()) {
+            total += member.stack.getCount();
+        }
+        return total;
+    }
+
+    private boolean networkAccepts(ItemResource resource) {
+        for (ItemPipeBlockEntity member : this.network()) {
+            if (member.stack.isEmpty()) {
+                continue;
+            }
+            if (!ItemStack.isSameItemSameComponents(member.stack, resource.toStack(1))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private int insertInternal(ItemResource resource, int amount) {
+        if (resource.isEmpty() || amount <= 0) {
+            return 0;
+        }
+        List<ItemPipeBlockEntity> net = this.network();
+        long capacity = (long) net.size() * CAPACITY;
+        long total = 0L;
+        for (ItemPipeBlockEntity member : net) {
+            total += member.stack.getCount();
+        }
+        if (total >= capacity || !this.networkAccepts(resource)) {
+            return 0;
+        }
+        int remaining = (int) Math.min(amount, capacity - total);
+        int inserted = 0;
+        for (ItemPipeBlockEntity member : net) {
+            if (remaining <= 0) {
+                break;
+            }
+            if (!member.stack.isEmpty()
+                    && !ItemStack.isSameItemSameComponents(member.stack, resource.toStack(1))) {
+                continue;
+            }
+            int room = CAPACITY - member.stack.getCount();
+            if (room <= 0) {
+                continue;
+            }
+            int add = Math.min(remaining, room);
+            if (member.stack.isEmpty()) {
+                member.stack = resource.toStack(add);
+            } else {
+                member.stack.grow(add);
+            }
+            remaining -= add;
+            inserted += add;
+        }
+        if (inserted > 0) {
+            this.setChanged();
+        }
+        return inserted;
+    }
+
+    private int extractInternal(ItemResource resource, int amount) {
+        if (resource.isEmpty() || amount <= 0) {
+            return 0;
+        }
+        int remaining = amount;
+        int taken = 0;
+        for (ItemPipeBlockEntity member : this.network()) {
+            if (remaining <= 0) {
+                break;
+            }
+            if (member.stack.isEmpty()
+                    || !ItemStack.isSameItemSameComponents(member.stack, resource.toStack(1))) {
+                continue;
+            }
+            int take = Math.min(remaining, member.stack.getCount());
+            member.stack.shrink(take);
+            if (member.stack.isEmpty()) {
+                member.stack = ItemStack.EMPTY;
+            }
+            remaining -= take;
+            taken += take;
+        }
+        if (taken > 0) {
+            this.setChanged();
+        }
+        return taken;
     }
 
     @Override
@@ -114,17 +271,22 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
 
     @Override
     public ItemResource getResource(int index) {
-        return ItemResource.of(this.stack);
+        for (ItemPipeBlockEntity member : this.network()) {
+            if (!member.stack.isEmpty()) {
+                return ItemResource.of(member.stack);
+            }
+        }
+        return ItemResource.EMPTY;
     }
 
     @Override
     public long getAmountAsLong(int index) {
-        return this.stack.getCount();
+        return this.getNetworkAmount();
     }
 
     @Override
     public long getCapacityAsLong(int index, ItemResource resource) {
-        return CAPACITY;
+        return this.getNetworkCapacity();
     }
 
     @Override
@@ -134,38 +296,12 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
 
     @Override
     public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
-        if (resource.isEmpty() || amount <= 0) {
-            return 0;
-        }
-        if (!this.stack.isEmpty() && !ItemStack.isSameItemSameComponents(this.stack, resource.toStack(1))) {
-            return 0;
-        }
-        int inserted = Math.min(amount, CAPACITY - this.stack.getCount());
-        if (inserted <= 0) {
-            return 0;
-        }
-        if (this.stack.isEmpty()) {
-            this.stack = resource.toStack(inserted);
-        } else {
-            this.stack.grow(inserted);
-        }
-        this.setChanged();
-        return inserted;
+        return this.insertInternal(resource, amount);
     }
 
     @Override
     public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
-        if (this.stack.isEmpty() || amount <= 0 || resource.isEmpty()
-                || !ItemStack.isSameItemSameComponents(this.stack, resource.toStack(1))) {
-            return 0;
-        }
-        int taken = Math.min(amount, this.stack.getCount());
-        this.stack.shrink(taken);
-        if (this.stack.isEmpty()) {
-            this.stack = ItemStack.EMPTY;
-        }
-        this.setChanged();
-        return taken;
+        return this.extractInternal(resource, amount);
     }
 
     @Override

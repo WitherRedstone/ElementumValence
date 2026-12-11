@@ -4,9 +4,9 @@
 	"parent": "block/block",
 	"elements": [
 		{
-			"from": [4, 5, 0],
-			"to": [12, 13, 1],
-			"rotation": {"angle": 0, "axis": "y", "origin": [9, 10, 0.5]},
+			"from": [4, 4, 0],
+			"to": [12, 12, 1],
+			"rotation": {"angle": 0, "axis": "y", "origin": [9, 9, 0.5]},
 			"faces": {
 				"north": {"uv": [0, 0, 8, 8], "texture": "#pipe"},
 				"east": {"uv": [0, 0, 1, 8], "texture": "#pipe"},

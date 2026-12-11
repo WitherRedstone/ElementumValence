@@ -18,14 +18,22 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
+import java.util.*;
+
 /**
  * 流体管道方块实体。
+ * <p>
+ * 相邻的流体管道视作同一网络：总容量为「管道数量 × 单管容量」，
+ * 流体在网络成员间共享存取。
  */
 public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler<FluidResource> {
+
     public static final int CAPACITY = 4_000;
-    public static final int TRANSFER_RATE = 512;
+    private static final int MAX_NETWORK_SIZE = 1_024;
 
     private FluidStack fluid = FluidStack.EMPTY;
+    private List<FluidPipeBlockEntity> network;
+    private long networkScanTick = -1L;
 
     public FluidPipeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.FLUID_PIPE.get(), pos, state);
@@ -33,25 +41,60 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
 
     public static void serverTick(FluidPipeBlockEntity pipe, ServerLevel level) {
         BlockPos pos = pipe.getBlockPos();
+        List<FluidPipeBlockEntity> net = pipe.network();
+        long capacity = (long) net.size() * CAPACITY;
+        long total = 0L;
+        for (FluidPipeBlockEntity member : net) {
+            total += member.fluid.getAmount();
+        }
+        Fluid networkFluid = pipe.networkFluid(net);
+
         for (Direction direction : Direction.values()) {
             BlockPos neighborPos = pos.relative(direction);
-            BlockState neighborState = level.getBlockState(neighborPos);
-            if (neighborState.getBlock() instanceof FluidPipeBlock) {
-                if (level.getBlockEntity(neighborPos) instanceof FluidPipeBlockEntity other) {
-                    if (!pipe.fluid.isEmpty() && !other.fluid.isEmpty()
-                            && pipe.fluid.getFluid() == other.fluid.getFluid()) {
-                        int difference = pipe.fluid.getAmount() - other.fluid.getAmount();
-                        if (difference > 1) {
-                            int amount = Math.min(Math.min(difference / 2, TRANSFER_RATE), CAPACITY - other.fluid.getAmount());
-                            if (amount > 0) {
-                                pipe.fluid.shrink(amount);
-                                other.fluid.grow(amount);
-                                pipe.setChanged();
-                                other.setChanged();
-                            }
+            if (level.getBlockState(neighborPos).getBlock() instanceof FluidPipeBlock) {
+                continue;
+            }
+            if (!pipe.getBlockState().getValue(FluidPipeBlock.EXTRACTS[direction.ordinal()])) {
+                continue;
+            }
+            ResourceHandler<FluidResource> handler = level.getCapability(Capabilities.Fluid.BLOCK, neighborPos,
+                    direction.getOpposite());
+            if (handler == null) {
+                continue;
+            }
+            if (total >= capacity) {
+                continue;
+            }
+            try (Transaction transaction = Transaction.openRoot()) {
+                for (int i = 0; i < handler.size(); i++) {
+                    FluidResource resource = handler.getResource(i);
+                    if (resource.isEmpty()) {
+                        continue;
+                    }
+                    if (networkFluid != null && resource.getFluid() != networkFluid) {
+                        continue;
+                    }
+                    int amount = (int) Math.min(capacity, capacity - total);
+                    if (amount <= 0) {
+                        break;
+                    }
+                    int taken = handler.extract(i, resource, amount, transaction);
+                    if (taken > 0) {
+                        int inserted = pipe.insert(0, resource, taken, transaction);
+                        if (inserted == taken) {
+                            transaction.commit();
+                            total += inserted;
+                            networkFluid = resource.getFluid();
                         }
                     }
+                    break;
                 }
+            }
+        }
+
+        for (Direction direction : Direction.values()) {
+            BlockPos neighborPos = pos.relative(direction);
+            if (level.getBlockState(neighborPos).getBlock() instanceof FluidPipeBlock) {
                 continue;
             }
             ResourceHandler<FluidResource> handler = level.getCapability(Capabilities.Fluid.BLOCK, neighborPos,
@@ -61,49 +104,91 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
             }
             boolean extractFace = pipe.getBlockState().getValue(FluidPipeBlock.EXTRACTS[direction.ordinal()]);
             if (extractFace) {
-                int room = CAPACITY - pipe.fluid.getAmount();
-                if (room <= 0) {
-                    continue;
-                }
-                try (Transaction transaction = Transaction.openRoot()) {
-                    for (int i = 0; i < handler.size(); i++) {
-                        FluidResource resource = handler.getResource(i);
-                        if (resource.isEmpty()) {
-                            continue;
-                        }
-                        int amount = Math.min(TRANSFER_RATE, room);
-                        int taken = handler.extract(i, resource, amount, transaction);
-                        if (taken > 0) {
-                            pipe.fluid = new FluidStack(resource.getFluid(), taken);
-                            transaction.commit();
-                            pipe.setChanged();
-                        }
-                        break;
+                continue;
+            }
+            if (networkFluid == null || total <= 0L) {
+                continue;
+            }
+            FluidResource resource = FluidResource.of(new FluidStack(networkFluid, 1));
+            try (Transaction transaction = Transaction.openRoot()) {
+                int remaining = (int) Math.min(capacity, total);
+                int insertedTotal = 0;
+                for (int i = 0; i < handler.size() && remaining > 0; i++) {
+                    int inserted = handler.insert(i, resource, remaining, transaction);
+                    if (inserted > 0) {
+                        remaining -= inserted;
+                        insertedTotal += inserted;
                     }
                 }
-            } else if (!pipe.fluid.isEmpty()) {
-                FluidResource resource = FluidResource.of(pipe.fluid);
-                try (Transaction transaction = Transaction.openRoot()) {
-                    int remaining = Math.min(TRANSFER_RATE, pipe.fluid.getAmount());
-                    int insertedTotal = 0;
-                    for (int i = 0; i < handler.size() && remaining > 0; i++) {
-                        int inserted = handler.insert(i, resource, remaining, transaction);
-                        if (inserted > 0) {
-                            remaining -= inserted;
-                            insertedTotal += inserted;
-                        }
-                    }
-                    if (insertedTotal > 0) {
-                        pipe.fluid.shrink(insertedTotal);
-                        if (pipe.fluid.isEmpty()) {
-                            pipe.fluid = FluidStack.EMPTY;
-                        }
+                if (insertedTotal > 0) {
+                    int extracted = pipe.extract(0, resource, insertedTotal, transaction);
+                    if (extracted == insertedTotal) {
                         transaction.commit();
-                        pipe.setChanged();
+                        total -= extracted;
                     }
                 }
             }
         }
+    }
+
+    public List<FluidPipeBlockEntity> network() {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return List.of(this);
+        }
+        long now = serverLevel.getGameTime();
+        if (this.network != null && this.networkScanTick == now) {
+            return this.network;
+        }
+
+        List<FluidPipeBlockEntity> members = new ArrayList<>();
+        Set<BlockPos> seen = new HashSet<>();
+        Deque<BlockPos> queue = new ArrayDeque<>();
+        seen.add(this.worldPosition);
+        queue.add(this.worldPosition);
+
+        while (!queue.isEmpty() && members.size() < MAX_NETWORK_SIZE) {
+            BlockPos current = queue.poll();
+            if (!serverLevel.isLoaded(current)) {
+                continue;
+            }
+            if (!(serverLevel.getBlockEntity(current) instanceof FluidPipeBlockEntity member)) {
+                continue;
+            }
+            members.add(member);
+            for (Direction direction : Direction.values()) {
+                BlockPos neighbor = current.relative(direction);
+                if (seen.add(neighbor)
+                        && serverLevel.getBlockState(neighbor).getBlock() instanceof FluidPipeBlock) {
+                    queue.add(neighbor);
+                }
+            }
+        }
+
+        if (members.isEmpty()) {
+            members.add(this);
+        }
+        for (FluidPipeBlockEntity member : members) {
+            member.network = members;
+            member.networkScanTick = now;
+        }
+        return members;
+    }
+
+    private Fluid networkFluid(List<FluidPipeBlockEntity> members) {
+        for (FluidPipeBlockEntity member : members) {
+            if (!member.fluid.isEmpty()) {
+                return member.fluid.getFluid();
+            }
+        }
+        return null;
+    }
+
+    private long networkTotal() {
+        long total = 0L;
+        for (FluidPipeBlockEntity member : this.network()) {
+            total += member.fluid.getAmount();
+        }
+        return total;
     }
 
     @Override
@@ -113,22 +198,27 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
 
     @Override
     public FluidResource getResource(int index) {
-        return FluidResource.of(this.fluid);
+        Fluid fluidType = this.networkFluid(this.network());
+        return fluidType == null ? FluidResource.of(FluidStack.EMPTY) : FluidResource.of(new FluidStack(fluidType, 1));
     }
 
     @Override
     public long getAmountAsLong(int index) {
-        return this.fluid.getAmount();
+        return this.networkTotal();
     }
 
     @Override
     public long getCapacityAsLong(int index, FluidResource resource) {
-        return CAPACITY;
+        return (long) this.network().size() * CAPACITY;
     }
 
     @Override
     public boolean isValid(int index, FluidResource resource) {
-        return !resource.isEmpty();
+        if (resource.isEmpty()) {
+            return false;
+        }
+        Fluid fluidType = this.networkFluid(this.network());
+        return fluidType == null || fluidType == resource.getFluid();
     }
 
     @Override
@@ -136,32 +226,71 @@ public class FluidPipeBlockEntity extends BlockEntity implements ResourceHandler
         if (resource.isEmpty() || amount <= 0) {
             return 0;
         }
-        if (!this.fluid.isEmpty() && this.fluid.getFluid() != resource.getFluid()) {
+        List<FluidPipeBlockEntity> net = this.network();
+        Fluid fluidType = this.networkFluid(net);
+        if (fluidType != null && fluidType != resource.getFluid()) {
             return 0;
         }
-        int inserted = Math.min(amount, CAPACITY - this.fluid.getAmount());
-        if (inserted <= 0) {
+        long capacity = (long) net.size() * CAPACITY;
+        long total = 0L;
+        for (FluidPipeBlockEntity member : net) {
+            total += member.fluid.getAmount();
+        }
+        int toInsert = (int) Math.min((long) amount, capacity - total);
+        if (toInsert <= 0) {
             return 0;
         }
-        if (this.fluid.isEmpty()) {
-            this.fluid = new FluidStack(resource.getFluid(), inserted);
-        } else {
-            this.fluid.grow(inserted);
+        int remaining = toInsert;
+        for (FluidPipeBlockEntity member : net) {
+            if (remaining <= 0) {
+                break;
+            }
+            int memberRoom = CAPACITY - member.fluid.getAmount();
+            if (memberRoom <= 0) {
+                continue;
+            }
+            int moved = Math.min(remaining, memberRoom);
+            if (member.fluid.isEmpty()) {
+                member.fluid = new FluidStack(resource.getFluid(), moved);
+            } else {
+                member.fluid.grow(moved);
+            }
+            member.setChanged();
+            remaining -= moved;
         }
-        this.setChanged();
-        return inserted;
+        return toInsert - remaining;
     }
 
     @Override
     public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
-        if (this.fluid.isEmpty() || amount <= 0 || resource.isEmpty()
-                || this.fluid.getFluid() != resource.getFluid()) {
+        if (resource.isEmpty() || amount <= 0) {
             return 0;
         }
-        int taken = Math.min(amount, this.fluid.getAmount());
-        this.fluid.shrink(taken);
-        this.setChanged();
-        return taken;
+        List<FluidPipeBlockEntity> net = this.network();
+        Fluid fluidType = this.networkFluid(net);
+        if (fluidType == null || fluidType != resource.getFluid()) {
+            return 0;
+        }
+        int remaining = amount;
+        for (FluidPipeBlockEntity member : net) {
+            if (remaining <= 0) {
+                break;
+            }
+            if (member.fluid.isEmpty() || member.fluid.getFluid() != fluidType) {
+                continue;
+            }
+            int moved = Math.min(remaining, member.fluid.getAmount());
+            if (moved <= 0) {
+                continue;
+            }
+            member.fluid.shrink(moved);
+            if (member.fluid.isEmpty()) {
+                member.fluid = FluidStack.EMPTY;
+            }
+            member.setChanged();
+            remaining -= moved;
+        }
+        return amount - remaining;
     }
 
     @Override

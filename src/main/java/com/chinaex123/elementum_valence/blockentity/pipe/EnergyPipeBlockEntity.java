@@ -11,17 +11,43 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
+import java.util.*;
+
 /**
  * 能量管道方块实体。
+ *
+ * <p>相邻的能量管道会被视为同一个网络：容量为「管道数量 × 单管容量」，
+ * 能量在网络成员之间共享存取，而不是每根管道各自为政。</p>
  */
 public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler {
-    public static final int CAPACITY = 4_000;
-    public static final int TRANSFER_RATE = 256;
 
+    public static final int CAPACITY = 4_000;
+    private static final int MAX_NETWORK_SIZE = 1_024;
+
+    private List<EnergyPipeBlockEntity> network;
     private long energy;
+    private long networkScanTick = -1L;
+
+    private final SnapshotJournal<Long> journal = new SnapshotJournal<>() {
+        @Override
+        protected Long createSnapshot() {
+            return energy;
+        }
+
+        @Override
+        protected void revertToSnapshot(Long snapshot) {
+            energy = snapshot;
+        }
+
+        @Override
+        protected void onRootCommit(Long originalState) {
+            setChanged();
+        }
+    };
 
     public EnergyPipeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.ENERGY_PIPE.get(), pos, state);
@@ -29,26 +55,42 @@ public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler 
 
     public static void serverTick(EnergyPipeBlockEntity pipe, ServerLevel level) {
         BlockPos pos = pipe.getBlockPos();
+        List<EnergyPipeBlockEntity> net = pipe.network();
+        long capacity = (long) net.size() * CAPACITY;
+        long total = 0L;
+        for (EnergyPipeBlockEntity member : net) {
+            total += member.energy;
+        }
+
         for (Direction direction : Direction.values()) {
             BlockPos neighborPos = pos.relative(direction);
-            BlockState neighborState = level.getBlockState(neighborPos);
-            if (neighborState.getBlock() instanceof EnergyPipeBlock) {
-                if (level.getBlockEntity(neighborPos) instanceof EnergyPipeBlockEntity other) {
-                    long difference = pipe.energy - other.energy;
-                    if (difference > 1) {
-                        long room = CAPACITY - other.energy;
-                        int amount = (int) Math.min(Math.min(difference / 2, TRANSFER_RATE), room);
-                        if (amount > 0) {
-                            try (Transaction transaction = Transaction.openRoot()) {
-                                int extracted = pipe.extract(amount, transaction);
-                                int inserted = other.insert(extracted, transaction);
-                                if (extracted == inserted) {
-                                    transaction.commit();
-                                }
-                            }
-                        }
-                    }
+            if (level.getBlockState(neighborPos).getBlock() instanceof EnergyPipeBlock) {
+                continue;
+            }
+            if (!pipe.getBlockState().getValue(EnergyPipeBlock.EXTRACTS[direction.ordinal()])) {
+                continue;
+            }
+            EnergyHandler handler = level.getCapability(Capabilities.Energy.BLOCK, neighborPos, direction.getOpposite());
+            if (handler == null) {
+                continue;
+            }
+            int amount = (int) Math.min(capacity, capacity - total);
+            if (amount <= 0) {
+                continue;
+            }
+            try (Transaction transaction = Transaction.openRoot()) {
+                int extracted = handler.extract(amount, transaction);
+                int inserted = pipe.insert(extracted, transaction);
+                if (extracted == inserted) {
+                    transaction.commit();
+                    total += inserted;
                 }
+            }
+        }
+
+        for (Direction direction : Direction.values()) {
+            BlockPos neighborPos = pos.relative(direction);
+            if (level.getBlockState(neighborPos).getBlock() instanceof EnergyPipeBlock) {
                 continue;
             }
             EnergyHandler handler = level.getCapability(Capabilities.Energy.BLOCK, neighborPos, direction.getOpposite());
@@ -56,57 +98,126 @@ public class EnergyPipeBlockEntity extends BlockEntity implements EnergyHandler 
                 continue;
             }
             if (pipe.getBlockState().getValue(EnergyPipeBlock.EXTRACTS[direction.ordinal()])) {
-                // 抽取面：从相邻方块抽取 FE 存进管道
-                int amount = (int) Math.min(TRANSFER_RATE, CAPACITY - pipe.energy);
-                try (Transaction transaction = Transaction.openRoot()) {
-                    int extracted = handler.extract(amount, transaction);
-                    int inserted = pipe.insert(extracted, transaction);
-                    if (extracted == inserted) {
-                        transaction.commit();
-                    }
-                }
-            } else {
-                // 非抽取面：把管道内的 FE 推送到相邻方块（机器等）
-                int amount = (int) Math.min(TRANSFER_RATE, pipe.energy);
-                try (Transaction transaction = Transaction.openRoot()) {
-                    int inserted = handler.insert(amount, transaction);
-                    int extracted = pipe.extract(inserted, transaction);
-                    if (inserted == extracted) {
-                        transaction.commit();
-                    }
+                continue;
+            }
+            int amount = (int) Math.min(capacity, total);
+            if (amount <= 0) {
+                continue;
+            }
+            try (Transaction transaction = Transaction.openRoot()) {
+                int inserted = handler.insert(amount, transaction);
+                int extracted = pipe.extract(inserted, transaction);
+                if (inserted == extracted) {
+                    transaction.commit();
+                    total -= extracted;
                 }
             }
         }
     }
 
+    public List<EnergyPipeBlockEntity> network() {
+        if (!(this.level instanceof ServerLevel serverLevel)) {
+            return List.of(this);
+        }
+        long now = serverLevel.getGameTime();
+        if (this.network != null && this.networkScanTick == now) {
+            return this.network;
+        }
+
+        List<EnergyPipeBlockEntity> members = new ArrayList<>();
+        Set<BlockPos> seen = new HashSet<>();
+        Deque<BlockPos> queue = new ArrayDeque<>();
+        seen.add(this.worldPosition);
+        queue.add(this.worldPosition);
+
+        while (!queue.isEmpty() && members.size() < MAX_NETWORK_SIZE) {
+            BlockPos current = queue.poll();
+            if (!serverLevel.isLoaded(current)) {
+                continue;
+            }
+            if (!(serverLevel.getBlockEntity(current) instanceof EnergyPipeBlockEntity member)) {
+                continue;
+            }
+            members.add(member);
+            for (Direction direction : Direction.values()) {
+                BlockPos neighbor = current.relative(direction);
+                if (seen.add(neighbor)
+                        && serverLevel.getBlockState(neighbor).getBlock() instanceof EnergyPipeBlock) {
+                    queue.add(neighbor);
+                }
+            }
+        }
+
+        if (members.isEmpty()) {
+            members.add(this);
+        }
+        for (EnergyPipeBlockEntity member : members) {
+            member.network = members;
+            member.networkScanTick = now;
+        }
+        return members;
+    }
+
+    public long getNetworkCapacity() {
+        return (long) this.network().size() * CAPACITY;
+    }
+
     @Override
     public long getAmountAsLong() {
-        return this.energy;
+        long total = 0L;
+        for (EnergyPipeBlockEntity member : this.network()) {
+            total += member.energy;
+        }
+        return total;
     }
 
     @Override
     public long getCapacityAsLong() {
-        return CAPACITY;
+        return this.getNetworkCapacity();
     }
 
     @Override
     public int insert(int amount, TransactionContext transaction) {
-        int accepted = (int) Math.min(amount, CAPACITY - this.energy);
-        if (accepted > 0) {
-            this.energy += accepted;
-            this.setChanged();
+        if (amount <= 0) {
+            return 0;
         }
-        return accepted;
+        int remaining = amount;
+        for (EnergyPipeBlockEntity member : this.network()) {
+            if (remaining <= 0) {
+                break;
+            }
+            long room = CAPACITY - member.energy;
+            if (room <= 0L) {
+                continue;
+            }
+            int moved = (int) Math.min((long) remaining, room);
+            member.journal.updateSnapshots(transaction);
+            member.energy += moved;
+            member.setChanged();
+            remaining -= moved;
+        }
+        return amount - remaining;
     }
 
     @Override
     public int extract(int amount, TransactionContext transaction) {
-        int taken = (int) Math.min(amount, this.energy);
-        if (taken > 0) {
-            this.energy -= taken;
-            this.setChanged();
+        if (amount <= 0) {
+            return 0;
         }
-        return taken;
+        int remaining = amount;
+        for (EnergyPipeBlockEntity member : this.network()) {
+            if (remaining <= 0) {
+                break;
+            }
+            int moved = (int) Math.min((long) remaining, member.energy);
+            if (moved > 0) {
+                member.journal.updateSnapshots(transaction);
+                member.energy -= moved;
+                member.setChanged();
+                remaining -= moved;
+            }
+        }
+        return amount - remaining;
     }
 
     @Override

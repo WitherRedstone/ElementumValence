@@ -130,6 +130,7 @@ public class EVCreativeModeTabs {
         // ==================== 材料 ====================
         output.accept(EVItems.WER_PEAT.get());
         output.accept(EVItems.DRIED_PEAT.get());
+        output.accept(EVItems.WRENCH.get());
         // ==================== 化肥 ====================
         output.accept(EVItems.NITROGEN_FERTILIZER.get());
         output.accept(EVItems.PHOSPHORUS_FERTILIZER.get());

@@ -1,6 +1,6 @@
 package com.chinaex123.elementum_valence.item;
 
-import com.chinaex123.elementum_valence.block.pipe.EnergyPipeBlock;
+import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -15,6 +15,6 @@ public class WrenchItem extends Item {
 
     @Override
     public boolean doesSneakBypassUse(ItemStack stack, LevelReader level, BlockPos pos, Player player) {
-        return level.getBlockState(pos).getBlock() instanceof EnergyPipeBlock;
+        return level.getBlockState(pos).getBlock() instanceof AbstractPipeBlock;
     }
 }
