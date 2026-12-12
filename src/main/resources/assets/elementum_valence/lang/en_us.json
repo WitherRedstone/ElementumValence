@@ -328,5 +328,10 @@
   "jade.elementum_valence.harvest_bonus": "Yield Bonus: %s%%",
   "jade.elementum_valence.growth_speed": "Growth Speed: %s%%",
   "jade.elementum_valence.farmland_harvests": "Remaining Harvests: %s/%s",
-  "jade.elementum_valence.fertilizer": "Fertilizer: %s"
+  "jade.elementum_valence.fertilizer": "Fertilizer: %s",
+  "tooltip.elementum_valence.pipe.transfer": "Transfer Rate: ",
+  "tooltip.elementum_valence.pipe.capacity": "Capacity: ",
+  "tooltip.elementum_valence.pipe.unit_item": "items",
+  "jade.elementum_valence.gas_empty": "Empty %s",
+  "config.jade.plugin_elementum_valence.gas_pipe": "Gas Pipes"
 }

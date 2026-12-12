@@ -328,5 +328,10 @@
   "jade.elementum_valence.harvest_bonus": "产量增加：%s%%",
   "jade.elementum_valence.growth_speed": "生长速度：%s%%",
   "jade.elementum_valence.farmland_harvests": "剩余收获次数：%s/%s",
-  "jade.elementum_valence.fertilizer": "肥料：%s"
+  "jade.elementum_valence.fertilizer": "肥料：%s",
+  "tooltip.elementum_valence.pipe.transfer": "传输速度：",
+  "tooltip.elementum_valence.pipe.capacity": "内部容量：",
+  "tooltip.elementum_valence.pipe.unit_item": "个",
+  "jade.elementum_valence.gas_empty": "空 %s",
+  "config.jade.plugin_elementum_valence.gas_pipe": "气体管道"
 }

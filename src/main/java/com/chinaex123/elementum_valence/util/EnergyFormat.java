@@ -16,18 +16,24 @@ public final class EnergyFormat {
             unit++;
         }
         double value = energy / DIVISORS[unit];
-        if (Math.abs(value) >= 999.95 && unit < UNITS.length - 1) {
+        if (Math.abs(value) >= 999.995 && unit < UNITS.length - 1) {
             unit++;
             value = energy / DIVISORS[unit];
         }
-        return trim(value) + UNITS[unit];
+        return trimTrailingZeros(String.format(Locale.ROOT, "%.2f", value)) + UNITS[unit];
     }
 
-    private static String trim(double value) {
-        String text = String.format(Locale.ROOT, "%.1f", value);
-        if (text.endsWith(".0")) {
-            return text.substring(0, text.length() - 2);
+    private static String trimTrailingZeros(String text) {
+        if (!text.contains(".")) {
+            return text;
         }
-        return text;
+        int end = text.length();
+        while (end > 0 && text.charAt(end - 1) == '0') {
+            end--;
+        }
+        if (end > 0 && text.charAt(end - 1) == '.') {
+            end--;
+        }
+        return text.substring(0, end);
     }
 }

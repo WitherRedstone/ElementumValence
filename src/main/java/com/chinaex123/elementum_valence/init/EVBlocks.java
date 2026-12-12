@@ -115,58 +115,54 @@ public interface EVBlocks {
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
 
     // ==================== 管道 ====================
-    private static BlockBehaviour.Properties pipeProperties() {
-        return BlockBehaviour.Properties.of()
-                .mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion();
-    }
     /** 能量管道（钢） */
     DeferredBlock<EnergyPipeBlock> STEEL_ENERGY_PIPE = BLOCKS.registerBlock("steel_energy_pipe",
-            props -> new EnergyPipeBlock(props, 12_800, 12_800), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 6400, 12_800), EVBlocks::pipeProperties);
     /** 能量管道（不锈钢） */
     DeferredBlock<EnergyPipeBlock> STAINLESS_STEEL_ENERGY_PIPE = BLOCKS.registerBlock("stainless_steel_energy_pipe",
-            props -> new EnergyPipeBlock(props, 640_000, 640_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 128_000, 256_000), EVBlocks::pipeProperties);
     /** 能量管道（钛合金） */
     DeferredBlock<EnergyPipeBlock> TITANIUM_GRADE_ENERGY_PIPE = BLOCKS.registerBlock("titanium_grade_energy_pipe",
-            props -> new EnergyPipeBlock(props, 3_200_000, 3_200_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 256_000, 512_000), EVBlocks::pipeProperties);
     /** 能量管道（钕） */
     DeferredBlock<EnergyPipeBlock> NEODYMIUM_ENERGY_PIPE = BLOCKS.registerBlock("neodymium_energy_pipe",
-            props -> new EnergyPipeBlock(props, 12_800_000, 12_800_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 2_048_000, 4_096_000), EVBlocks::pipeProperties);
     /** 物品管道（铜） */
     DeferredBlock<ItemPipeBlock> STEEL_ITEM_PIPE = BLOCKS.registerBlock("steel_item_pipe",
-            props -> new ItemPipeBlock(props, 16, 16), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, 2, 4), EVBlocks::pipeProperties);
     /** 物品管道（不锈钢） */
     DeferredBlock<ItemPipeBlock> STAINLESS_STEEL_ITEM_PIPE = BLOCKS.registerBlock("stainless_steel_item_pipe",
-            props -> new ItemPipeBlock(props, 128, 128), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, 32, 64), EVBlocks::pipeProperties);
     /** 物品管道（钛合金） */
     DeferredBlock<ItemPipeBlock> TITANIUM_GRADE_ITEM_PIPE = BLOCKS.registerBlock("titanium_grade_item_pipe",
-            props -> new ItemPipeBlock(props, 512, 512), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, 64, 128), EVBlocks::pipeProperties);
     /** 物品管道（钕） */
     DeferredBlock<ItemPipeBlock> NEODYMIUM_ITEM_PIPE = BLOCKS.registerBlock("neodymium_item_pipe",
-            props -> new ItemPipeBlock(props, 2_048, 2_048), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, 128, 256), EVBlocks::pipeProperties);
     /** 流体管道（铜） */
     DeferredBlock<FluidPipeBlock> STEEL_FLUID_PIPE = BLOCKS.registerBlock("steel_fluid_pipe",
-            props -> new FluidPipeBlock(props, 3_200, 3_200), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 1_600, 3_200), EVBlocks::pipeProperties);
     /** 流体管道（不锈钢） */
     DeferredBlock<FluidPipeBlock> STAINLESS_STEEL_FLUID_PIPE = BLOCKS.registerBlock("stainless_steel_fluid_pipe",
-            props -> new FluidPipeBlock(props, 64_000, 64_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 64_000, 128_000), EVBlocks::pipeProperties);
     /** 流体管道（钛合金） */
     DeferredBlock<FluidPipeBlock> TITANIUM_GRADE_FLUID_PIPE = BLOCKS.registerBlock("titanium_grade_fluid_pipe",
-            props -> new FluidPipeBlock(props, 320_000, 320_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 256_000, 512_000), EVBlocks::pipeProperties);
     /** 流体管道（钕） */
     DeferredBlock<FluidPipeBlock> NEODYMIUM_FLUID_PIPE = BLOCKS.registerBlock("neodymium_fluid_pipe",
-            props -> new FluidPipeBlock(props, 1_280_000, 1_280_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 1_024_000, 2_048_000), EVBlocks::pipeProperties);
     /** 气体管道（钢） */
     DeferredBlock<GasPipeBlock> STEEL_GAS_PIPE = BLOCKS.registerBlock("steel_gas_pipe",
-            props -> new GasPipeBlock(props, 3_200, 3_200), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 1_600, 3_200), EVBlocks::pipeProperties);
     /** 气体管道（不锈钢） */
     DeferredBlock<GasPipeBlock> STAINLESS_STEEL_GAS_PIPE = BLOCKS.registerBlock("stainless_steel_gas_pipe",
-            props -> new GasPipeBlock(props, 64_000, 64_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 64_000, 128_000), EVBlocks::pipeProperties);
     /** 气体管道（钛合金） */
     DeferredBlock<GasPipeBlock> TITANIUM_GRADE_GAS_PIPE = BLOCKS.registerBlock("titanium_grade_gas_pipe",
-            props -> new GasPipeBlock(props, 320_000, 320_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 256_000, 512_000), EVBlocks::pipeProperties);
     /** 气体管道（钕） */
     DeferredBlock<GasPipeBlock> NEODYMIUM_GAS_PIPE = BLOCKS.registerBlock("neodymium_gas_pipe",
-            props -> new GasPipeBlock(props, 1_280_000, 1_280_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 1_024_000, 2_048_000), EVBlocks::pipeProperties);
 
     // ==================== 单机器 ====================
     /** 物质合金炉 */
@@ -371,6 +367,10 @@ public interface EVBlocks {
     DeferredBlock<Block> REINFORCED_ENERGY_PORT = BLOCKS.registerBlock("reinforced_energy_port", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.METAL).strength(6.0F, 9.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
+    private static BlockBehaviour.Properties pipeProperties() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion();
+    }
 
     static void register(IEventBus eventBus){
         BLOCKS.register(eventBus);
