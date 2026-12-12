@@ -23,6 +23,7 @@ public final class EVNetwork {
         registrar.playToServer(SetMachineIOModePayload.TYPE, SetMachineIOModePayload.STREAM_CODEC, EVNetwork::handleSetMode);
         registrar.playToServer(SetMachineConfigPagePayload.TYPE, SetMachineConfigPagePayload.STREAM_CODEC, EVNetwork::handleSetPage);
         registrar.playToServer(ToggleAutoEjectPayload.TYPE, ToggleAutoEjectPayload.STREAM_CODEC, EVNetwork::handleToggleAutoEject);
+        registrar.playToServer(ToggleAutoPullPayload.TYPE, ToggleAutoPullPayload.STREAM_CODEC, EVNetwork::handleToggleAutoPull);
         registrar.playToServer(SetRedstoneModePayload.TYPE, SetRedstoneModePayload.STREAM_CODEC, EVNetwork::handleSetRedstoneMode);
     }
 
@@ -75,6 +76,13 @@ public final class EVNetwork {
         if (context.player() instanceof ServerPlayer player
                 && player.level().getBlockEntity(payload.pos()) instanceof MaterialAlloyForgeBlockEntity forge) {
             forge.setAutoEject(!forge.isAutoEject());
+        }
+    }
+
+    private static void handleToggleAutoPull(ToggleAutoPullPayload payload, IPayloadContext context) {
+        if (context.player() instanceof ServerPlayer player
+                && player.level().getBlockEntity(payload.pos()) instanceof AbstractMachineBlockEntity machine) {
+            machine.setAutoPull(!machine.isAutoPull());
         }
     }
 

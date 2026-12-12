@@ -288,6 +288,8 @@
   "gui.elementum_valence.config.upgrade.hint": "只能放入模块",
   "gui.elementum_valence.config.auto_eject.on": "自动输出：开",
   "gui.elementum_valence.config.auto_eject.off": "自动输出：关",
+  "gui.elementum_valence.config.auto_pull.on": "自动输入：开",
+  "gui.elementum_valence.config.auto_pull.off": "自动输入：关",
   "gui.elementum_valence.redstone.ignored": "红石检测：已忽略",
   "gui.elementum_valence.redstone.no_signal": "红石检测：无信号运行",
   "gui.elementum_valence.redstone.with_signal": "红石检测：有信号运行",

@@ -4,6 +4,7 @@ import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.network.SetMachineConfigPagePayload;
 import com.chinaex123.elementum_valence.network.SetMachineIOModePayload;
 import com.chinaex123.elementum_valence.network.ToggleAutoEjectPayload;
+import com.chinaex123.elementum_valence.network.ToggleAutoPullPayload;
 import com.chinaex123.elementum_valence.util.machine.IOMode;
 import com.chinaex123.elementum_valence.util.machine.IOType;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -34,8 +35,10 @@ public class MachineConfigOverlay {
     private static final Identifier MODE_BUTTON_BOTH_TEXTURE = ElementumValence.id("textures/gui/config/mode_button_double_sided.png");
     private static final Identifier CLOSE_NORMAL = ElementumValence.id("textures/gui/slot/close_button.png");
     private static final Identifier CLOSE_HOVERED = ElementumValence.id("textures/gui/slot/close_button_hovered.png");
-    private static final Identifier POPUP_NORMAL = ElementumValence.id("textures/gui/slot/popup_button.png");
-    private static final Identifier POPUP_HOVERED = ElementumValence.id("textures/gui/slot/popup_button_hovered.png");
+    private static final Identifier POPUP_NORMAL = ElementumValence.id("textures/gui/slot/auto_eject.png");
+    private static final Identifier POPUP_HOVERED = ElementumValence.id("textures/gui/slot/auto_eject_hovered.png");
+    private static final Identifier PULL_NORMAL = ElementumValence.id("textures/gui/slot/auto_pull.png");
+    private static final Identifier PULL_HOVERED = ElementumValence.id("textures/gui/slot/auto_pull_hovered.png");
 
     private static final int WINDOW_WIDTH = 156;
     private static final int WINDOW_HEIGHT = 135;
@@ -54,6 +57,7 @@ public class MachineConfigOverlay {
     private static final int POPUP_SIZE = 12;
     private static final int POPUP_X = CLOSE_X + 14;
     private static final int POPUP_Y = CLOSE_Y;
+    private static final int PULL_X = POPUP_X + POPUP_SIZE + 2;
 
     private static final int[][] DIRECTION_BUTTON = {
             {67, 46},
@@ -168,6 +172,23 @@ public class MachineConfigOverlay {
                     : "gui.elementum_valence.config.auto_eject.off");
             graphics.setComponentTooltipForNextFrame(Minecraft.getInstance().font, List.of(label), mouseX, mouseY);
         }
+        this.renderPullButton(graphics, menu, x, y, mouseX, mouseY);
+    }
+
+    private void renderPullButton(GuiGraphicsExtractor graphics, AbstractMachineMenu menu, int x, int y,
+                                  int mouseX, int mouseY) {
+        int pullX = x + PULL_X;
+        int pullY = y + POPUP_Y;
+        boolean hovered = this.inRect(mouseX, mouseY, pullX, pullY, POPUP_SIZE, POPUP_SIZE);
+        boolean active = menu.getAutoPull();
+        graphics.blit(RenderPipelines.GUI_TEXTURED, hovered || active ? PULL_HOVERED : PULL_NORMAL,
+                pullX, pullY, 0.0F, 0.0F, POPUP_SIZE, POPUP_SIZE, POPUP_SIZE, POPUP_SIZE);
+        if (hovered) {
+            Component label = Component.translatable(active
+                    ? "gui.elementum_valence.config.auto_pull.on"
+                    : "gui.elementum_valence.config.auto_pull.off");
+            graphics.setComponentTooltipForNextFrame(Minecraft.getInstance().font, List.of(label), mouseX, mouseY);
+        }
     }
 
     private void renderDirectionButtons(GuiGraphicsExtractor graphics, AbstractMachineMenu menu, int x, int y,
@@ -255,6 +276,12 @@ public class MachineConfigOverlay {
 
         if (this.inRect(mx, my, x + POPUP_X, y + POPUP_Y, POPUP_SIZE, POPUP_SIZE)) {
             ClientPacketDistributor.sendToServer(new ToggleAutoEjectPayload(menu.getBlockPos()));
+            playClick();
+            return true;
+        }
+
+        if (this.inRect(mx, my, x + PULL_X, y + POPUP_Y, POPUP_SIZE, POPUP_SIZE)) {
+            ClientPacketDistributor.sendToServer(new ToggleAutoPullPayload(menu.getBlockPos()));
             playClick();
             return true;
         }

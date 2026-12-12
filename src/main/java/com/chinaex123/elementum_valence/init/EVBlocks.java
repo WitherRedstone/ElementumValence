@@ -79,255 +79,255 @@ public interface EVBlocks {
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
     /** 染料发电机 */
     DeferredBlock<Block> DYE_GENERATOR = BLOCKS.registerBlock("dye_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 蒸汽发电机 */
     DeferredBlock<Block> STEAM_GENERATOR = BLOCKS.registerBlock("steam_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 太阳能发电机 */
     DeferredBlock<Block> SOLAR_GENERATOR = BLOCKS.registerBlock("solar_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 星辉发电机 */
     DeferredBlock<Block> STARLIGHT_GENERATOR = BLOCKS.registerBlock("starlight_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 风力发电机 */
     DeferredBlock<Block> WIND_GENERATOR = BLOCKS.registerBlock("wind_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 燃气发电机 */
     DeferredBlock<Block> GAS_GENERATOR = BLOCKS.registerBlock("gas_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 燃油发电机 */
     DeferredBlock<Block> LIQUID_FUEL_GENERATOR = BLOCKS.registerBlock("liquid_fuel_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 温差发电机 */
     DeferredBlock<Block> THERMOELECTRIC_GENERATOR = BLOCKS.registerBlock("thermoelectric_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 压电发电机 */
     DeferredBlock<Block> PIEZOELECTRIC_GENERATOR = BLOCKS.registerBlock("piezoelectric_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 雷暴发电机 */
     DeferredBlock<Block> LIGHTNING_GENERATOR = BLOCKS.registerBlock("lightning_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 生物质发电机 */
     DeferredBlock<Block> BIOMASS_GENERATOR = BLOCKS.registerBlock("biomass_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 振动发电机 */
     DeferredBlock<Block> VIBRATION_GENERATOR = BLOCKS.registerBlock("vibration_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
     // ==================== 管道 ====================
     /** 能量管道（钢） */
     DeferredBlock<EnergyPipeBlock> STEEL_ENERGY_PIPE = BLOCKS.registerBlock("steel_energy_pipe",
-            props -> new EnergyPipeBlock(props, 6400, 12_800), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 12_800, 6400), EVBlocks::pipeProperties);
     /** 能量管道（不锈钢） */
     DeferredBlock<EnergyPipeBlock> STAINLESS_STEEL_ENERGY_PIPE = BLOCKS.registerBlock("stainless_steel_energy_pipe",
-            props -> new EnergyPipeBlock(props, 128_000, 256_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 256_000, 128_000), EVBlocks::pipeProperties);
     /** 能量管道（钛合金） */
     DeferredBlock<EnergyPipeBlock> TITANIUM_GRADE_ENERGY_PIPE = BLOCKS.registerBlock("titanium_grade_energy_pipe",
-            props -> new EnergyPipeBlock(props, 256_000, 512_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 512_000, 256_000), EVBlocks::pipeProperties);
     /** 能量管道（钕） */
     DeferredBlock<EnergyPipeBlock> NEODYMIUM_ENERGY_PIPE = BLOCKS.registerBlock("neodymium_energy_pipe",
-            props -> new EnergyPipeBlock(props, 2_048_000, 4_096_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 4_096_000, 2_048_000), EVBlocks::pipeProperties);
     /** 物品管道（铜） */
     DeferredBlock<ItemPipeBlock> STEEL_ITEM_PIPE = BLOCKS.registerBlock("steel_item_pipe",
-            props -> new ItemPipeBlock(props, 2, 4), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, 4, 2), EVBlocks::pipeProperties);
     /** 物品管道（不锈钢） */
     DeferredBlock<ItemPipeBlock> STAINLESS_STEEL_ITEM_PIPE = BLOCKS.registerBlock("stainless_steel_item_pipe",
-            props -> new ItemPipeBlock(props, 32, 64), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, 64, 32), EVBlocks::pipeProperties);
     /** 物品管道（钛合金） */
     DeferredBlock<ItemPipeBlock> TITANIUM_GRADE_ITEM_PIPE = BLOCKS.registerBlock("titanium_grade_item_pipe",
-            props -> new ItemPipeBlock(props, 64, 128), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, 128, 64), EVBlocks::pipeProperties);
     /** 物品管道（钕） */
     DeferredBlock<ItemPipeBlock> NEODYMIUM_ITEM_PIPE = BLOCKS.registerBlock("neodymium_item_pipe",
-            props -> new ItemPipeBlock(props, 128, 256), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, 256, 128), EVBlocks::pipeProperties);
     /** 流体管道（铜） */
     DeferredBlock<FluidPipeBlock> STEEL_FLUID_PIPE = BLOCKS.registerBlock("steel_fluid_pipe",
-            props -> new FluidPipeBlock(props, 1_600, 3_200), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 3_200, 1_600), EVBlocks::pipeProperties);
     /** 流体管道（不锈钢） */
     DeferredBlock<FluidPipeBlock> STAINLESS_STEEL_FLUID_PIPE = BLOCKS.registerBlock("stainless_steel_fluid_pipe",
-            props -> new FluidPipeBlock(props, 64_000, 128_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 128_000, 64_000), EVBlocks::pipeProperties);
     /** 流体管道（钛合金） */
     DeferredBlock<FluidPipeBlock> TITANIUM_GRADE_FLUID_PIPE = BLOCKS.registerBlock("titanium_grade_fluid_pipe",
-            props -> new FluidPipeBlock(props, 256_000, 512_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 512_000, 256_000), EVBlocks::pipeProperties);
     /** 流体管道（钕） */
     DeferredBlock<FluidPipeBlock> NEODYMIUM_FLUID_PIPE = BLOCKS.registerBlock("neodymium_fluid_pipe",
-            props -> new FluidPipeBlock(props, 1_024_000, 2_048_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 2_048_000, 1_024_000), EVBlocks::pipeProperties);
     /** 气体管道（钢） */
     DeferredBlock<GasPipeBlock> STEEL_GAS_PIPE = BLOCKS.registerBlock("steel_gas_pipe",
-            props -> new GasPipeBlock(props, 1_600, 3_200), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 3_200, 1_600), EVBlocks::pipeProperties);
     /** 气体管道（不锈钢） */
     DeferredBlock<GasPipeBlock> STAINLESS_STEEL_GAS_PIPE = BLOCKS.registerBlock("stainless_steel_gas_pipe",
-            props -> new GasPipeBlock(props, 64_000, 128_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 128_000, 64_000), EVBlocks::pipeProperties);
     /** 气体管道（钛合金） */
     DeferredBlock<GasPipeBlock> TITANIUM_GRADE_GAS_PIPE = BLOCKS.registerBlock("titanium_grade_gas_pipe",
-            props -> new GasPipeBlock(props, 256_000, 512_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 512_000, 256_000), EVBlocks::pipeProperties);
     /** 气体管道（钕） */
     DeferredBlock<GasPipeBlock> NEODYMIUM_GAS_PIPE = BLOCKS.registerBlock("neodymium_gas_pipe",
-            props -> new GasPipeBlock(props, 1_024_000, 2_048_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 2_048_000, 1_024_000), EVBlocks::pipeProperties);
 
     // ==================== 单机器 ====================
     /** 物质合金炉 */
     DeferredBlock<MaterialAlloyForgeBlock> MATERIAL_ALLOY_FORGE = BLOCKS.registerBlock("material_alloy_forge", MaterialAlloyForgeBlock::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质压制机 */
     DeferredBlock<Block> MATERIAL_PRESS = BLOCKS.registerBlock("material_press", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质冷冻机 */
     DeferredBlock<Block> MATERIAL_FREEZER = BLOCKS.registerBlock("material_freezer", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质混合机 */
     DeferredBlock<Block> MATERIAL_MIXER = BLOCKS.registerBlock("material_mixer", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质提取机 */
     DeferredBlock<Block> MATERIAL_EXTRACTOR = BLOCKS.registerBlock("material_extractor", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质分解机 */
     DeferredBlock<Block> MATERIAL_DECOMPOSER = BLOCKS.registerBlock("material_decomposer", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质溶解机 */
     DeferredBlock<Block> MATERIAL_DISSOLVER = BLOCKS.registerBlock("material_dissolver", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质过滤机 */
     DeferredBlock<Block> MATERIAL_FILTER = BLOCKS.registerBlock("material_filter", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质筛分机 */
     DeferredBlock<Block> MATERIAL_SCREENER = BLOCKS.registerBlock("material_screener", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质电解机 */
     DeferredBlock<Block> MATERIAL_ELECTROLYZER = BLOCKS.registerBlock("material_electrolyzer", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质灌注机 */
     DeferredBlock<Block> MATERIAL_INFUSER = BLOCKS.registerBlock("material_infuser", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 物质加热机 */
     DeferredBlock<Block> MATERIAL_HEATER = BLOCKS.registerBlock("material_heater", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 分子裂变炉 */
     DeferredBlock<Block> MOLECULAR_FISSION_FURNACE = BLOCKS.registerBlock("molecular_fission_furnace", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 熔融炉 */
     DeferredBlock<Block> MELTING_FURNACE = BLOCKS.registerBlock("melting_furnace", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 熵变仓 */
     DeferredBlock<Block> ENTROPY_CHAMBER = BLOCKS.registerBlock("entropy_chamber", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 气体灌注机 */
     DeferredBlock<Block> GAS_INFUSER = BLOCKS.registerBlock("gas_infuser", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 流体混合机 */
     DeferredBlock<Block> FLUID_MIXER = BLOCKS.registerBlock("fluid_mixer", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 空气压缩机 */
     DeferredBlock<Block> AIR_COMPRESSOR = BLOCKS.registerBlock("air_compressor", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 流体电解机 */
     DeferredBlock<Block> FLUID_HEATER = BLOCKS.registerBlock("fluid_heater", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 光合舱 */
     DeferredBlock<Block> PHOTOSYNTH_POD = BLOCKS.registerBlock("photosynth_pod", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储液罐 */
     DeferredBlock<Block> FLUID_TANK = BLOCKS.registerBlock("fluid_tank", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 创造储液罐 */
     DeferredBlock<Block> CREATIVE_FLUID_TANK = BLOCKS.registerBlock("creative_fluid_tank", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储气罐 */
     DeferredBlock<Block> GAS_TANK = BLOCKS.registerBlock("gas_tank", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 创造储气罐 */
     DeferredBlock<Block> CREATIVE_GAS_TANK = BLOCKS.registerBlock("creative_gas_tank", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储能舱 */
     DeferredBlock<Block> ENERGY_CELL = BLOCKS.registerBlock("energy_cell", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 创造储能舱 */
     DeferredBlock<Block> CREATIVE_ENERGY_CELL = BLOCKS.registerBlock("creative_energy_cell", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 氢氧合成器 */
     DeferredBlock<Block> OXYHYDROGEN_SYNTHESIZER = BLOCKS.registerBlock("oxyhydrogen_synthesizer", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
     // ==================== 多方块机器 ====================
     /** 流体分馏塔 */
     DeferredBlock<Block> FLUID_FRACTIONATION_TOWER = BLOCKS.registerBlock("fluid_fractionation_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 石油分馏塔 */
     DeferredBlock<Block> PETROLEUM_FRACTIONATION_TOWER = BLOCKS.registerBlock("petroleum_fractionation_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 精馏塔 */
     DeferredBlock<Block> RECTIFICATION_TOWER = BLOCKS.registerBlock("rectification_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 溶解炉 */
     DeferredBlock<Block> DISSOLUTION_FURNACE = BLOCKS.registerBlock("dissolution_furnace", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 辐照塔 */
     DeferredBlock<Block> IRRADIATION_TOWER = BLOCKS.registerBlock("irradiation_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 冷却塔 */
     DeferredBlock<Block> COOLING_TOWER = BLOCKS.registerBlock("cooling_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 回转炉 */
     DeferredBlock<Block> ROTARY_FURNACE = BLOCKS.registerBlock("rotary_furnace", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 裂解塔 */
     DeferredBlock<Block> CRACKING_TOWER = BLOCKS.registerBlock("cracking_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 氡发生器 */
     DeferredBlock<Block> RADON_PRODUCER = BLOCKS.registerBlock("radon_producer", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 粒子加速器 */
     DeferredBlock<Block> PARTICLE_ACCELERATOR = BLOCKS.registerBlock("particle_accelerator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 质子加速器 */
     DeferredBlock<Block> PROTON_ACCELERATOR = BLOCKS.registerBlock("proton_accelerator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 中子捕获塔 */
     DeferredBlock<Block> NEUTRON_CAPTURE_TOWER = BLOCKS.registerBlock("neutron_capture_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 中子辐照塔 */
     DeferredBlock<Block> NEUTRON_IRRADIATION_TOWER = BLOCKS.registerBlock("neutron_irradiation_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 同位素分离塔 */
     DeferredBlock<Block> ISOTOPE_SEPARATION_TOWER = BLOCKS.registerBlock("isotope_separation_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 靶材真空熔炼炉 */
     DeferredBlock<Block> TARGET_VACUUM_FURNACE = BLOCKS.registerBlock("target_vacuum_furnace", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 气体分馏塔 */
     DeferredBlock<Block> GAS_FRACTIONATION_TOWER = BLOCKS.registerBlock("gas_fractionation_tower", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 高压反应釜 */
     DeferredBlock<Block> HIGH_PRESSURE_REACTOR = BLOCKS.registerBlock("high_pressure_reactor", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 离心机 */
     DeferredBlock<Block> CENTRIFUGE_MACHINE = BLOCKS.registerBlock("centrifuge_machine", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储液塔 */
     DeferredBlock<Block> FLUID_SILO = BLOCKS.registerBlock("fluid_silo", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储气塔 */
     DeferredBlock<Block> GAS_SILO = BLOCKS.registerBlock("gas_silo", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储能塔 */
     DeferredBlock<Block> ENERGY_BANK = BLOCKS.registerBlock("energy_bank", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
     // ==================== 多方块发电机 ====================
     /** 裂变发电机 */
     DeferredBlock<Block> FISSION_GENERATOR = BLOCKS.registerBlock("fission_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 聚变发电机 */
     DeferredBlock<Block> FUSION_GENERATOR = BLOCKS.registerBlock("fusion_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 衰变发电机 */
     DeferredBlock<Block> DECAY_GENERATOR = BLOCKS.registerBlock("decay_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 超临界发电机 */
     DeferredBlock<Block> SUPERCRITICAL_GENERATOR = BLOCKS.registerBlock("supercritical_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 熔盐塔发电站 */
     DeferredBlock<Block> MOLTEN_SALT_POWER_STATION = BLOCKS.registerBlock("molten_salt_power_station", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
     // ==================== 多方块机器组合外壳 ====================
     /** 钢制外壳 */
@@ -368,8 +368,7 @@ public interface EVBlocks {
             .mapColor(MapColor.METAL).strength(6.0F, 9.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
     private static BlockBehaviour.Properties pipeProperties() {
-        return BlockBehaviour.Properties.of()
-                .mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.METAL).noOcclusion();
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.2F, 6.0F).sound(SoundType.STONE).noOcclusion();
     }
 
     static void register(IEventBus eventBus){

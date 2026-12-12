@@ -5,8 +5,10 @@ import com.chinaex123.elementum_valence.network.EVNetwork;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
+import com.chinaex123.elementum_valence.config.EVServerConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import org.slf4j.Logger;
 
 @Mod(ElementumValence.MODID)
@@ -23,6 +25,7 @@ public class ElementumValence {
         EVRecipes.register(modEventBus);
         EVMenus.register(modEventBus);
         modEventBus.addListener(EVNetwork::register);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, EVServerConfig.SPEC);
     }
 
     public static Identifier id(String name) {

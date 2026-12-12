@@ -28,6 +28,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -64,11 +65,15 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     public static final int GAS_ID_INDEX = 39;
     public static final int TYPE_MASK_INDEX = 40;
     public static final int REDSTONE_MODE_INDEX = 41;
-    public static final int DATA_COUNT = 42;
+    public static final int AUTO_PULL_INDEX = 42;
+    public static final int DATA_COUNT = 43;
 
     protected final MachineSpec spec;
     protected final SimpleContainer inventory;
     protected final SimpleContainer upgradeInventory;
+
+    /** 物品 FE 充能槽（1 格）：把物品里的 FE 输入机器，或按规格把机器 FE 输出到物品。 */
+    protected final SimpleContainer energySlot = new SimpleContainer(1);
 
     private final EnumMap<Direction, EnumMap<IOType, IOMode>> ioConfig = new EnumMap<>(Direction.class);
 
@@ -78,6 +83,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     protected FluidStack fluidOutput = FluidStack.EMPTY;
     protected GasStack gasOutput = GasStack.EMPTY;
     protected boolean autoEject;
+    protected boolean autoPull;
     protected RedstoneMode redstoneMode = RedstoneMode.IGNORED;
     private int redstonePulse;
     private int lastSignal;
@@ -117,6 +123,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                         ? AbstractMachineBlockEntity.this.gasRegistryId(gasOutput.gas()) : 0;
                 case TYPE_MASK_INDEX -> AbstractMachineBlockEntity.this.getTypeMask();
                 case REDSTONE_MODE_INDEX -> AbstractMachineBlockEntity.this.redstoneMode.ordinal();
+                case AUTO_PULL_INDEX -> AbstractMachineBlockEntity.this.autoPull ? 1 : 0;
                 default -> 0;
             };
         }
@@ -189,6 +196,10 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         return this.upgradeInventory;
     }
 
+    public Container getEnergySlot() {
+        return this.energySlot;
+    }
+
     public ContainerData getData() {
         return this.data;
     }
@@ -249,6 +260,15 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
 
     public void setAutoEject(boolean autoEject) {
         this.autoEject = autoEject;
+        this.setChanged();
+    }
+
+    public boolean isAutoPull() {
+        return this.autoPull;
+    }
+
+    public void setAutoPull(boolean autoPull) {
+        this.autoPull = autoPull;
         this.setChanged();
     }
 
@@ -423,6 +443,12 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         if (be.autoEject) {
             be.ejectOutputs(level, pos);
         }
+        if (be.autoPull) {
+            be.pullInputs(level, pos);
+        }
+        if (be.spec.hasEnergySlot()) {
+            be.transferItemEnergy(level, pos);
+        }
         be.updateRedstonePulse(level, pos);
         if (be.isRedstoneAllowed(level, pos)) {
             be.processRecipe((ServerLevel) level, pos);
@@ -555,6 +581,204 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
             if (inserted > 0) {
                 this.gasOutput = this.gasOutput.shrink(inserted);
                 this.setChanged();
+            }
+        }
+    }
+
+    /**
+     * 物品 FE 充能槽：先把物品里的 FE 输入机器；若规格允许输出，再把机器 FE 注入物品。
+     */
+    protected void transferItemEnergy(Level level, BlockPos pos) {
+        ItemStack stack = this.energySlot.getItem(0);
+        if (stack.isEmpty()) {
+            return;
+        }
+        EnergyHandler handler = ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM);
+        if (handler == null) {
+            return;
+        }
+        if (this.energy < this.spec.energyCapacity()) {
+            long room = this.spec.energyCapacity() - this.energy;
+            try (Transaction transaction = Transaction.openRoot()) {
+                int extracted = handler.extract((int) Math.min(room, Integer.MAX_VALUE), transaction);
+                if (extracted > 0) {
+                    this.energy += extracted;
+                    transaction.commit();
+                    this.setChanged();
+                }
+            }
+        }
+        if (this.spec.hasEnergySlotOutput() && this.energy > 0) {
+            try (Transaction transaction = Transaction.openRoot()) {
+                int inserted = handler.insert((int) Math.min(this.energy, Integer.MAX_VALUE), transaction);
+                if (inserted > 0) {
+                    this.energy -= inserted;
+                    transaction.commit();
+                    this.setChanged();
+                }
+            }
+        }
+    }
+
+    protected void pullInputs(Level level, BlockPos pos) {
+        // 物品：从相邻容器抽到输入槽
+        for (Direction direction : Direction.values()) {
+            IOMode mode = this.getIOMode(direction, IOType.ITEM);
+            if (mode != IOMode.INPUT && mode != IOMode.BOTH) {
+                continue;
+            }
+            if (!(level.getBlockEntity(pos.relative(direction)) instanceof Container container)) {
+                continue;
+            }
+            for (int slot = 0; slot < container.getContainerSize(); slot++) {
+                ItemStack stack = container.getItem(slot);
+                if (stack.isEmpty()) {
+                    continue;
+                }
+                ItemStack taken = container.removeItem(slot, stack.getCount());
+                if (taken.isEmpty()) {
+                    continue;
+                }
+                ItemStack remainder = this.insertIntoInputSlots(taken);
+                if (!remainder.isEmpty()) {
+                    insertIntoContainer(container, remainder);
+                }
+            }
+        }
+        // 流体
+        if (this.spec.hasFluid()) {
+            this.pullFluid(level, pos);
+        }
+        // 气体
+        if (this.spec.hasGas()) {
+            this.pullGas(level, pos);
+        }
+        // 能量
+        this.pullEnergy(level, pos);
+        this.setChanged();
+    }
+
+    private ItemStack insertIntoInputSlots(ItemStack stack) {
+        ItemStack remaining = stack;
+        int inputSlots = this.spec.inputSlots();
+        for (int slot = 0; slot < inputSlots; slot++) {
+            if (!this.inventory.canPlaceItem(slot, remaining)) {
+                continue;
+            }
+            ItemStack existing = this.inventory.getItem(slot);
+            if (existing.isEmpty()) {
+                this.inventory.setItem(slot, remaining.copy());
+                return ItemStack.EMPTY;
+            }
+            if (ItemStack.isSameItemSameComponents(existing, remaining)) {
+                int moved = Math.min(existing.getMaxStackSize() - existing.getCount(), remaining.getCount());
+                if (moved > 0) {
+                    existing.grow(moved);
+                    remaining.shrink(moved);
+                    this.inventory.setItem(slot, existing);
+                    if (remaining.isEmpty()) {
+                        return ItemStack.EMPTY;
+                    }
+                }
+            }
+        }
+        return remaining;
+    }
+
+    private void pullFluid(Level level, BlockPos pos) {
+        for (Direction direction : Direction.values()) {
+            IOMode mode = this.getIOMode(direction, IOType.FLUID);
+            if (mode != IOMode.INPUT && mode != IOMode.BOTH) {
+                continue;
+            }
+            BlockPos target = pos.relative(direction);
+            BlockState state = level.getBlockState(target);
+            BlockEntity neighbor = level.getBlockEntity(target);
+            var handler = Capabilities.Fluid.BLOCK.getCapability(level, target, state, neighbor,
+                    direction.getOpposite());
+            if (handler == null) {
+                continue;
+            }
+            for (int tank = 0; tank < handler.size(); tank++) {
+                FluidResource resource = handler.getResource(tank);
+                if (resource.isEmpty()) {
+                    continue;
+                }
+                FluidStack incoming = new FluidStack(resource.getFluid(),
+                        (int) Math.min(Integer.MAX_VALUE, handler.getAmountAsLong(tank)));
+                if (!this.canAcceptFluid(incoming)) {
+                    continue;
+                }
+                try (Transaction transaction = Transaction.openRoot()) {
+                    int extracted = handler.extract(tank, resource, this.spec.fluidCapacity(), transaction);
+                    if (extracted > 0) {
+                        this.addFluid(new FluidStack(resource.getFluid(), extracted));
+                        transaction.commit();
+                    }
+                }
+            }
+        }
+    }
+
+    private void pullGas(Level level, BlockPos pos) {
+        for (Direction direction : Direction.values()) {
+            IOMode mode = this.getIOMode(direction, IOType.GAS);
+            if (mode != IOMode.INPUT && mode != IOMode.BOTH) {
+                continue;
+            }
+            BlockPos target = pos.relative(direction);
+            BlockState state = level.getBlockState(target);
+            BlockEntity neighbor = level.getBlockEntity(target);
+            IGasHandler handler = ECCapabilities.GAS.getCapability(level, target, state, neighbor,
+                    direction.getOpposite());
+            if (handler == null) {
+                continue;
+            }
+            GasStack first = GasStack.EMPTY;
+            for (int tank = 0; tank < handler.getTanks(); tank++) {
+                GasStack gas = handler.getGasInTank(tank);
+                if (!gas.isEmpty()) {
+                    first = gas;
+                    break;
+                }
+            }
+            if (first.isEmpty() || !this.canAcceptGas(first)) {
+                continue;
+            }
+            GasStack pulled = handler.extractGas(this.spec.gasCapacity(), IGasProvider.Action.EXECUTE);
+            if (!pulled.isEmpty() && (this.gasOutput.isEmpty() || this.gasOutput.is(pulled))) {
+                this.addGas(pulled);
+            }
+        }
+    }
+
+    private void pullEnergy(Level level, BlockPos pos) {
+        long needed = this.spec.energyCapacity() - this.energy;
+        if (needed <= 0) {
+            return;
+        }
+        for (Direction direction : Direction.values()) {
+            IOMode mode = this.getIOMode(direction, IOType.ENERGY);
+            if (mode != IOMode.INPUT && mode != IOMode.BOTH) {
+                continue;
+            }
+            BlockPos target = pos.relative(direction);
+            BlockState state = level.getBlockState(target);
+            BlockEntity neighbor = level.getBlockEntity(target);
+            EnergyHandler handler = Capabilities.Energy.BLOCK.getCapability(level, target, state, neighbor,
+                    direction.getOpposite());
+            if (handler == null) {
+                continue;
+            }
+            try (Transaction transaction = Transaction.openRoot()) {
+                int extracted = handler.extract((int) Math.min(needed, Integer.MAX_VALUE), transaction);
+                if (extracted > 0) {
+                    this.energy += extracted;
+                    transaction.commit();
+                }
+            }
+            if (this.energy >= this.spec.energyCapacity()) {
+                break;
             }
         }
     }
@@ -895,6 +1119,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         super.saveAdditional(output);
         output.putLong("Energy", this.energy);
         output.putBoolean("AutoEject", this.autoEject);
+        output.putBoolean("AutoPull", this.autoPull);
         output.putInt("RedstoneMode", this.redstoneMode.ordinal());
         output.putInt("Progress", this.progress);
         output.putInt("CurrentProcessTime", this.currentProcessTime);
@@ -912,6 +1137,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         for (int slot = 0; slot < this.spec.upgradeSlots(); slot++) {
             output.store("UpgradeSlot" + slot, ItemStack.OPTIONAL_CODEC, this.upgradeInventory.getItem(slot));
         }
+        output.store("EnergySlot", ItemStack.OPTIONAL_CODEC, this.energySlot.getItem(0));
         for (Direction direction : Direction.values()) {
             for (IOType type : IOType.values()) {
                 output.putInt("io_" + direction.ordinal() + "_" + type.ordinal(),
@@ -925,6 +1151,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         super.loadAdditional(input);
         this.energy = input.getLongOr("Energy", 0L);
         this.autoEject = input.getBooleanOr("AutoEject", false);
+        this.autoPull = input.getBooleanOr("AutoPull", false);
         RedstoneMode[] redstoneModes = RedstoneMode.values();
         this.redstoneMode = redstoneModes[Math.floorMod(input.getIntOr("RedstoneMode", 0), redstoneModes.length)];
         this.progress = input.getIntOr("Progress", 0);
@@ -952,6 +1179,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         }
         input.read("UpgradeSlot", ItemStack.OPTIONAL_CODEC)
                 .ifPresent(stack -> this.upgradeInventory.setItem(0, stack));
+        input.read("EnergySlot", ItemStack.OPTIONAL_CODEC)
+                .ifPresent(stack -> this.energySlot.setItem(0, stack));
         for (Direction direction : Direction.values()) {
             for (IOType type : IOType.values()) {
                 int ordinal = input.getIntOr("io_" + direction.ordinal() + "_" + type.ordinal(), 0);

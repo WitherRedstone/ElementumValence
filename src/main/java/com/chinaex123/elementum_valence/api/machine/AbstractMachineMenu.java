@@ -122,6 +122,10 @@ public abstract class AbstractMachineMenu extends AbstractContainerMenu {
         return this.data.get(AbstractMachineBlockEntity.AUTO_EJECT_INDEX) != 0;
     }
 
+    public boolean getAutoPull() {
+        return this.data.get(AbstractMachineBlockEntity.AUTO_PULL_INDEX) != 0;
+    }
+
     public RedstoneMode getRedstoneMode() {
         RedstoneMode[] modes = RedstoneMode.values();
         return modes[Math.floorMod(this.data.get(AbstractMachineBlockEntity.REDSTONE_MODE_INDEX), modes.length)];

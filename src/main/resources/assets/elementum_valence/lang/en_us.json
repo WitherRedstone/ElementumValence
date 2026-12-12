@@ -288,6 +288,8 @@
   "gui.elementum_valence.config.upgrade.hint": "Modules only",
   "gui.elementum_valence.config.auto_eject.on": "Auto Eject: On",
   "gui.elementum_valence.config.auto_eject.off": "Auto Eject: Off",
+  "gui.elementum_valence.config.auto_pull.on": "Auto Pull: On",
+  "gui.elementum_valence.config.auto_pull.off": "Auto Pull: Off",
   "gui.elementum_valence.redstone.ignored": "Redstone: Ignored",
   "gui.elementum_valence.redstone.no_signal": "Redstone: Run Without Signal",
   "gui.elementum_valence.redstone.with_signal": "Redstone: Run With Signal",

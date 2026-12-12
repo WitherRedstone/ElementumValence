@@ -34,12 +34,9 @@ public final class EVForgeEvents {
 
     private static EnergyHandler machineEnergyHandler(AbstractMachineBlockEntity machine, Direction side) {
         if (side == null) {
-            return null;
+            return machine;
         }
         IOMode mode = machine.getIOMode(side, IOType.ENERGY);
-        if (mode == IOMode.NONE) {
-            return null;
-        }
         return new EnergyHandler() {
             @Override
             public long getAmountAsLong() {

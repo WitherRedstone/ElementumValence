@@ -2,6 +2,7 @@ package com.chinaex123.elementum_valence.blockentity.machine;
 
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.MachineSpec;
+import com.chinaex123.elementum_valence.config.EVServerConfig;
 import com.chinaex123.elementum_valence.client.menu.MaterialAlloyForgeMenu;
 import com.chinaex123.elementum_valence.crafting.recipe.MaterialAlloyForgeInput;
 import com.chinaex123.elementum_valence.crafting.recipe.MaterialAlloyForgeRecipe;
@@ -35,7 +36,8 @@ public class MaterialAlloyForgeBlockEntity extends AbstractMachineBlockEntity {
 
     public MaterialAlloyForgeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), pos, state,
-                new MachineSpec(MAX_ENERGY, FLUID_CAPACITY, 0, INPUT_SLOTS, OUTPUT_SLOTS, 6));
+                new MachineSpec(EVServerConfig.ALLOY_FORGE_ENERGY_CAPACITY.get(), FLUID_CAPACITY, 0,
+                        INPUT_SLOTS, OUTPUT_SLOTS, 6, true, false));
     }
 
     @Override
@@ -130,6 +132,6 @@ public class MaterialAlloyForgeBlockEntity extends AbstractMachineBlockEntity {
 
     @Override
     public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
-        return new MaterialAlloyForgeMenu(containerId, playerInventory, this.inventory, this.upgradeInventory, this.data);
+        return new MaterialAlloyForgeMenu(containerId, playerInventory, this.inventory, this.upgradeInventory, this.energySlot, this.data);
     }
 }

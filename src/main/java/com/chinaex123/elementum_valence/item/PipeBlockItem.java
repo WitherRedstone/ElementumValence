@@ -32,12 +32,12 @@ public class PipeBlockItem extends BlockItem {
         String unit = this.unit();
         consumer.accept(Component.translatable("tooltip.elementum_valence.pipe.transfer")
                 .withStyle(ChatFormatting.AQUA)
-                .append(Component.literal(EnergyFormat.format(pipe.getPipeTransferRate()) + " " + unit + "/t")
-                        .withStyle(ChatFormatting.WHITE)));
+                .append(Component.literal(EnergyFormat.format(pipe.getPipeTransferRate())).withStyle(ChatFormatting.WHITE))
+                .append(Component.literal(" " + unit + "/t").withStyle(ChatFormatting.AQUA)));
         consumer.accept(Component.translatable("tooltip.elementum_valence.pipe.capacity")
                 .withStyle(ChatFormatting.AQUA)
-                .append(Component.literal(EnergyFormat.format(pipe.getPipeCapacity()) + " " + unit)
-                        .withStyle(ChatFormatting.WHITE)));
+                .append(Component.literal(EnergyFormat.format(pipe.getPipeCapacity())).withStyle(ChatFormatting.WHITE))
+                .append(Component.literal(" " + unit).withStyle(ChatFormatting.AQUA)));
     }
 
     private String unit() {

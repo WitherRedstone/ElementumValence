@@ -11,6 +11,8 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 
 /**
  * 物质合金炉菜单。
@@ -21,7 +23,11 @@ public class MaterialAlloyForgeMenu extends AbstractMachineMenu {
     private static final int OUTPUT_SLOT_COUNT = 6;
     private static final int CONTAINER_SLOTS = INPUT_SLOT_COUNT + OUTPUT_SLOT_COUNT;
     private static final int UPGRADE_SLOT_COUNT = 6;
-    private static final int PLAYER_START = CONTAINER_SLOTS + UPGRADE_SLOT_COUNT;
+    private static final int ENERGY_SLOT_INDEX = CONTAINER_SLOTS + UPGRADE_SLOT_COUNT;
+    private static final int PLAYER_START = ENERGY_SLOT_INDEX + 1;
+
+    private static final int ENERGY_SLOT_X = 80;
+    private static final int ENERGY_SLOT_Y = 51;
 
     private static final int[] INPUT_X = {26, 44};
     private static final int[] INPUT_Y = {15, 33, 51};
@@ -34,11 +40,12 @@ public class MaterialAlloyForgeMenu extends AbstractMachineMenu {
         this(containerId, playerInventory,
                 new SimpleContainer(CONTAINER_SLOTS),
                 new SimpleContainer(UPGRADE_SLOT_COUNT),
+                new SimpleContainer(1),
                 new SimpleContainerData(AbstractMachineBlockEntity.DATA_COUNT));
     }
 
     public MaterialAlloyForgeMenu(int containerId, Inventory playerInventory, Container container,
-                                  Container upgradeContainer, ContainerData data) {
+                                  Container upgradeContainer, Container energyContainer, ContainerData data) {
         super(EVMenus.MATERIAL_ALLOY_FORGE.get(), containerId, container, upgradeContainer, data,
                 CONTAINER_SLOTS, UPGRADE_SLOT_COUNT);
 
@@ -58,6 +65,13 @@ public class MaterialAlloyForgeMenu extends AbstractMachineMenu {
             }
         }
         this.addUpgradeSlots(upgradeContainer, UPGRADE_SLOT_COUNT);
+        this.addSlot(new Slot(energyContainer, 0, ENERGY_SLOT_X, ENERGY_SLOT_Y) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return !stack.isEmpty()
+                        && Capabilities.Energy.ITEM.getCapability(stack, ItemAccess.forStack(stack)) != null;
+            }
+        });
         this.addPlayerSlots(playerInventory, INVENTORY_Y, HOTBAR_Y);
         this.addDataSlots(data);
     }
@@ -74,12 +88,19 @@ public class MaterialAlloyForgeMenu extends AbstractMachineMenu {
             if (!this.moveItemStackTo(stack, PLAYER_START, this.slots.size(), true)) {
                 return ItemStack.EMPTY;
             }
-        } else if (index >= CONTAINER_SLOTS && index < PLAYER_START) {
+        } else if (index >= CONTAINER_SLOTS && index < ENERGY_SLOT_INDEX) {
+            if (!this.moveItemStackTo(stack, PLAYER_START, this.slots.size(), true)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (index == ENERGY_SLOT_INDEX) {
             if (!this.moveItemStackTo(stack, PLAYER_START, this.slots.size(), true)) {
                 return ItemStack.EMPTY;
             }
         } else {
-            if (!this.moveItemStackTo(stack, 0, INPUT_SLOT_COUNT, false)) {
+            if (Capabilities.Energy.ITEM.getCapability(stack, ItemAccess.forStack(stack)) != null
+                    && this.slots.get(ENERGY_SLOT_INDEX).getItem().isEmpty()
+                    && this.moveItemStackTo(stack, ENERGY_SLOT_INDEX, ENERGY_SLOT_INDEX + 1, false)) {
+            } else if (!this.moveItemStackTo(stack, 0, INPUT_SLOT_COUNT, false)) {
                 return ItemStack.EMPTY;
             }
         }
