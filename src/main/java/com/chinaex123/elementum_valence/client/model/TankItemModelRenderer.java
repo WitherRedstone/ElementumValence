@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.TypedEntityData;
@@ -24,6 +25,8 @@ import org.joml.Vector3fc;
 import java.util.function.Consumer;
 
 public final class TankItemModelRenderer implements SpecialModelRenderer<TankItemModelRenderer.TankData> {
+
+    private static final Identifier GAS_TEXTURE = Identifier.fromNamespaceAndPath("elementum_core", "textures/gui/gas_texture.png");
     private final Bounds bounds;
 
     private TankItemModelRenderer(Bounds bounds) {
@@ -59,15 +62,21 @@ public final class TankItemModelRenderer implements SpecialModelRenderer<TankIte
         if (data == null || data.ratio() <= 0.0F) {
             return;
         }
-        FluidModel spriteModel = data.fluid().isEmpty()
-                ? Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(net.minecraft.world.level.material.Fluids.WATER.defaultFluidState())
-                : Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(data.fluid().getFluid().defaultFluidState());
-        TextureAtlasSprite sprite = spriteModel.stillMaterial().sprite();
-        if (sprite == null) {
+        if (data.fluid().isEmpty()) {
+            int frame = (int) ((System.currentTimeMillis() / 64L) % 10L);
+            float frameV0 = (float) frame / 10.0F;
+            float frameV1 = (float) (frame + 1) / 10.0F;
+            collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(GAS_TEXTURE),
+                    (p, v) -> quads(v, p, data, 0.0F, 1.0F, frameV0, frameV1));
             return;
         }
+        FluidModel spriteModel = Minecraft.getInstance().getModelManager().getFluidStateModelSet()
+                .get(data.fluid().getFluid().defaultFluidState());
+        TextureAtlasSprite sprite = spriteModel.stillMaterial().sprite();
+        float vTop = sprite.getV1() - (sprite.getV1() - sprite.getV0()) * data.ratio();
         RenderType type = RenderTypes.entityTranslucent(sprite.atlasLocation());
-        collector.submitCustomGeometry(pose, type, (p, v) -> quads(v, p, data, sprite));
+        collector.submitCustomGeometry(pose, type,
+                (p, v) -> quads(v, p, data, sprite.getU0(), sprite.getU1(), vTop, sprite.getV1()));
     }
 
     @Override
@@ -76,22 +85,19 @@ public final class TankItemModelRenderer implements SpecialModelRenderer<TankIte
         consumer.accept(new Vector3f(bounds.x1(), bounds.y1(), bounds.z1()));
     }
 
-    private void quads(VertexConsumer v, PoseStack.Pose p, TankData data, TextureAtlasSprite s) {
+    private void quads(VertexConsumer v, PoseStack.Pose p, TankData data, float u0, float u1, float v0, float v1) {
         float top = bounds.y0() + (bounds.y1() - bounds.y0()) * data.ratio();
         float x0 = bounds.x0();
         float x1 = bounds.x1();
         float z0 = bounds.z0();
         float z1 = bounds.z1();
         float y0 = bounds.y0();
-        float u0 = s.getU0();
-        float u1 = s.getU1();
-        float vTop = s.getV1() - (s.getV1() - s.getV0()) * data.ratio();
 
-        quad(v, p, data, Direction.SOUTH, new float[][]{{x0, y0, z1}, {x1, y0, z1}, {x1, top, z1}, {x0, top, z1}}, u0, vTop, u1, s.getV1());
-        quad(v, p, data, Direction.NORTH, new float[][]{{x1, y0, z0}, {x0, y0, z0}, {x0, top, z0}, {x1, top, z0}}, u0, vTop, u1, s.getV1());
-        quad(v, p, data, Direction.EAST, new float[][]{{x1, y0, z1}, {x1, y0, z0}, {x1, top, z0}, {x1, top, z1}}, u0, vTop, u1, s.getV1());
-        quad(v, p, data, Direction.WEST, new float[][]{{x0, y0, z0}, {x0, y0, z1}, {x0, top, z1}, {x0, top, z0}}, u0, vTop, u1, s.getV1());
-        quad(v, p, data, Direction.UP, new float[][]{{x0, top, z0}, {x0, top, z1}, {x1, top, z1}, {x1, top, z0}}, u0, vTop, u1, vTop);
+        quad(v, p, data, Direction.SOUTH, new float[][]{{x0, y0, z1}, {x1, y0, z1}, {x1, top, z1}, {x0, top, z1}}, u0, v0, u1, v1);
+        quad(v, p, data, Direction.NORTH, new float[][]{{x1, y0, z0}, {x0, y0, z0}, {x0, top, z0}, {x1, top, z0}}, u0, v0, u1, v1);
+        quad(v, p, data, Direction.EAST, new float[][]{{x1, y0, z1}, {x1, y0, z0}, {x1, top, z0}, {x1, top, z1}}, u0, v0, u1, v1);
+        quad(v, p, data, Direction.WEST, new float[][]{{x0, y0, z0}, {x0, y0, z1}, {x0, top, z1}, {x0, top, z0}}, u0, v0, u1, v1);
+        quad(v, p, data, Direction.UP, new float[][]{{x0, top, z0}, {x0, top, z1}, {x1, top, z1}, {x1, top, z0}}, u0, v0, u1, v1);
     }
 
     private static void quad(VertexConsumer v, PoseStack.Pose p, TankData data, Direction normal,

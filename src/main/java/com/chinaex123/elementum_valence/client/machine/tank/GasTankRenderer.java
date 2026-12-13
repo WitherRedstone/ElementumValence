@@ -1,25 +1,26 @@
 package com.chinaex123.elementum_valence.client.machine.tank;
 
-import com.chinaex123.elementum_valence.blockentity.machine.GasTankBlockEntity;
 import com.chinaex123.elementum_core.api.gas.GasStack;
+import com.chinaex123.elementum_valence.blockentity.machine.GasTankBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.material.Fluids;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 public class GasTankRenderer<T extends GasTankBlockEntity> implements BlockEntityRenderer<T, GasTankRenderState> {
+
+    private static final Identifier GAS_TEXTURE = Identifier.fromNamespaceAndPath("elementum_core", "textures/gui/gas_texture.png");
+    private static final int FRAME_COUNT = 10;
+    private static final long FRAME_TIME_MS = 64L;
 
     @Override
     public GasTankRenderState createRenderState() {
@@ -40,9 +41,6 @@ public class GasTankRenderer<T extends GasTankBlockEntity> implements BlockEntit
             return;
         }
         GasStack gas = state.gas;
-        FluidModel model = Minecraft.getInstance().getModelManager().getFluidStateModelSet()
-                .get(Fluids.WATER.defaultFluidState());
-        TextureAtlasSprite sprite = model.stillMaterial().sprite();
         int color = 0xFF000000 | (gas.gas().getTint() & 0xFFFFFF);
         int light = 15728880;
 
@@ -60,17 +58,14 @@ public class GasTankRenderer<T extends GasTankBlockEntity> implements BlockEntit
         if (top - bottom <= 0.0F) {
             return;
         }
-        float heightSpan = Math.max(1.0E-4F, y1 - y0);
-        float vBottom = sprite.getV(1.0F - (bottom - y0) / heightSpan);
-        float vTop = sprite.getV(1.0F - (top - y0) / heightSpan);
 
-        collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(sprite.atlasLocation()),
+        int frame = (int) ((System.currentTimeMillis() / FRAME_TIME_MS) % FRAME_COUNT);
+        float vTop = (float) frame / FRAME_COUNT;
+        float vBottom = (float) (frame + 1) / FRAME_COUNT;
+
+        collector.submitCustomGeometry(pose, RenderTypes.entityTranslucent(GAS_TEXTURE),
                 (matrix, vertices) -> {
-                    float su0 = sprite.getU(0.0F);
-                    float su1 = sprite.getU(1.0F);
-                    float sv0 = sprite.getV(0.0F);
-                    float sv1 = sprite.getV(1.0F);
-                    float[][] sideUv = {{su0, vBottom}, {su0, vTop}, {su1, vTop}, {su1, vBottom}};
+                    float[][] sideUv = {{0.0F, vBottom}, {0.0F, vTop}, {1.0F, vTop}, {1.0F, vBottom}};
                     quad(vertices, matrix, color, light, sideUv, Direction.NORTH,
                             new float[][]{{x1, bottom, z0}, {x1, top, z0}, {x0, top, z0}, {x0, bottom, z0}});
                     quad(vertices, matrix, color, light, sideUv, Direction.SOUTH,
@@ -79,7 +74,7 @@ public class GasTankRenderer<T extends GasTankBlockEntity> implements BlockEntit
                             new float[][]{{x0, bottom, z0}, {x0, top, z0}, {x0, top, z1}, {x0, bottom, z1}});
                     quad(vertices, matrix, color, light, sideUv, Direction.EAST,
                             new float[][]{{x1, bottom, z1}, {x1, top, z1}, {x1, top, z0}, {x1, bottom, z0}});
-                    float[][] topUv = {{su0, sv0}, {su0, sv1}, {su1, sv1}, {su1, sv0}};
+                    float[][] topUv = {{0.0F, vTop}, {0.0F, vBottom}, {1.0F, vBottom}, {1.0F, vTop}};
                     quad(vertices, matrix, color, light, topUv, Direction.UP,
                             new float[][]{{x0, top, z0}, {x0, top, z1}, {x1, top, z1}, {x1, top, z0}});
                 });
