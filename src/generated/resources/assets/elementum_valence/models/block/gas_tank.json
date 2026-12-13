@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "elementum_valence:block/peat/gas_tank"
-  }
-}

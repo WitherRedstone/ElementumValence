@@ -140,6 +140,8 @@ public class ModModelProvider extends ModelProvider {
             EVBlocks.MATERIAL_ALLOY_FORGE.get(),
             EVBlocks.FLUID_TANK.get(),
             EVBlocks.CREATIVE_FLUID_TANK.get(),
+            EVBlocks.GAS_TANK.get(),
+            EVBlocks.CREATIVE_GAS_TANK.get(),
             EVBlocks.STEEL_ENERGY_PIPE.get(),
             EVBlocks.STAINLESS_STEEL_ENERGY_PIPE.get(),
             EVBlocks.TITANIUM_GRADE_ENERGY_PIPE.get(),

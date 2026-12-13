@@ -10,9 +10,7 @@ import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.BoxStyle;
-import snownee.jade.api.ui.Element;
 import snownee.jade.api.ui.JadeUI;
-import snownee.jade.api.ui.ProgressStyle;
 import snownee.jade.api.view.ProgressView;
 
 import java.util.Locale;
@@ -30,24 +28,26 @@ public enum GasPipeComponentProvider implements IBlockComponentProvider {
         int amount = data.getIntOr(GasPipeDataProvider.GAS_AMOUNT, 0);
         String capacityText = formatAmount(capacity) + "mB";
 
-        ProgressStyle style = JadeUI.progressStyle().canDecrease(false);
-        BoxStyle boxStyle = BoxStyle.nestedBox();
-
+        float fraction = capacity > 0 ? Math.min(1.0F, amount / (float) capacity) : 0.0F;
+        Component text;
+        GasIconElement icon;
         if (amount <= 0) {
-            Element spacer = JadeUI.spacer(0, 16);
-            Component text = Component.translatable("jade.elementum_valence.gas_empty", capacityText);
-            tooltip.add(JadeUI.progress(new ProgressView(ProgressView.Part.of(0.0F, spacer), text, style, boxStyle)));
-            return;
+            text = Component.translatable("jade.elementum_valence.gas_empty", capacityText).withStyle(ChatFormatting.WHITE);
+            icon = new GasIconElement(0xFFFFFF);
+        } else {
+            String key = data.getStringOr(GasPipeDataProvider.GAS_KEY, "");
+            int tint = data.getIntOr(GasPipeDataProvider.GAS_TINT, 0xFFFFFF);
+            text = Component.translatable(key)
+                    .append(Component.literal(" " + formatAmount(amount) + "mB"))
+                    .withStyle(ChatFormatting.WHITE);
+            icon = new GasIconElement(tint);
         }
 
-        String key = data.getStringOr(GasPipeDataProvider.GAS_KEY, "");
-        int tint = data.getIntOr(GasPipeDataProvider.GAS_TINT, 0xFFFFFF);
-        Element icon = new GasIconElement(tint);
-        float fraction = capacity <= 0 ? 0.0F : Math.min(1.0F, (float) amount / (float) capacity);
-        Component text = Component.translatable(key).append(Component
-                .literal(" " + formatAmount(amount) + " / " + capacityText)
-                .withStyle(ChatFormatting.GRAY));
-        tooltip.add(JadeUI.progress(new ProgressView(ProgressView.Part.of(fraction, icon), text, style, boxStyle)));
+        tooltip.add(JadeUI.progress(new ProgressView(
+                ProgressView.Part.of(fraction, icon),
+                text,
+                JadeUI.progressStyle().canDecrease(true),
+                BoxStyle.nestedBox())));
     }
 
     @Override

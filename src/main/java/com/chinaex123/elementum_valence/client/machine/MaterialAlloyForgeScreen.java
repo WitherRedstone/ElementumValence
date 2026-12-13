@@ -7,9 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
-/**
- * 物质合金炉界面。
- */
 public class MaterialAlloyForgeScreen extends AbstractMachineScreen<MaterialAlloyForgeMenu> {
 
     private static final Identifier TEXTURE = ElementumValence.id("textures/gui/machine/material_alloy_forge.png");

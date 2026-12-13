@@ -1,5 +1,10 @@
 {
   "itemGroup.elementum_valence": "Elementum: Valence",
+  "creative_tab.elementum_valence.blocks": "Blocks",
+  "creative_tab.elementum_valence.machines": "Machines",
+  "creative_tab.elementum_valence.materials": "Materials",
+  "creative_tab.elementum_valence.creative": "Creative",
+  "creative_tab.elementum_valence.shift_hint": "Hold Shift to select multiple sections",
   "_comment.item": "Items",
   "item.elementum_valence.nitrogen_fertilizer": "Nitrogen Fertilizer",
   "item.elementum_valence.phosphorus_fertilizer": "Phosphorus Fertilizer",
@@ -277,6 +282,7 @@
   "gui.elementum_valence.recipe_time": "Recipe time: %s",
   "gui.elementum_valence.energy": "Energy: %s / %s FE",
   "gui.elementum_valence.fluid": "Fluid: %s / %s mB",
+  "gui.elementum_valence.gas": "Gas: %s / %s mB",
   "gui.elementum_valence.config.title": "Machine Configuration",
   "gui.elementum_valence.config.window": "Config",
   "gui.elementum_valence.config.item": "Items",
@@ -336,6 +342,7 @@
   "tooltip.elementum_valence.pipe.unit_item": "items",
   "jade.elementum_valence.gas_empty": "Empty %s",
   "config.jade.plugin_elementum_valence.gas_pipe": "Gas Pipes",
+  "config.jade.plugin_elementum_valence.gas_tank": "Gas Tanks",
   "container.elementum_valence.fluid_tank": "Fluid Tank",
   "container.elementum_valence.creative_fluid_tank": "Creative Fluid Tank"
 }

@@ -1,8 +1,8 @@
 package com.chinaex123.elementum_valence.event;
 
+import com.chinaex123.elementum_core.init.ECCapabilities;
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
-import com.chinaex123.elementum_core.init.ECCapabilities;
 import com.chinaex123.elementum_valence.compat.jei.EVRecipeCache;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.util.machine.IOMode;
@@ -27,6 +27,8 @@ public final class EVForgeEvents {
         event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), AbstractMachineBlockEntity::gasHandler);
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.FLUID_TANK.get(), AbstractMachineBlockEntity::fluidHandler);
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.CREATIVE_FLUID_TANK.get(), AbstractMachineBlockEntity::fluidHandler);
+        event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.GAS_TANK.get(), AbstractMachineBlockEntity::gasHandler);
+        event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.CREATIVE_GAS_TANK.get(), AbstractMachineBlockEntity::gasHandler);
 
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_PIPE.get(), (pipe, side) -> pipe);
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.FLUID_PIPE.get(), (pipe, side) -> pipe);

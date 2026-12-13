@@ -7,6 +7,8 @@ import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
 import com.chinaex123.elementum_valence.block.VariantSoilBlock;
 import com.chinaex123.elementum_valence.block.machine.CreativeFluidTankBlock;
 import com.chinaex123.elementum_valence.block.machine.FluidTankBlock;
+import com.chinaex123.elementum_valence.block.machine.GasTankBlock;
+import com.chinaex123.elementum_valence.block.machine.CreativeGasTankBlock;
 import com.chinaex123.elementum_valence.block.machine.MaterialAlloyForgeBlock;
 import com.chinaex123.elementum_valence.block.pipe.EnergyPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.FluidPipeBlock;
@@ -234,10 +236,10 @@ public interface EVBlocks {
     DeferredBlock<Block> CREATIVE_FLUID_TANK = BLOCKS.registerBlock("creative_fluid_tank", CreativeFluidTankBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储气罐 */
-    DeferredBlock<Block> GAS_TANK = BLOCKS.registerBlock("gas_tank", Block::new, () -> BlockBehaviour.Properties.of()
+    DeferredBlock<Block> GAS_TANK = BLOCKS.registerBlock("gas_tank", GasTankBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 创造储气罐 */
-    DeferredBlock<Block> CREATIVE_GAS_TANK = BLOCKS.registerBlock("creative_gas_tank", Block::new, () -> BlockBehaviour.Properties.of()
+    DeferredBlock<Block> CREATIVE_GAS_TANK = BLOCKS.registerBlock("creative_gas_tank", CreativeGasTankBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储能舱 */
     DeferredBlock<Block> ENERGY_CELL = BLOCKS.registerBlock("energy_cell", Block::new, () -> BlockBehaviour.Properties.of()

@@ -6,6 +6,9 @@ import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
 import com.chinaex123.elementum_valence.compat.jade.block.FarmlandDegradeComponentProvider;
 import com.chinaex123.elementum_valence.compat.jade.block.GasPipeComponentProvider;
 import com.chinaex123.elementum_valence.compat.jade.block.GasPipeDataProvider;
+import com.chinaex123.elementum_valence.compat.jade.block.GasTankComponentProvider;
+import com.chinaex123.elementum_valence.compat.jade.block.GasTankDataProvider;
+import com.chinaex123.elementum_valence.block.machine.GasTankBlock;
 import com.chinaex123.elementum_valence.block.pipe.GasPipeBlock;
 import com.chinaex123.elementum_valence.compat.jade.block.FarmlandDegradeDataProvider;
 import snownee.jade.api.IWailaClientRegistration;
@@ -21,6 +24,7 @@ public class EVJadePlugin implements IWailaPlugin {
         registration.registerBlockDataProvider(FarmlandDegradeDataProvider.INSTANCE, VariantFarmlandBlock.class);
         registration.registerBlockDataProvider(FarmlandDegradeDataProvider.INSTANCE, FertilizedFarmlandBlock.class);
         registration.registerBlockDataProvider(GasPipeDataProvider.INSTANCE, GasPipeBlock.class);
+        registration.registerBlockDataProvider(GasTankDataProvider.INSTANCE, GasTankBlock.class);
     }
 
     @Override
@@ -28,5 +32,6 @@ public class EVJadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(FarmlandDegradeComponentProvider.INSTANCE, VariantFarmlandBlock.class);
         registration.registerBlockComponent(FarmlandDegradeComponentProvider.INSTANCE, FertilizedFarmlandBlock.class);
         registration.registerBlockComponent(GasPipeComponentProvider.INSTANCE, GasPipeBlock.class);
+        registration.registerBlockComponent(GasTankComponentProvider.INSTANCE, GasTankBlock.class);
     }
 }
