@@ -1,0 +1,132 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"particle": "elementum_valence:block/tank/gas_tank_side",
+		"side": "elementum_valence:block/tank/gas_tank_side",
+		"top": "elementum_valence:block/tank/gas_tank_top",
+		"bottom": "elementum_valence:block/tank/gas_tank_bottom",
+		"gas_tank": "elementum_valence:block/tank/gas_tank"
+	},
+	"elements": [
+		{
+			"name": "controller",
+			"from": [2, 1, 2],
+			"to": [14, 13, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [2, 1, 2]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#side"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#side"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#side"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#side"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#top"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#bottom"}
+			}
+		},
+		{
+			"name": "inverted",
+			"from": [13.5, 12.9, 13.5],
+			"to": [2.5, 1.1, 2.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-1.5, -2.1, -1.5]},
+			"faces": {
+				"north": {"uv": [1, 15, 15, 1], "texture": "#side"},
+				"east": {"uv": [1, 15, 15, 1], "texture": "#side"},
+				"south": {"uv": [1, 15, 15, 1], "texture": "#side"},
+				"west": {"uv": [1, 15, 15, 1], "texture": "#side"},
+				"up": {"uv": [15, 1, 1, 15], "texture": "#top"},
+				"down": {"uv": [15, 1, 1, 15], "texture": "#top"}
+			}
+		},
+		{
+			"from": [3, 0, 3],
+			"to": [13, 1, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3, 0, 3]},
+			"faces": {
+				"north": {"uv": [9, 7.5, 14, 8], "texture": "#gas_tank"},
+				"east": {"uv": [9, 8, 14, 8.5], "texture": "#gas_tank"},
+				"south": {"uv": [9, 8.5, 14, 9], "texture": "#gas_tank"},
+				"west": {"uv": [9, 9, 14, 9.5], "texture": "#gas_tank"},
+				"up": {"uv": [0, 0, 5, 5], "texture": "#gas_tank"},
+				"down": {"uv": [0, 5, 5, 10], "texture": "#gas_tank"}
+			}
+		},
+		{
+			"from": [12, 13, 3],
+			"to": [13, 16, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3, 13, 3]},
+			"faces": {
+				"north": {"uv": [4.5, 10, 5, 11.5], "texture": "#gas_tank"},
+				"east": {"uv": [5, 0, 10, 1.5], "texture": "#gas_tank"},
+				"south": {"uv": [5, 10.5, 5.5, 12], "texture": "#gas_tank"},
+				"west": {"uv": [5, 1.5, 10, 3], "texture": "#gas_tank"},
+				"up": {"uv": [9, 9.5, 9.5, 14.5], "texture": "#gas_tank"},
+				"down": {"uv": [9.5, 9.5, 10, 14.5], "texture": "#gas_tank"}
+			}
+		},
+		{
+			"from": [3, 13, 3],
+			"to": [4, 16, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-6, 13, 3]},
+			"faces": {
+				"north": {"uv": [5.5, 10.5, 6, 12], "texture": "#gas_tank"},
+				"east": {"uv": [5, 3, 10, 4.5], "texture": "#gas_tank"},
+				"south": {"uv": [6, 10.5, 6.5, 12], "texture": "#gas_tank"},
+				"west": {"uv": [5, 4.5, 10, 6], "texture": "#gas_tank"},
+				"up": {"uv": [0, 10, 0.5, 15], "texture": "#gas_tank"},
+				"down": {"uv": [10, 0, 10.5, 5], "texture": "#gas_tank"}
+			}
+		},
+		{
+			"from": [4, 13, 12],
+			"to": [12, 16, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-5, 13, 3]},
+			"faces": {
+				"north": {"uv": [5, 6, 9, 7.5], "texture": "#gas_tank"},
+				"east": {"uv": [6.5, 10.5, 7, 12], "texture": "#gas_tank"},
+				"south": {"uv": [5, 7.5, 9, 9], "texture": "#gas_tank"},
+				"west": {"uv": [7, 10.5, 7.5, 12], "texture": "#gas_tank"},
+				"up": {"uv": [10, 5, 14, 5.5], "texture": "#gas_tank"},
+				"down": {"uv": [10, 5.5, 14, 6], "texture": "#gas_tank"}
+			}
+		},
+		{
+			"from": [4, 13, 3],
+			"to": [12, 16, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-5, 13, -6]},
+			"faces": {
+				"north": {"uv": [5, 9, 9, 10.5], "texture": "#gas_tank"},
+				"east": {"uv": [7.5, 10.5, 8, 12], "texture": "#gas_tank"},
+				"south": {"uv": [9, 6, 13, 7.5], "texture": "#gas_tank"},
+				"west": {"uv": [8, 10.5, 8.5, 12], "texture": "#gas_tank"},
+				"up": {"uv": [10, 9.5, 14, 10], "texture": "#gas_tank"},
+				"down": {"uv": [10, 10, 14, 10.5], "texture": "#gas_tank"}
+			}
+		},
+		{
+			"from": [7, 13, 7],
+			"to": [9, 15, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 13, 7]},
+			"faces": {
+				"north": {"uv": [3.5, 10, 4.5, 11], "texture": "#gas_tank"},
+				"east": {"uv": [10.5, 0, 11.5, 1], "texture": "#gas_tank"},
+				"south": {"uv": [10.5, 1, 11.5, 2], "texture": "#gas_tank"},
+				"west": {"uv": [10.5, 2, 11.5, 3], "texture": "#gas_tank"},
+				"up": {"uv": [10.5, 3, 11.5, 4], "texture": "#gas_tank"},
+				"down": {"uv": [10.5, 4, 11.5, 5], "texture": "#gas_tank"}
+			}
+		},
+		{
+			"from": [6.5, 15, 6.5],
+			"to": [9.5, 16, 9.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [6.5, 15, 7.5]},
+			"faces": {
+				"north": {"uv": [10, 10.5, 11.5, 11], "texture": "#gas_tank"},
+				"east": {"uv": [10, 11, 11.5, 11.5], "texture": "#gas_tank"},
+				"south": {"uv": [11.5, 0, 13, 0.5], "texture": "#gas_tank"},
+				"west": {"uv": [0.5, 11.5, 2, 12], "texture": "#gas_tank"},
+				"up": {"uv": [0.5, 10, 2, 11.5], "texture": "#gas_tank"},
+				"down": {"uv": [2, 10, 3.5, 11.5], "texture": "#gas_tank"}
+			}
+		}
+	]
+}

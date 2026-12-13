@@ -11,7 +11,7 @@
 	"elements": [
 		{
 			"from": [3, 3, 3],
-			"to": [13, 14, 13],
+			"to": [13, 13, 13],
 			"faces": {
 				"north": {"uv": [3, 2, 13, 13], "texture": "#core"},
 				"east": {"uv": [3, 2, 13, 13], "texture": "#core"},
@@ -19,14 +19,6 @@
 				"west": {"uv": [3, 2, 13, 13], "texture": "#core"},
 				"up": {"uv": [3, 3, 13, 13], "texture": "#core"},
 				"down": {"uv": [3, 3, 13, 13], "texture": "#core"}
-			}
-		},
-		{
-			"from": [12.0625, 16, 16],
-			"to": [3.9375, 0, 0],
-			"faces": {
-				"east": {"uv": [16, 16, 0, 0], "texture": "#inner"},
-				"west": {"uv": [16, 16, 0, 0], "texture": "#inner"}
 			}
 		},
 		{
@@ -80,6 +72,14 @@
 				"north": {"uv": [16, 16, 0, 0], "texture": "#inner"},
 				"south": {"uv": [16, 16, 0, 0], "texture": "#inner"}
 			}
+		},
+		{
+			"from": [12.0625, 16, 16],
+			"to": [3.9375, 0, 0],
+			"faces": {
+				"east": {"uv": [16, 16, 0, 0], "texture": "#inner"},
+				"west": {"uv": [16, 16, 0, 0], "texture": "#inner"}
+			}
 		}
 	],
 	"display": {
@@ -112,5 +112,16 @@
 		"fixed": {
 			"scale": [0.5, 0.5, 0.5]
 		}
-	}
+	},
+	"groups": [
+		0,
+		1,
+		{
+			"name": "group",
+			"origin": [8, 8, 8],
+			"scope": 0,
+			"color": 0,
+			"children": [2, 3, 4, 5, 6, 7]
+		}
+	]
 }

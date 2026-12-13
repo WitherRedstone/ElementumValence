@@ -1,27 +1,38 @@
 package com.chinaex123.elementum_valence.client;
 
 import com.chinaex123.elementum_valence.ElementumValence;
+import com.chinaex123.elementum_valence.client.machine.CreativeFluidTankScreen;
+import com.chinaex123.elementum_valence.client.machine.FluidTankScreen;
 import com.chinaex123.elementum_valence.client.machine.MachineConfigScreen;
 import com.chinaex123.elementum_valence.client.machine.MaterialAlloyForgeScreen;
+import com.chinaex123.elementum_valence.client.machine.tank.FluidTankRenderer;
 import com.chinaex123.elementum_valence.client.pipe.GasPipeParticles;
 import com.chinaex123.elementum_valence.compat.jei.EVRecipeCache;
+import com.chinaex123.elementum_valence.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.init.EVMenus;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 @EventBusSubscriber(modid = ElementumValence.MODID, value = Dist.CLIENT)
 public final class EVClientEvents {
-    private EVClientEvents() {
-    }
 
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(EVMenus.MATERIAL_ALLOY_FORGE.get(), MaterialAlloyForgeScreen::new);
+        event.register(EVMenus.FLUID_TANK.get(), FluidTankScreen::new);
+        event.register(EVMenus.CREATIVE_FLUID_TANK.get(), CreativeFluidTankScreen::new);
         event.register(EVMenus.MACHINE_CONFIG.get(), MachineConfigScreen::new);
+    }
+
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(EVBlockEntities.FLUID_TANK.get(), ctx -> new FluidTankRenderer<>());
+        event.registerBlockEntityRenderer(EVBlockEntities.CREATIVE_FLUID_TANK.get(), ctx -> new FluidTankRenderer<>());
     }
 
     @SubscribeEvent

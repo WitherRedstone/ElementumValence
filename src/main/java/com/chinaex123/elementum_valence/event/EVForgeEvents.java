@@ -25,6 +25,8 @@ public final class EVForgeEvents {
         event.registerBlockEntity(Capabilities.Item.BLOCK, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), AbstractMachineBlockEntity::itemHandler);
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), AbstractMachineBlockEntity::fluidHandler);
         event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), AbstractMachineBlockEntity::gasHandler);
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.FLUID_TANK.get(), AbstractMachineBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.CREATIVE_FLUID_TANK.get(), AbstractMachineBlockEntity::fluidHandler);
 
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_PIPE.get(), (pipe, side) -> pipe);
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.FLUID_PIPE.get(), (pipe, side) -> pipe);

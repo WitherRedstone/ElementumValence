@@ -27,7 +27,7 @@ public class ModModelProvider extends ModelProvider {
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        // ==================== 方块 ====================
+        // ==================== 方块模型 ====================
         getKnownBlocks().forEach(holder -> batteryBlock(blockModels, holder.value()));
 //        blockModels.createTrivialCube(EVBlocks.MACHINE_CORE.get());
 //        blockModels.registerSimpleItemModel(EVBlocks.MACHINE_CORE.get(), ElementumValence.id("block/machine/machine_core"));
@@ -35,16 +35,16 @@ public class ModModelProvider extends ModelProvider {
         blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(EVBlocks.MACHINE_CORE.get(), BlockModelGenerators.plainVariant(machine_core)));
         blockModels.registerSimpleItemModel(EVBlocks.MACHINE_CORE.get(), machine_core);
 
-        // ==================== 材料 ====================
+        // ==================== 鏉愭枡 ====================
         itemModels.generateFlatItem(EVItems.WER_PEAT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EVItems.DRIED_PEAT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EVItems.WRENCH.get(), ModelTemplates.FLAT_ITEM);
-        // ==================== 化肥 ====================
+        // ==================== 鍖栬偉 ====================
         itemModels.generateFlatItem(EVItems.NITROGEN_FERTILIZER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EVItems.PHOSPHORUS_FERTILIZER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EVItems.POTASSIUM_FERTILIZER.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(EVItems.COMPOUND_FERTILIZER.get(), ModelTemplates.FLAT_ITEM);
-        // ==================== 模具 ====================
+        // ==================== 妯″叿 ====================
         moldItem(itemModels, EVItems.MOLD_INGOT.get(), ModelTemplates.FLAT_ITEM);
         moldItem(itemModels, EVItems.MOLD_NUGGET.get(), ModelTemplates.FLAT_ITEM);
         moldItem(itemModels, EVItems.MOLD_DUST.get(), ModelTemplates.FLAT_ITEM);
@@ -57,7 +57,7 @@ public class ModModelProvider extends ModelProvider {
         moldItem(itemModels, EVItems.MOLD_UNPACKING.get(), ModelTemplates.FLAT_ITEM);
         moldItem(itemModels, EVItems.MOLD_PACKING_4.get(), ModelTemplates.FLAT_ITEM);
         moldItem(itemModels, EVItems.MOLD_PACKING_9.get(), ModelTemplates.FLAT_ITEM);
-        // ==================== 电子元件 ====================
+        // ==================== 电路与电子元件 ====================
         circuitItem(itemModels, EVItems.CPU.get(), ModelTemplates.FLAT_ITEM);
         circuitItem(itemModels, EVItems.BLANK_PCB.get(), ModelTemplates.FLAT_ITEM);
         circuitItem(itemModels, EVItems.PCB_GREEN.get(), ModelTemplates.FLAT_ITEM);
@@ -67,7 +67,7 @@ public class ModModelProvider extends ModelProvider {
         circuitItem(itemModels, EVItems.PCB_ADVANCED_GREEN.get(), ModelTemplates.FLAT_ITEM);
         circuitItem(itemModels, EVItems.PCB_ADVANCED_BLUE.get(), ModelTemplates.FLAT_ITEM);
         circuitItem(itemModels, EVItems.PCB_ADVANCED_RED.get(), ModelTemplates.FLAT_ITEM);
-        // ==================== 升级模块 ====================
+        // ==================== 鍗囩骇妯″潡 ====================
         moduleItem(itemModels, EVItems.MODULE_OVERCLOCK_1.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_OVERCLOCK_2.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_OVERCLOCK_3.get(), ModelTemplates.FLAT_ITEM);
@@ -81,7 +81,7 @@ public class ModModelProvider extends ModelProvider {
         moduleItem(itemModels, EVItems.MODULE_TELEMETRY.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_BLAST_GUARD.get(), ModelTemplates.FLAT_ITEM);
         moduleItem(itemModels, EVItems.MODULE_FORCE_LOAD.get(), ModelTemplates.FLAT_ITEM);
-        // ==================== 电子元件 ====================
+        // ==================== 电池 ====================
         batteryItem(itemModels, EVItems.BATTERY_FRAME.get(), ModelTemplates.FLAT_ITEM);
 //        batteryItem(itemModels, EVItems.LITHIUM_ION_BATTERY.get(), ModelTemplates.FLAT_ITEM);
 //        batteryItem(itemModels, EVItems.TRITIUM_BATTERY.get(), ModelTemplates.FLAT_ITEM);
@@ -138,6 +138,8 @@ public class ModModelProvider extends ModelProvider {
             EVBlocks.FERTILIZED_FARMLAND.get(),
             EVBlocks.MACHINE_CORE.get(),
             EVBlocks.MATERIAL_ALLOY_FORGE.get(),
+            EVBlocks.FLUID_TANK.get(),
+            EVBlocks.CREATIVE_FLUID_TANK.get(),
             EVBlocks.STEEL_ENERGY_PIPE.get(),
             EVBlocks.STAINLESS_STEEL_ENERGY_PIPE.get(),
             EVBlocks.TITANIUM_GRADE_ENERGY_PIPE.get(),

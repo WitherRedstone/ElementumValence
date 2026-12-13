@@ -335,5 +335,7 @@
   "tooltip.elementum_valence.pipe.capacity": "Capacity: ",
   "tooltip.elementum_valence.pipe.unit_item": "items",
   "jade.elementum_valence.gas_empty": "Empty %s",
-  "config.jade.plugin_elementum_valence.gas_pipe": "Gas Pipes"
+  "config.jade.plugin_elementum_valence.gas_pipe": "Gas Pipes",
+  "container.elementum_valence.fluid_tank": "Fluid Tank",
+  "container.elementum_valence.creative_fluid_tank": "Creative Fluid Tank"
 }

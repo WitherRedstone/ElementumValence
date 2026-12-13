@@ -5,6 +5,8 @@ import com.chinaex123.elementum_valence.block.FertilizedFarmlandBlock;
 import com.chinaex123.elementum_valence.block.LouSoilFarmlandBlock;
 import com.chinaex123.elementum_valence.block.VariantFarmlandBlock;
 import com.chinaex123.elementum_valence.block.VariantSoilBlock;
+import com.chinaex123.elementum_valence.block.machine.CreativeFluidTankBlock;
+import com.chinaex123.elementum_valence.block.machine.FluidTankBlock;
 import com.chinaex123.elementum_valence.block.machine.MaterialAlloyForgeBlock;
 import com.chinaex123.elementum_valence.block.pipe.EnergyPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.FluidPipeBlock;
@@ -70,7 +72,7 @@ public interface EVBlocks {
     DeferredBlock<Block> FERTILIZED_FARMLAND = BLOCKS.registerBlock("fertilized_farmland", FertilizedFarmlandBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.DIRT).strength(0.6F).randomTicks().sound(SoundType.GRAVEL));
 
-    // ==================== 单机器发电机 ====================
+    // ==================== 发电机 ====================
     /** 水力发电机 */
     DeferredBlock<Block> HYDRO_GENERATOR = BLOCKS.registerBlock("hydro_generator", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
@@ -164,7 +166,7 @@ public interface EVBlocks {
     DeferredBlock<GasPipeBlock> NEODYMIUM_GAS_PIPE = BLOCKS.registerBlock("neodymium_gas_pipe",
             props -> new GasPipeBlock(props, 2_048_000, 1_024_000), EVBlocks::pipeProperties);
 
-    // ==================== 单机器 ====================
+    // ==================== 机器 ====================
     /** 物质合金炉 */
     DeferredBlock<MaterialAlloyForgeBlock> MATERIAL_ALLOY_FORGE = BLOCKS.registerBlock("material_alloy_forge", MaterialAlloyForgeBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
@@ -226,10 +228,10 @@ public interface EVBlocks {
     DeferredBlock<Block> PHOTOSYNTH_POD = BLOCKS.registerBlock("photosynth_pod", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储液罐 */
-    DeferredBlock<Block> FLUID_TANK = BLOCKS.registerBlock("fluid_tank", Block::new, () -> BlockBehaviour.Properties.of()
+    DeferredBlock<Block> FLUID_TANK = BLOCKS.registerBlock("fluid_tank", FluidTankBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 创造储液罐 */
-    DeferredBlock<Block> CREATIVE_FLUID_TANK = BLOCKS.registerBlock("creative_fluid_tank", Block::new, () -> BlockBehaviour.Properties.of()
+    DeferredBlock<Block> CREATIVE_FLUID_TANK = BLOCKS.registerBlock("creative_fluid_tank", CreativeFluidTankBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储气罐 */
     DeferredBlock<Block> GAS_TANK = BLOCKS.registerBlock("gas_tank", Block::new, () -> BlockBehaviour.Properties.of()
@@ -247,7 +249,7 @@ public interface EVBlocks {
     DeferredBlock<Block> OXYHYDROGEN_SYNTHESIZER = BLOCKS.registerBlock("oxyhydrogen_synthesizer", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
-    // ==================== 多方块机器 ====================
+    // ==================== 化工塔 ====================
     /** 流体分馏塔 */
     DeferredBlock<Block> FLUID_FRACTIONATION_TOWER = BLOCKS.registerBlock("fluid_fractionation_tower", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
@@ -329,7 +331,7 @@ public interface EVBlocks {
     DeferredBlock<Block> MOLTEN_SALT_POWER_STATION = BLOCKS.registerBlock("molten_salt_power_station", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
 
-    // ==================== 多方块机器组合外壳 ====================
+    // ==================== 机器外壳与接口 ====================
     /** 钢制外壳 */
     DeferredBlock<Block> STEEL_CASING = BLOCKS.registerBlock("steel_casing", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.METAL).strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());

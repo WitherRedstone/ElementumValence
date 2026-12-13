@@ -2,12 +2,14 @@ package com.chinaex123.elementum_valence.api.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.network.SetRedstoneModePayload;
-import com.chinaex123.elementum_valence.util.EnergyFormat;
+import com.chinaex123.elementum_valence.util.AmountFormat;
 import com.chinaex123.elementum_valence.util.machine.IOType;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.FluidModel;
@@ -209,7 +211,7 @@ public abstract class AbstractMachineScreen<T extends AbstractMachineMenu> exten
                 this.leftPos + rect.x(), top, rect.width(), filled, color);
     }
 
-    protected static void showItemTooltip(GuiGraphicsExtractor graphics, net.minecraft.client.gui.Font font,
+    protected static void showItemTooltip(GuiGraphicsExtractor graphics, Font font,
                                           List<Component> lines, ItemStack item, int mouseX, int mouseY) {
         graphics.setTooltipForNextFrame(font, lines, item.getTooltipImage(), item, mouseX, mouseY,
                 item.get(DataComponents.TOOLTIP_STYLE), true);
@@ -260,8 +262,8 @@ public abstract class AbstractMachineScreen<T extends AbstractMachineMenu> exten
         if (energyRect != null && x >= energyRect.x() && x < energyRect.x() + energyRect.width()
                 && y >= energyRect.y() && y < energyRect.y() + energyRect.height()) {
             graphics.setComponentTooltipForNextFrame(this.font, List.of(
-                    Component.translatable("gui.elementum_valence.energy",
-                            EnergyFormat.format(this.menu.getEnergy()), EnergyFormat.format(this.menu.getMaxEnergy()))),
+                            Component.translatable("gui.elementum_valence.energy",
+                                    AmountFormat.format(this.menu.getEnergy()), AmountFormat.format(this.menu.getMaxEnergy()))),
                     mouseX, mouseY);
             return;
         }
@@ -385,7 +387,7 @@ public abstract class AbstractMachineScreen<T extends AbstractMachineMenu> exten
     }
 
     @Override
-    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+    public boolean keyPressed(KeyEvent event) {
         if (this.config.keyPressed(event.isEscape(), this.menu)) {
             return true;
         }

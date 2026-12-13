@@ -10,7 +10,12 @@ import com.chinaex123.elementum_valence.util.machine.IOMode;
 import com.chinaex123.elementum_valence.util.machine.IOType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
@@ -41,7 +46,9 @@ import java.util.EnumMap;
 import java.util.List;
 
 /**
- * 所有机器的通用方块实体基类。
+ * 机器方块实体基类
+ * <p>
+ * 能量、流体、气体、物品、IO 配置、升级、自动输出等通用逻辑。
  */
 public abstract class AbstractMachineBlockEntity extends BlockEntity implements MenuProvider, EnergyHandler {
 
@@ -72,7 +79,6 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     protected final SimpleContainer inventory;
     protected final SimpleContainer upgradeInventory;
 
-    /** 物品 FE 充能槽（1 格）：把物品里的 FE 输入机器，或按规格把机器 FE 输出到物品。 */
     protected final SimpleContainer energySlot = new SimpleContainer(1);
 
     private final EnumMap<Direction, EnumMap<IOType, IOMode>> ioConfig = new EnumMap<>(Direction.class);
@@ -415,6 +421,9 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         this.setChanged();
     }
 
+    protected void onFluidInserted(int inserted, long total) {
+    }
+
     protected boolean canAcceptGas(GasStack gas) {
         if (!this.spec.hasGas()) {
             return false;
@@ -477,7 +486,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     }
 
     protected void ejectOutputs(Level level, BlockPos pos) {
-        // 物品
+        // 输出物品
         for (Direction direction : Direction.values()) {
             IOMode itemMode = this.getIOMode(direction, IOType.ITEM);
             if (itemMode != IOMode.OUTPUT && itemMode != IOMode.BOTH) {
@@ -494,13 +503,13 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 this.inventory.setItem(slot, insertIntoContainer(container, stack));
             }
         }
-        // 流体
+        // 输出流体
         ejectFluid(level, pos);
-        // 气体
+        // 输出气体
         if (this.spec.hasGas()) {
             ejectGas(level, pos);
         }
-        // 能量
+        // 输出能量
         if (this.energy > 0) {
             for (Direction direction : Direction.values()) {
                 IOMode energyMode = this.getIOMode(direction, IOType.ENERGY);
@@ -585,9 +594,6 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         }
     }
 
-    /**
-     * 物品 FE 充能槽：先把物品里的 FE 输入机器；若规格允许输出，再把机器 FE 注入物品。
-     */
     protected void transferItemEnergy(Level level, BlockPos pos) {
         ItemStack stack = this.energySlot.getItem(0);
         if (stack.isEmpty()) {
@@ -645,15 +651,15 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 }
             }
         }
-        // 流体
+        // 抽取流体
         if (this.spec.hasFluid()) {
             this.pullFluid(level, pos);
         }
-        // 气体
+        // 抽取气体
         if (this.spec.hasGas()) {
             this.pullGas(level, pos);
         }
-        // 能量
+        // 抽取能量
         this.pullEnergy(level, pos);
         this.setChanged();
     }
@@ -918,6 +924,16 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         };
     }
 
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return this.saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
     public @Nullable ResourceHandler<FluidResource> fluidHandler(@Nullable Direction side) {
         if (side == null || !this.spec.hasFluid()) {
             return null;
@@ -972,6 +988,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                     current.grow(inserted);
                 }
                 AbstractMachineBlockEntity.this.setChanged();
+                AbstractMachineBlockEntity.this.onFluidInserted(inserted, AbstractMachineBlockEntity.this.fluidOutput.amount());
                 return inserted;
             }
 
