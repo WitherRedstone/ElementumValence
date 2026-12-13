@@ -16,6 +16,7 @@ public enum GasTankDataProvider implements IServerDataProvider<BlockAccessor> {
     public static final String GAS_AMOUNT = "GasAmount";
     public static final String GAS_CAPACITY = "GasCapacity";
     public static final String GAS_TINT = "GasTint";
+    public static final String CREATIVE = "Creative";
 
     @Override
     public void appendServerData(CompoundTag data, BlockAccessor accessor) {
@@ -23,6 +24,7 @@ public enum GasTankDataProvider implements IServerDataProvider<BlockAccessor> {
             return;
         }
         data.putInt(GAS_CAPACITY, GasPipeComponentProvider.toInt(tank.getGasCapacity()));
+        data.putBoolean(CREATIVE, tank.getGasCapacity() >= Integer.MAX_VALUE);
         GasStack gas = tank.getGasOutput();
         if (gas.isEmpty()) {
             data.putInt(GAS_AMOUNT, 0);

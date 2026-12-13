@@ -30,8 +30,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class FluidTankBlockEntity extends AbstractMachineBlockEntity {
 
-    public static final int CAPACITY = 64_000;
-    private static final int TRANSFER_PER_TICK = 1_000;
+    public static final int CAPACITY = 6_4000;
+    private static final int TRANSFER_PER_TICK = 1000;
 
     protected final FluidStacksResourceHandler tank;
     protected final int capacity;

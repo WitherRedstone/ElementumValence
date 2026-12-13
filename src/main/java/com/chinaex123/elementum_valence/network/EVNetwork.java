@@ -67,15 +67,15 @@ public final class EVNetwork {
 
     private static void handleSetPage(SetMachineConfigPagePayload payload, IPayloadContext context) {
         if (context.player() instanceof ServerPlayer player
-                && player.level().getBlockEntity(payload.pos()) instanceof MaterialAlloyForgeBlockEntity forge) {
-            forge.setConfigPage(payload.page());
+                && player.level().getBlockEntity(payload.pos()) instanceof AbstractMachineBlockEntity machine) {
+            machine.setConfigPage(payload.page());
         }
     }
 
     private static void handleToggleAutoEject(ToggleAutoEjectPayload payload, IPayloadContext context) {
         if (context.player() instanceof ServerPlayer player
-                && player.level().getBlockEntity(payload.pos()) instanceof MaterialAlloyForgeBlockEntity forge) {
-            forge.setAutoEject(!forge.isAutoEject());
+                && player.level().getBlockEntity(payload.pos()) instanceof AbstractMachineBlockEntity machine) {
+            machine.setAutoEject(!machine.isAutoEject());
         }
     }
 

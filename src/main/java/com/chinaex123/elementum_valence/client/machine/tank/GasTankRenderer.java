@@ -42,7 +42,7 @@ public class GasTankRenderer<T extends GasTankBlockEntity> implements BlockEntit
         }
         GasStack gas = state.gas;
         int color = 0xFF000000 | (gas.gas().getTint() & 0xFFFFFF);
-        int light = 15728880;
+        int light = 1572_8880;
 
         AABB box = state.box;
         float x0 = (float) box.minX;

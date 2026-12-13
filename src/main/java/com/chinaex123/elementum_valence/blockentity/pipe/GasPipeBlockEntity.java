@@ -37,9 +37,9 @@ import java.util.*;
 public class GasPipeBlockEntity extends BlockEntity implements IGasHandler , PipeFaceConfig {
     private int disconnectedMask;
 
-    public static final int CAPACITY = 4_000;
+    public static final int CAPACITY = 4000;
     private final int capacity;
-    private static final int MAX_NETWORK_SIZE = 1_024;
+    private static final int MAX_NETWORK_SIZE = 1024;
 
     private GasStack gas = GasStack.EMPTY;
     private List<GasPipeBlockEntity> network;

@@ -29,8 +29,8 @@ import java.util.Optional;
  */
 public class MaterialAlloyForgeBlockEntity extends AbstractMachineBlockEntity {
 
-    public static final int MAX_ENERGY = 10_000;
-    public static final int FLUID_CAPACITY = 8_000;
+    public static final int MAX_ENERGY = 1_0000;
+    public static final int FLUID_CAPACITY = 8000;
     public static final int INPUT_SLOTS = 6;
     public static final int OUTPUT_SLOTS = 6;
 

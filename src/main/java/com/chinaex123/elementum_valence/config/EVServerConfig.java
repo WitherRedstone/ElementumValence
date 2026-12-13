@@ -17,7 +17,7 @@ public class EVServerConfig {
         ALLOY_FORGE_ENERGY_CAPACITY = builder
                 .comment("初始 FE 上限")
                 .comment("Initial FE Cap")
-                .defineInRange("energy_capacity", 10_000, 1_000, 1_000_000_000);
+                .defineInRange("energy_capacity", 1_0000, 1000, 10_0000_0000);
         builder.pop();
 
         builder.pop();

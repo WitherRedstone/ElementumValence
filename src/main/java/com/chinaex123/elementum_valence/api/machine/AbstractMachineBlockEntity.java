@@ -12,7 +12,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -120,7 +123,8 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 case FACING_INDEX -> {
                     BlockState state = AbstractMachineBlockEntity.this.getBlockState();
                     yield state.hasProperty(HorizontalDirectionalBlock.FACING)
-                            ? state.getValue(HorizontalDirectionalBlock.FACING).ordinal() : 0;
+                            ? state.getValue(HorizontalDirectionalBlock.FACING).get3DDataValue()
+                            : Direction.NORTH.get3DDataValue();
                 }
                 case AUTO_EJECT_INDEX -> AbstractMachineBlockEntity.this.autoEject ? 1 : 0;
                 case GAS_AMOUNT_INDEX -> spec.hasGas() ? gasOutput.amount() : 0;
@@ -627,7 +631,16 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     }
 
     protected void pullInputs(Level level, BlockPos pos) {
-        // 物品：从相邻容器抽到输入槽
+        if (this.spec.inputSlots() <= 0) {
+            if (this.spec.hasFluid()) {
+                this.pullFluid(level, pos);
+            }
+            if (this.spec.hasGas()) {
+                this.pullGas(level, pos);
+            }
+            this.pullEnergy(level, pos);
+            return;
+        }
         for (Direction direction : Direction.values()) {
             IOMode mode = this.getIOMode(direction, IOType.ITEM);
             if (mode != IOMode.INPUT && mode != IOMode.BOTH) {
@@ -1135,17 +1148,25 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putLong("Energy", this.energy);
+        output.putInt("EnergyCapacity", this.spec.energyCapacity());
+        output.putInt("FluidCapacity", this.spec.fluidCapacity());
+        output.putInt("GasCapacity", this.spec.gasCapacity());
         output.putBoolean("AutoEject", this.autoEject);
         output.putBoolean("AutoPull", this.autoPull);
         output.putInt("RedstoneMode", this.redstoneMode.ordinal());
         output.putInt("Progress", this.progress);
         output.putInt("CurrentProcessTime", this.currentProcessTime);
         output.store("FluidOutput", FluidStack.OPTIONAL_CODEC, this.fluidOutput);
+        if (!this.fluidOutput.isEmpty()) {
+            output.putString("FluidId", BuiltInRegistries.FLUID.getKey(this.fluidOutput.getFluid()).toString());
+            output.putInt("FluidAmount", this.fluidOutput.getAmount());
+        }
         if (this.spec.hasGas()) {
             Identifier gasId = this.gasIdOf(this.gasOutput);
             if (gasId != null) {
                 output.store("GasId", Identifier.CODEC, gasId);
                 output.putInt("GasAmount", this.gasOutput.amount());
+                output.putString("GasName", this.gasOutput.gas().getTranslationKey());
             }
         }
         for (int slot = 0; slot < this.spec.totalSlots(); slot++) {
@@ -1161,6 +1182,16 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                         this.getIOMode(direction, type).ordinal());
             }
         }
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        if (this.level == null) {
+            return;
+        }
+        CompoundTag tag = this.saveCustomOnly(this.level.registryAccess());
+        components.set(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(this.getType(), tag));
     }
 
     @Override

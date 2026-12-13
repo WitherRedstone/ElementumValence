@@ -6,6 +6,8 @@ import com.chinaex123.elementum_valence.blockentity.machine.CreativeFluidTankBlo
 import com.chinaex123.elementum_valence.blockentity.machine.FluidTankBlockEntity;
 import com.chinaex123.elementum_valence.blockentity.machine.GasTankBlockEntity;
 import com.chinaex123.elementum_valence.blockentity.machine.CreativeGasTankBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.machine.EnergyCellBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.machine.CreativeEnergyCellBlockEntity;
 import com.chinaex123.elementum_valence.blockentity.machine.MaterialAlloyForgeBlockEntity;
 import com.chinaex123.elementum_valence.blockentity.pipe.EnergyPipeBlockEntity;
 import com.chinaex123.elementum_valence.blockentity.pipe.FluidPipeBlockEntity;
@@ -47,6 +49,13 @@ public interface EVBlockEntities {
     /** 创造储气罐方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeGasTankBlockEntity>> CREATIVE_GAS_TANK = BLOCK_ENTITY_TYPES.register("creative_gas_tank",
             () -> new BlockEntityType<>(CreativeGasTankBlockEntity::new, EVBlocks.CREATIVE_GAS_TANK.get()));
+
+    /** 储能舱方块实体 */
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyCellBlockEntity>> ENERGY_CELL = BLOCK_ENTITY_TYPES.register("energy_cell",
+            () -> new BlockEntityType<>(EnergyCellBlockEntity::new, EVBlocks.ENERGY_CELL.get()));
+    /** 创造储能舱方块实体 */
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeEnergyCellBlockEntity>> CREATIVE_ENERGY_CELL = BLOCK_ENTITY_TYPES.register("creative_energy_cell",
+            () -> new BlockEntityType<>(CreativeEnergyCellBlockEntity::new, EVBlocks.CREATIVE_ENERGY_CELL.get()));
 
     /** 能量管道方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyPipeBlockEntity>> ENERGY_PIPE = BLOCK_ENTITY_TYPES.register("energy_pipe",

@@ -77,7 +77,9 @@ public class MachineConfigMenu extends AbstractContainerMenu {
         data.set(POS_Y_INDEX, pos.getY());
         data.set(POS_Z_INDEX, pos.getZ());
         data.set(FACING_INDEX, blockEntity.getBlockState()
-                .getValue(HorizontalDirectionalBlock.FACING).ordinal());
+                .hasProperty(HorizontalDirectionalBlock.FACING)
+                ? blockEntity.getBlockState().getValue(HorizontalDirectionalBlock.FACING).get3DDataValue()
+                : Direction.NORTH.get3DDataValue());
         return data;
     }
 
@@ -96,7 +98,8 @@ public class MachineConfigMenu extends AbstractContainerMenu {
     }
 
     public Direction getFacing() {
-        return Direction.values()[Math.floorMod(this.data.get(FACING_INDEX), Direction.values().length)];
+        Direction facing = Direction.values()[Math.floorMod(this.data.get(FACING_INDEX), Direction.values().length)];
+        return facing.getAxis().isHorizontal() ? facing : Direction.NORTH;
     }
 
     public int getPage() {

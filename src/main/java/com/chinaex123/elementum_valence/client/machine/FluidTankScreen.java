@@ -90,7 +90,10 @@ public class FluidTankScreen extends AbstractMachineScreen<FluidTankMenu> {
                 && mouseY < this.topPos + FLUID_BAR.y() + FLUID_BAR.height()) {
             FluidStack fluid = this.tankFluid();
             int capacity = this.tankCapacity();
-            Component amount = Component.translatable("gui.elementum_valence.fluid", AmountFormat.format(fluid.getAmount()), AmountFormat.format(capacity));
+            boolean unlimited = capacity >= Integer.MAX_VALUE;
+            Component amount = unlimited
+                    ? Component.translatable("tooltip.elementum_valence.unlimited")
+                    : Component.translatable("gui.elementum_valence.fluid", AmountFormat.format(fluid.getAmount()), AmountFormat.format(capacity));
             java.util.List<net.minecraft.util.FormattedCharSequence> tooltip = new java.util.ArrayList<>();
             if (!fluid.isEmpty()) {
                 tooltip.add(fluid.getHoverName().getVisualOrderText());

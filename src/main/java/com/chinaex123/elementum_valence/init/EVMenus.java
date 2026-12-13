@@ -5,6 +5,8 @@ import com.chinaex123.elementum_valence.client.menu.CreativeFluidTankMenu;
 import com.chinaex123.elementum_valence.client.menu.FluidTankMenu;
 import com.chinaex123.elementum_valence.client.menu.GasTankMenu;
 import com.chinaex123.elementum_valence.client.menu.CreativeGasTankMenu;
+import com.chinaex123.elementum_valence.client.menu.EnergyCellMenu;
+import com.chinaex123.elementum_valence.client.menu.CreativeEnergyCellMenu;
 import com.chinaex123.elementum_valence.client.menu.MachineConfigMenu;
 import com.chinaex123.elementum_valence.client.menu.MaterialAlloyForgeMenu;
 import net.minecraft.core.registries.Registries;
@@ -41,6 +43,14 @@ public interface EVMenus {
     /** 创造储气罐界面 */
     DeferredHolder<MenuType<?>, MenuType<CreativeGasTankMenu>> CREATIVE_GAS_TANK = MENUS.register("creative_gas_tank",
             () -> new MenuType<>(CreativeGasTankMenu::new, FeatureFlags.VANILLA_SET));
+
+    /** 储能舱界面 */
+    DeferredHolder<MenuType<?>, MenuType<EnergyCellMenu>> ENERGY_CELL = MENUS.register("energy_cell",
+            () -> new MenuType<>(EnergyCellMenu::new, FeatureFlags.VANILLA_SET));
+
+    /** 创造储能舱界面 */
+    DeferredHolder<MenuType<?>, MenuType<CreativeEnergyCellMenu>> CREATIVE_ENERGY_CELL = MENUS.register("creative_energy_cell",
+            () -> new MenuType<>(CreativeEnergyCellMenu::new, FeatureFlags.VANILLA_SET));
 
     static void register(IEventBus eventBus) {
         MENUS.register(eventBus);

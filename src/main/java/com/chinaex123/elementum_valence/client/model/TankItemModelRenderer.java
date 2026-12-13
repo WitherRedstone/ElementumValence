@@ -45,13 +45,13 @@ public final class TankItemModelRenderer implements SpecialModelRenderer<TankIte
                 .parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.getCompoundOrEmpty("FluidOutput"))
                 .result().orElse(FluidStack.EMPTY);
         if (!fluid.isEmpty()) {
-            return new TankData(clamp01((float) fluid.getAmount() / 64000.0F), fluid, fluidTint(fluid));
+            return new TankData(clamp01((float) fluid.getAmount() / 6_4000.0F), fluid, fluidTint(fluid));
         }
 
         String gas = tag.getStringOr("GasId", "");
         int amount = tag.getIntOr("GasAmount", 0);
         if (!gas.isEmpty() && amount > 0 && bounds == Bounds.GAS) {
-            return new TankData(clamp01((float) amount / 64000.0F), FluidStack.EMPTY, gasTint(gas));
+            return new TankData(clamp01((float) amount / 6_4000.0F), FluidStack.EMPTY, gasTint(gas));
         }
         return null;
     }

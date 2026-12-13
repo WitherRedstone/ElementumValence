@@ -31,7 +31,7 @@ public class ItemPipeBlockEntity extends BlockEntity implements ResourceHandler<
 
     public static final int CAPACITY = 64;
     private final int capacity;
-    private static final int MAX_NETWORK_SIZE = 1_024;
+    private static final int MAX_NETWORK_SIZE = 1024;
 
     private ItemStack stack = ItemStack.EMPTY;
     private List<ItemPipeBlockEntity> network;

@@ -48,7 +48,7 @@ public class FluidTankRenderer<T extends FluidTankBlockEntity> implements BlockE
                 ? tint.colorAsStack(fluid)
                 : model.tintSource() != null ? model.tintSource().color(fluidState.createLegacyBlock()) : -1;
         int fluidColor = brighten(color, 1.35F);
-        int fluidLight = 15728880;
+        int fluidLight = 1572_8880;
 
         AABB box = state.box;
         float x0 = (float) box.minX;

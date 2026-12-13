@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class GasTankBlockEntity extends AbstractMachineBlockEntity {
 
-    public static final int CAPACITY = 64_000;
+    public static final int CAPACITY = 6_4000;
 
     protected final int capacity;
 

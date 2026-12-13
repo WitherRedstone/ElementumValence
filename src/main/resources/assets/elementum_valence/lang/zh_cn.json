@@ -344,5 +344,11 @@
   "config.jade.plugin_elementum_valence.gas_pipe": "气体管道",
   "config.jade.plugin_elementum_valence.gas_tank": "储气罐",
   "container.elementum_valence.fluid_tank": "储液罐",
-  "container.elementum_valence.creative_fluid_tank": "创造储液罐"
+  "container.elementum_valence.creative_fluid_tank": "创造储液罐",
+  "tooltip.elementum_valence.energy_stored": "储能",
+  "tooltip.elementum_valence.energy_capacity": "容量",
+  "tooltip.elementum_valence.unlimited": "无限",
+  "config.jade.plugin_elementum_valence.fluid_tank": "储液罐",
+  "tooltip.elementum_valence.fluid_stored": "流体",
+  "tooltip.elementum_valence.gas_stored": "气体"
 }

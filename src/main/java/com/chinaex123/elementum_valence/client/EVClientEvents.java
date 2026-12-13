@@ -6,6 +6,8 @@ import com.chinaex123.elementum_valence.client.machine.FluidTankScreen;
 import com.chinaex123.elementum_valence.client.machine.GasTankScreen;
 import com.chinaex123.elementum_valence.client.machine.CreativeGasTankScreen;
 import com.chinaex123.elementum_valence.client.machine.MachineConfigScreen;
+import com.chinaex123.elementum_valence.client.machine.EnergyCellScreen;
+import com.chinaex123.elementum_valence.client.machine.CreativeEnergyCellScreen;
 import com.chinaex123.elementum_valence.client.model.TankItemModelRenderer;
 import com.chinaex123.elementum_valence.client.machine.MaterialAlloyForgeScreen;
 import com.chinaex123.elementum_valence.client.machine.tank.FluidTankRenderer;
@@ -33,6 +35,8 @@ public final class EVClientEvents {
         event.register(EVMenus.CREATIVE_FLUID_TANK.get(), CreativeFluidTankScreen::new);
         event.register(EVMenus.GAS_TANK.get(), GasTankScreen::new);
         event.register(EVMenus.CREATIVE_GAS_TANK.get(), CreativeGasTankScreen::new);
+        event.register(EVMenus.ENERGY_CELL.get(), EnergyCellScreen::new);
+        event.register(EVMenus.CREATIVE_ENERGY_CELL.get(), CreativeEnergyCellScreen::new);
         event.register(EVMenus.MACHINE_CONFIG.get(), MachineConfigScreen::new);
     }
 

@@ -27,7 +27,7 @@ public abstract class AbstractMachineMenu extends AbstractContainerMenu {
 
     protected final Container container;
     protected final ContainerData data;
-    private final int upgradeSlotIndex;
+    private int upgradeSlotIndex;
 
     protected AbstractMachineMenu(MenuType<?> menuType, int containerId, Container container,
                                   Container upgradeContainer, ContainerData data,
@@ -42,6 +42,7 @@ public abstract class AbstractMachineMenu extends AbstractContainerMenu {
     }
 
     protected void addUpgradeSlots(Container upgradeContainer, int count) {
+        this.upgradeSlotIndex = this.slots.size();
         for (int slot = 0; slot < count; slot++) {
             final int upgradeSlot = slot;
             this.addSlot(new Slot(upgradeContainer, upgradeSlot, -1000 + upgradeSlot * 2, -1000) {
@@ -115,7 +116,8 @@ public abstract class AbstractMachineMenu extends AbstractContainerMenu {
 
     public Direction getFacing() {
         int index = this.data.get(AbstractMachineBlockEntity.FACING_INDEX);
-        return Direction.values()[Math.floorMod(index, Direction.values().length)];
+        Direction facing = Direction.values()[Math.floorMod(index, Direction.values().length)];
+        return facing.getAxis().isHorizontal() ? facing : Direction.NORTH;
     }
 
     public boolean getAutoEject() {

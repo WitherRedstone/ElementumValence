@@ -223,6 +223,9 @@ public class MachineConfigOverlay {
 
     private Direction directionAt(AbstractMachineMenu menu, int index) {
         Direction front = menu.getFacing();
+        if (!front.getAxis().isHorizontal()) {
+            front = Direction.NORTH;
+        }
         return switch (index) {
             case 0 -> Direction.UP;
             case 1 -> Direction.DOWN;

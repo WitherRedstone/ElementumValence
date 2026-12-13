@@ -9,6 +9,8 @@ import com.chinaex123.elementum_valence.block.machine.CreativeFluidTankBlock;
 import com.chinaex123.elementum_valence.block.machine.FluidTankBlock;
 import com.chinaex123.elementum_valence.block.machine.GasTankBlock;
 import com.chinaex123.elementum_valence.block.machine.CreativeGasTankBlock;
+import com.chinaex123.elementum_valence.block.machine.EnergyCellBlock;
+import com.chinaex123.elementum_valence.block.machine.CreativeEnergyCellBlock;
 import com.chinaex123.elementum_valence.block.machine.MaterialAlloyForgeBlock;
 import com.chinaex123.elementum_valence.block.pipe.EnergyPipeBlock;
 import com.chinaex123.elementum_valence.block.pipe.FluidPipeBlock;
@@ -23,7 +25,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public interface EVBlocks {
-    DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ElementumValence.MODID);
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ElementumValence.MODID);
 
     // ==================== 变种土 ====================
     /** 泥炭土 */
@@ -121,16 +123,16 @@ public interface EVBlocks {
     // ==================== 管道 ====================
     /** 能量管道（钢） */
     DeferredBlock<EnergyPipeBlock> STEEL_ENERGY_PIPE = BLOCKS.registerBlock("steel_energy_pipe",
-            props -> new EnergyPipeBlock(props, 12_800, 6400), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 1_2800, 6400), EVBlocks::pipeProperties);
     /** 能量管道（不锈钢） */
     DeferredBlock<EnergyPipeBlock> STAINLESS_STEEL_ENERGY_PIPE = BLOCKS.registerBlock("stainless_steel_energy_pipe",
-            props -> new EnergyPipeBlock(props, 256_000, 128_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 25_6000, 12_8000), EVBlocks::pipeProperties);
     /** 能量管道（钛合金） */
     DeferredBlock<EnergyPipeBlock> TITANIUM_GRADE_ENERGY_PIPE = BLOCKS.registerBlock("titanium_grade_energy_pipe",
-            props -> new EnergyPipeBlock(props, 512_000, 256_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 51_2000, 25_6000), EVBlocks::pipeProperties);
     /** 能量管道（钕） */
     DeferredBlock<EnergyPipeBlock> NEODYMIUM_ENERGY_PIPE = BLOCKS.registerBlock("neodymium_energy_pipe",
-            props -> new EnergyPipeBlock(props, 4_096_000, 2_048_000), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, 409_6000, 204_8000), EVBlocks::pipeProperties);
     /** 物品管道（铜） */
     DeferredBlock<ItemPipeBlock> STEEL_ITEM_PIPE = BLOCKS.registerBlock("steel_item_pipe",
             props -> new ItemPipeBlock(props, 4, 2), EVBlocks::pipeProperties);
@@ -145,28 +147,28 @@ public interface EVBlocks {
             props -> new ItemPipeBlock(props, 256, 128), EVBlocks::pipeProperties);
     /** 流体管道（铜） */
     DeferredBlock<FluidPipeBlock> STEEL_FLUID_PIPE = BLOCKS.registerBlock("steel_fluid_pipe",
-            props -> new FluidPipeBlock(props, 3_200, 1_600), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 3200, 1600), EVBlocks::pipeProperties);
     /** 流体管道（不锈钢） */
     DeferredBlock<FluidPipeBlock> STAINLESS_STEEL_FLUID_PIPE = BLOCKS.registerBlock("stainless_steel_fluid_pipe",
-            props -> new FluidPipeBlock(props, 128_000, 64_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 12_8000, 6_4000), EVBlocks::pipeProperties);
     /** 流体管道（钛合金） */
     DeferredBlock<FluidPipeBlock> TITANIUM_GRADE_FLUID_PIPE = BLOCKS.registerBlock("titanium_grade_fluid_pipe",
-            props -> new FluidPipeBlock(props, 512_000, 256_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 51_2000, 25_6000), EVBlocks::pipeProperties);
     /** 流体管道（钕） */
     DeferredBlock<FluidPipeBlock> NEODYMIUM_FLUID_PIPE = BLOCKS.registerBlock("neodymium_fluid_pipe",
-            props -> new FluidPipeBlock(props, 2_048_000, 1_024_000), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, 204_8000, 102_4000), EVBlocks::pipeProperties);
     /** 气体管道（钢） */
     DeferredBlock<GasPipeBlock> STEEL_GAS_PIPE = BLOCKS.registerBlock("steel_gas_pipe",
-            props -> new GasPipeBlock(props, 3_200, 1_600), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 3200, 1600), EVBlocks::pipeProperties);
     /** 气体管道（不锈钢） */
     DeferredBlock<GasPipeBlock> STAINLESS_STEEL_GAS_PIPE = BLOCKS.registerBlock("stainless_steel_gas_pipe",
-            props -> new GasPipeBlock(props, 128_000, 64_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 12_8000, 6_4000), EVBlocks::pipeProperties);
     /** 气体管道（钛合金） */
     DeferredBlock<GasPipeBlock> TITANIUM_GRADE_GAS_PIPE = BLOCKS.registerBlock("titanium_grade_gas_pipe",
-            props -> new GasPipeBlock(props, 512_000, 256_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 51_2000, 25_6000), EVBlocks::pipeProperties);
     /** 气体管道（钕） */
     DeferredBlock<GasPipeBlock> NEODYMIUM_GAS_PIPE = BLOCKS.registerBlock("neodymium_gas_pipe",
-            props -> new GasPipeBlock(props, 2_048_000, 1_024_000), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, 204_8000, 102_4000), EVBlocks::pipeProperties);
 
     // ==================== 机器 ====================
     /** 物质合金炉 */
@@ -242,10 +244,10 @@ public interface EVBlocks {
     DeferredBlock<Block> CREATIVE_GAS_TANK = BLOCKS.registerBlock("creative_gas_tank", CreativeGasTankBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 储能舱 */
-    DeferredBlock<Block> ENERGY_CELL = BLOCKS.registerBlock("energy_cell", Block::new, () -> BlockBehaviour.Properties.of()
+    DeferredBlock<Block> ENERGY_CELL = BLOCKS.registerBlock("energy_cell", EnergyCellBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 创造储能舱 */
-    DeferredBlock<Block> CREATIVE_ENERGY_CELL = BLOCKS.registerBlock("creative_energy_cell", Block::new, () -> BlockBehaviour.Properties.of()
+    DeferredBlock<Block> CREATIVE_ENERGY_CELL = BLOCKS.registerBlock("creative_energy_cell", CreativeEnergyCellBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 氢氧合成器 */
     DeferredBlock<Block> OXYHYDROGEN_SYNTHESIZER = BLOCKS.registerBlock("oxyhydrogen_synthesizer", Block::new, () -> BlockBehaviour.Properties.of()

@@ -26,6 +26,10 @@ public enum GasTankComponentProvider implements IBlockComponentProvider {
         }
         int capacity = data.getIntOr(GasTankDataProvider.GAS_CAPACITY, 0);
         int amount = data.getIntOr(GasTankDataProvider.GAS_AMOUNT, 0);
+        if (data.getBooleanOr(GasTankDataProvider.CREATIVE, false) || capacity >= Integer.MAX_VALUE) {
+            tooltip.add(Component.translatable("tooltip.elementum_valence.unlimited").withStyle(ChatFormatting.WHITE));
+            return;
+        }
         String capacityText = formatAmount(capacity) + "mB";
 
         float fraction = capacity > 0 ? Math.min(1.0F, amount / (float) capacity) : 0.0F;

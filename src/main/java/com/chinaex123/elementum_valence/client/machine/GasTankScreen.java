@@ -91,8 +91,9 @@ public class GasTankScreen extends AbstractMachineScreen<GasTankMenu> {
             }
             GasStack gas = tank.getGasForRender();
             int capacity = tank.getGasCapacity();
-            Component amount = Component.translatable("gui.elementum_valence.gas",
-                    AmountFormat.format(gas.amount()), AmountFormat.format(capacity));
+            Component amount = capacity >= Integer.MAX_VALUE
+                    ? Component.translatable("tooltip.elementum_valence.unlimited")
+                    : Component.translatable("gui.elementum_valence.gas", AmountFormat.format(gas.amount()), AmountFormat.format(capacity));
             java.util.List<net.minecraft.util.FormattedCharSequence> tooltip = new java.util.ArrayList<>();
             Gas content = gas.isEmpty() ? null : gas.gas();
             if (content != null) {
