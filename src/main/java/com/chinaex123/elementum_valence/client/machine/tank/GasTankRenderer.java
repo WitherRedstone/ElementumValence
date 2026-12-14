@@ -1,7 +1,7 @@
 package com.chinaex123.elementum_valence.client.machine.tank;
 
 import com.chinaex123.elementum_core.api.gas.GasStack;
-import com.chinaex123.elementum_valence.blockentity.machine.GasTankBlockEntity;
+import com.chinaex123.elementum_valence.common.blockentity.machine.GasTankBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.SubmitNodeCollector;

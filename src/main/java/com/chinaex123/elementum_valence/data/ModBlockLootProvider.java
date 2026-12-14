@@ -1,8 +1,8 @@
 package com.chinaex123.elementum_valence.data;
 
-import com.chinaex123.elementum_valence.block.pipe.AbstractPipeBlock;
-import com.chinaex123.elementum_valence.init.EVBlocks;
-import com.chinaex123.elementum_valence.init.EVItems;
+import com.chinaex123.elementum_valence.common.block.pipe.AbstractPipeBlock;
+import com.chinaex123.elementum_valence.common.init.EVBlocks;
+import com.chinaex123.elementum_valence.common.init.EVItems;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableSubProvider;

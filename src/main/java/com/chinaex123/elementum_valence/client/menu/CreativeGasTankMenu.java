@@ -1,7 +1,7 @@
 package com.chinaex123.elementum_valence.client.menu;
 
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
-import com.chinaex123.elementum_valence.init.EVMenus;
+import com.chinaex123.elementum_valence.common.init.EVMenus;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;

@@ -1,11 +1,11 @@
 package com.chinaex123.elementum_valence;
 
-import com.chinaex123.elementum_valence.init.*;
-import com.chinaex123.elementum_valence.network.EVNetwork;
+import com.chinaex123.elementum_valence.common.init.*;
+import com.chinaex123.elementum_valence.common.network.EVNetwork;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
-import com.chinaex123.elementum_valence.config.EVServerConfig;
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;

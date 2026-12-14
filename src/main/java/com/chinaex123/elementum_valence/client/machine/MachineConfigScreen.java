@@ -2,10 +2,10 @@ package com.chinaex123.elementum_valence.client.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.client.menu.MachineConfigMenu;
-import com.chinaex123.elementum_valence.util.machine.IOMode;
-import com.chinaex123.elementum_valence.util.machine.IOType;
-import com.chinaex123.elementum_valence.network.SetMachineConfigPagePayload;
-import com.chinaex123.elementum_valence.network.SetMachineIOModePayload;
+import com.chinaex123.elementum_valence.common.util.machine.IOMode;
+import com.chinaex123.elementum_valence.common.util.machine.IOType;
+import com.chinaex123.elementum_valence.common.network.SetMachineConfigPagePayload;
+import com.chinaex123.elementum_valence.common.network.SetMachineIOModePayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

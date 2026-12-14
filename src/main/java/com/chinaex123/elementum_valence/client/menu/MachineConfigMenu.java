@@ -1,10 +1,10 @@
 package com.chinaex123.elementum_valence.client.menu;
 
-import com.chinaex123.elementum_valence.blockentity.machine.MaterialAlloyForgeBlockEntity;
-import com.chinaex123.elementum_valence.util.machine.IOMode;
-import com.chinaex123.elementum_valence.util.machine.IOType;
-import com.chinaex123.elementum_valence.init.EVCommonTags;
-import com.chinaex123.elementum_valence.init.EVMenus;
+import com.chinaex123.elementum_valence.common.blockentity.machine.MaterialAlloyForgeBlockEntity;
+import com.chinaex123.elementum_valence.common.util.machine.IOMode;
+import com.chinaex123.elementum_valence.common.util.machine.IOType;
+import com.chinaex123.elementum_valence.common.init.EVCommonTags;
+import com.chinaex123.elementum_valence.common.init.EVMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Container;

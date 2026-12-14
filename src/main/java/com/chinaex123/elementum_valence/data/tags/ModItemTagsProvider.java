@@ -1,8 +1,8 @@
 package com.chinaex123.elementum_valence.data.tags;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.init.EVCommonTags;
-import com.chinaex123.elementum_valence.init.EVItems;
+import com.chinaex123.elementum_valence.common.init.EVCommonTags;
+import com.chinaex123.elementum_valence.common.init.EVItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;

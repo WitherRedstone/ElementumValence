@@ -1,8 +1,8 @@
 package com.chinaex123.elementum_valence.data;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.init.EVBlocks;
-import com.chinaex123.elementum_valence.init.EVItems;
+import com.chinaex123.elementum_valence.common.init.EVBlocks;
+import com.chinaex123.elementum_valence.common.init.EVItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;

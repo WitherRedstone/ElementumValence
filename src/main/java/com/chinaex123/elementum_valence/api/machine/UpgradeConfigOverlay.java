@@ -1,7 +1,7 @@
 package com.chinaex123.elementum_valence.api.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.network.SetMachineConfigPagePayload;
+import com.chinaex123.elementum_valence.common.network.SetMachineConfigPagePayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;

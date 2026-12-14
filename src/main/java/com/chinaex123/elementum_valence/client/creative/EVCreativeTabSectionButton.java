@@ -1,7 +1,7 @@
 package com.chinaex123.elementum_valence.client.creative;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.init.EVCreativeSections;
+import com.chinaex123.elementum_valence.common.init.EVCreativeSections;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;

@@ -1,7 +1,7 @@
 package com.chinaex123.elementum_valence.data.builder;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.crafting.recipe.MaterialAlloyForgeRecipe;
+import com.chinaex123.elementum_valence.common.crafting.recipe.MaterialAlloyForgeRecipe;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;

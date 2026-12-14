@@ -1,7 +1,7 @@
 package com.chinaex123.elementum_valence.data.tags;
 
-import com.chinaex123.elementum_valence.init.EVBlocks;
-import com.chinaex123.elementum_valence.init.EVCommonTags;
+import com.chinaex123.elementum_valence.common.init.EVBlocks;
+import com.chinaex123.elementum_valence.common.init.EVCommonTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;

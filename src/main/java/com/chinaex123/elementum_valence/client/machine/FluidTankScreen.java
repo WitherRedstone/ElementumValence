@@ -4,7 +4,7 @@ import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineScreen;
 import com.chinaex123.elementum_valence.client.menu.FluidTankMenu;
-import com.chinaex123.elementum_valence.util.AmountFormat;
+import com.chinaex123.elementum_valence.common.util.AmountFormat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;

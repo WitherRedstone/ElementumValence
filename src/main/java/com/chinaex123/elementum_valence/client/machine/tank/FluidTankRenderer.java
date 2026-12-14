@@ -1,6 +1,6 @@
 package com.chinaex123.elementum_valence.client.machine.tank;
 
-import com.chinaex123.elementum_valence.blockentity.machine.FluidTankBlockEntity;
+import com.chinaex123.elementum_valence.common.blockentity.machine.FluidTankBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;

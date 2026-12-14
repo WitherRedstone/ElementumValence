@@ -1,8 +1,8 @@
 package com.chinaex123.elementum_valence.api.machine;
 
-import com.chinaex123.elementum_valence.init.EVCommonTags;
-import com.chinaex123.elementum_valence.util.machine.IOMode;
-import com.chinaex123.elementum_valence.util.machine.IOType;
+import com.chinaex123.elementum_valence.common.init.EVCommonTags;
+import com.chinaex123.elementum_valence.common.util.machine.IOMode;
+import com.chinaex123.elementum_valence.common.util.machine.IOType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;

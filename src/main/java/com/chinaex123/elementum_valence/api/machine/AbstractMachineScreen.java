@@ -1,9 +1,9 @@
 package com.chinaex123.elementum_valence.api.machine;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.network.SetRedstoneModePayload;
-import com.chinaex123.elementum_valence.util.AmountFormat;
-import com.chinaex123.elementum_valence.util.machine.IOType;
+import com.chinaex123.elementum_valence.common.network.SetRedstoneModePayload;
+import com.chinaex123.elementum_valence.common.util.AmountFormat;
+import com.chinaex123.elementum_valence.common.util.machine.IOType;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
