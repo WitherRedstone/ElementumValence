@@ -4,13 +4,17 @@ import com.chinaex123.elementum_core.init.ECCapabilities;
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.api.energy.BlockItemEnergyHandler;
 import com.chinaex123.elementum_valence.api.energy.EnergyBlockItems;
+import com.chinaex123.elementum_valence.api.fluid.FluidBlockItems;
+import com.chinaex123.elementum_valence.api.gas.GasBlockItems;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.machine.EnergyCellBlockEntity;
+import com.chinaex123.elementum_valence.common.blockentity.machine.FluidTankBlockEntity;
+import com.chinaex123.elementum_valence.common.blockentity.machine.GasTankBlockEntity;
 import com.chinaex123.elementum_valence.common.compat.jei.EVRecipeCache;
 import com.chinaex123.elementum_valence.common.compat.mek.MekEnergyCompat;
-import com.chinaex123.elementum_valence.common.item.BatteryItem;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.common.init.EVItems;
+import com.chinaex123.elementum_valence.common.item.BatteryItem;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
 import com.chinaex123.elementum_valence.common.util.machine.IOType;
 import net.minecraft.core.Direction;
@@ -41,14 +45,16 @@ public final class EVForgeEvents {
         event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.CREATIVE_GAS_TANK.get(), AbstractMachineBlockEntity::gasHandler);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
-        event.registerItem(Capabilities.Energy.ITEM,
-                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.ENERGY_CELL.get(), () -> (long) EnergyCellBlockEntity.defaultCapacity()),
-                EVItems.ENERGY_CELL.get());
-        event.registerItem(Capabilities.Energy.ITEM,
-                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), () -> (long) Integer.MAX_VALUE),
-                EVItems.CREATIVE_ENERGY_CELL.get());
+        event.registerItem(Capabilities.Energy.ITEM, (stack, access) ->
+                new BlockItemEnergyHandler(stack, EVBlockEntities.ENERGY_CELL.get(), () -> (long) EnergyCellBlockEntity.defaultCapacity()), EVItems.ENERGY_CELL.get());
+        event.registerItem(Capabilities.Energy.ITEM, (stack, access) ->
+                new BlockItemEnergyHandler(stack, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), () -> (long) Integer.MAX_VALUE), EVItems.CREATIVE_ENERGY_CELL.get());
         EnergyBlockItems.register(EVItems.ENERGY_CELL.get(), EVBlockEntities.ENERGY_CELL.get(), () -> (long) EnergyCellBlockEntity.defaultCapacity());
         EnergyBlockItems.register(EVItems.CREATIVE_ENERGY_CELL.get(), EVBlockEntities.CREATIVE_ENERGY_CELL.get(), () -> (long) Integer.MAX_VALUE);
+        FluidBlockItems.register(event, EVBlockEntities.FLUID_TANK.get(), () -> (long) FluidTankBlockEntity.defaultCapacity(), EVItems.FLUID_TANK.get());
+        FluidBlockItems.register(event, EVBlockEntities.CREATIVE_FLUID_TANK.get(), () -> (long) Integer.MAX_VALUE, EVItems.CREATIVE_FLUID_TANK.get());
+        GasBlockItems.register(event, EVBlockEntities.GAS_TANK.get(), () -> (long) GasTankBlockEntity.defaultCapacity(), EVItems.GAS_TANK.get());
+        GasBlockItems.register(event, EVBlockEntities.CREATIVE_GAS_TANK.get(), () -> (long) Integer.MAX_VALUE, EVItems.CREATIVE_GAS_TANK.get());
 
         event.registerItem(Capabilities.Energy.ITEM,
                 (stack, access) -> ((BatteryItem) stack.getItem()).createEnergyHandler(access),

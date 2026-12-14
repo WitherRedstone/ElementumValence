@@ -45,7 +45,12 @@ public class FluidTankMenu extends AbstractMachineMenu {
         super(menuType, containerId, container, upgradeContainer, data,
                 CONTAINER_SLOTS, UPGRADE_SLOT_COUNT);
 
-        this.addSlot(new Slot(container, INPUT_SLOT, INPUT_X, INPUT_Y));
+        this.addSlot(new Slot(container, INPUT_SLOT, INPUT_X, INPUT_Y) {
+            @Override
+            public int getMaxStackSize() {
+                return 1;
+            }
+        });
         this.addSlot(new Slot(container, OUTPUT_SLOT, OUTPUT_X, OUTPUT_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {

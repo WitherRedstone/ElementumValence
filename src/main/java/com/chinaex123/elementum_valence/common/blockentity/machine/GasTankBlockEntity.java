@@ -1,10 +1,12 @@
 package com.chinaex123.elementum_valence.common.blockentity.machine;
 
 import com.chinaex123.elementum_core.api.gas.GasStack;
+import com.chinaex123.elementum_core.api.gas.IGasHandler;
+import com.chinaex123.elementum_valence.api.gas.GasContainerTransfer;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.MachineSpec;
-import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.client.menu.GasTankMenu;
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
 import com.chinaex123.elementum_valence.common.util.machine.IOType;
@@ -26,6 +28,7 @@ public class GasTankBlockEntity extends AbstractMachineBlockEntity {
     }
 
     protected final int capacity;
+    private static final int TRANSFER_PER_TICK = 1000;
 
     public GasTankBlockEntity(BlockPos pos, BlockState state) {
         this(EVBlockEntities.GAS_TANK.get(), pos, state, defaultCapacity());
@@ -45,9 +48,19 @@ public class GasTankBlockEntity extends AbstractMachineBlockEntity {
 
     @Override
     protected void processRecipe(ServerLevel level, BlockPos pos) {
+        this.transferInput();
         if (this.isCreative()) {
             this.topUpCreativeTank();
         }
+    }
+
+    private void transferInput() {
+        IGasHandler tank = this.gasHandler(null);
+        if (tank == null) {
+            return;
+        }
+        GasContainerTransfer.processContainerSlot(this.inventory, 0, 1, tank, TRANSFER_PER_TICK,
+                this::canAcceptGas, this::setChanged);
     }
 
     private void topUpCreativeTank() {

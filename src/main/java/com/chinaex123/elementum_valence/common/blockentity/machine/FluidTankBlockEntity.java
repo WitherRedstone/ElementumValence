@@ -1,31 +1,30 @@
 package com.chinaex123.elementum_valence.common.blockentity.machine;
 
+import com.chinaex123.elementum_valence.api.fluid.FluidContainerTransfer;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.MachineSpec;
-import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.client.menu.FluidTankMenu;
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
 import com.chinaex123.elementum_valence.common.util.machine.IOType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 
@@ -119,6 +118,16 @@ public class FluidTankBlockEntity extends AbstractMachineBlockEntity {
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
+        if (this.fluidOutput.isEmpty()) {
+            Identifier fluidId = input.read("FluidId", Identifier.CODEC).orElse(null);
+            int amount = input.getIntOr("FluidAmount", 0);
+            if (fluidId != null && amount > 0) {
+                Fluid fluid = BuiltInRegistries.FLUID.getValue(fluidId);
+                if (fluid != null) {
+                    this.fluidOutput = new FluidStack(fluid, amount);
+                }
+            }
+        }
         this.tank.set(0, FluidResource.of(this.fluidOutput), this.fluidOutput.getAmount());
     }
 
@@ -135,86 +144,26 @@ public class FluidTankBlockEntity extends AbstractMachineBlockEntity {
     }
 
     private void transferInput() {
-        ItemStack input = this.getInput(0);
-        if (input.isEmpty()) {
-            return;
-        }
-        ItemAccess access = ItemAccess.forStack(input).oneByOne();
-        ResourceHandler<FluidResource> handler = access.getCapability(Capabilities.Fluid.ITEM);
-        if (handler == null || handler.size() <= 0) {
-            return;
-        }
-        int moved = this.drainItemContainer(handler);
-        if (moved <= 0) {
-            moved = this.fillItemContainer(handler);
-        }
-        if (moved <= 0) {
-            return;
-        }
-        ItemStack updated = access.getResource().toStack(access.getAmount());
-        this.inventory.setItem(0, updated);
-        if (this.canPlaceResult(updated)) {
-            this.inventory.setItem(0, ItemStack.EMPTY);
-            this.pushResult(updated);
-        }
-        this.setChanged();
+        FluidContainerTransfer.processContainerSlot(this.inventory, 0, 1,
+                this.tank, 0, () -> (long) this.capacity, TRANSFER_PER_TICK,
+                this::canAcceptFluid, this::setChanged);
     }
 
     public int drainItemContainer(ResourceHandler<FluidResource> handler) {
-        if (handler == null || handler.size() <= 0) {
-            return 0;
-        }
-        FluidResource resource = handler.getResource(0);
-        if (resource.isEmpty()) {
-            return 0;
-        }
-        if (!this.canAcceptFluid(new FluidStack(resource.getFluid(), 1))) {
-            return 0;
-        }
-        long room = (long) this.capacity - this.tank.getAmountAsLong(0);
-        if (room <= 0) {
-            return 0;
-        }
-        try (Transaction transaction = Transaction.openRoot()) {
-            int moved = handler.extract(0, resource, (int) Math.min(room, TRANSFER_PER_TICK), transaction);
-            if (moved <= 0) {
-                return 0;
-            }
-            int inserted = this.tank.insert(0, resource, moved, transaction);
-            if (inserted < moved) {
-                return 0;
-            }
-            transaction.commit();
+        int moved = FluidContainerTransfer.drainItemContainer(handler, this.tank, 0,
+                () -> (long) this.capacity, TRANSFER_PER_TICK, this::canAcceptFluid);
+        if (moved > 0) {
             this.setChanged();
-            return moved;
         }
+        return moved;
     }
 
     public int fillItemContainer(ResourceHandler<FluidResource> handler) {
-        if (handler == null || handler.size() <= 0 || this.tank.getAmountAsLong(0) <= 0) {
-            return 0;
-        }
-        FluidResource resource = this.tank.getResource(0);
-        if (resource.isEmpty()) {
-            return 0;
-        }
-        long room = handler.getCapacityAsLong(0, resource) - handler.getAmountAsLong(0);
-        if (room <= 0) {
-            return 0;
-        }
-        try (Transaction transaction = Transaction.openRoot()) {
-            int moved = this.tank.extract(0, resource, (int) Math.min(room, TRANSFER_PER_TICK), transaction);
-            if (moved <= 0) {
-                return 0;
-            }
-            int inserted = handler.insert(0, resource, moved, transaction);
-            if (inserted < moved) {
-                return 0;
-            }
-            transaction.commit();
+        int moved = FluidContainerTransfer.fillItemContainer(handler, this.tank, 0, TRANSFER_PER_TICK);
+        if (moved > 0) {
             this.setChanged();
-            return moved;
         }
+        return moved;
     }
 
     public String getFluidId() {

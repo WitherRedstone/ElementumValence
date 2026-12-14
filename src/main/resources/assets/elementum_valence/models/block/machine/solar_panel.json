@@ -2,10 +2,10 @@
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"1": "elementum_valence:block/machine/solar_generator_top",
-		"2": "elementum_valence:block/machine/solar_generator_side",
-		"3": "elementum_valence:block/machine/solar_generator_bottom",
-		"particle": "elementum_valence:block/machine/solar_generator_side"
+		"1": "elementum_valence:block/machine/solar_panel_top",
+		"2": "elementum_valence:block/machine/solar_panel_side",
+		"3": "elementum_valence:block/machine/solar_panel_bottom",
+		"particle": "elementum_valence:block/machine/solar_panel_side"
 	},
 	"elements": [
 		{

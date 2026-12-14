@@ -1036,10 +1036,10 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     }
 
     public @Nullable IGasHandler gasHandler(@Nullable Direction side) {
-        if (side == null || !this.spec.hasGas()) {
+        if (!this.spec.hasGas()) {
             return null;
         }
-        IOMode mode = this.getIOMode(side, IOType.GAS);
+        IOMode mode = side == null ? IOMode.BOTH : this.getIOMode(side, IOType.GAS);
         if (mode == IOMode.NONE) {
             return null;
         }
