@@ -14,9 +14,6 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-/**
- * 红石控制按钮
- */
 public class RedstoneModeButton extends Button {
     private static final int SIZE = 26;
 

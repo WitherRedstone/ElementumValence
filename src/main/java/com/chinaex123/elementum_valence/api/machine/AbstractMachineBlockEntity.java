@@ -472,17 +472,17 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     protected void tickBatteries() {
         for (int i = 0; i < this.inventory.getContainerSize(); i++) {
             ItemStack stack = this.inventory.getItem(i);
-            if (stack.getItem() instanceof BatteryItem battery) {
+            if (stack.getItem() instanceof BatteryItem battery && !battery.isFull(stack)) {
                 battery.recharge(stack);
             }
         }
         ItemStack energyItem = this.energySlot.getItem(0);
-        if (energyItem.getItem() instanceof BatteryItem battery) {
+        if (energyItem.getItem() instanceof BatteryItem battery && !battery.isFull(energyItem)) {
             battery.recharge(energyItem);
         }
         for (int i = 0; i < this.upgradeInventory.getContainerSize(); i++) {
             ItemStack stack = this.upgradeInventory.getItem(i);
-            if (stack.getItem() instanceof BatteryItem battery) {
+            if (stack.getItem() instanceof BatteryItem battery && !battery.isFull(stack)) {
                 battery.recharge(stack);
             }
         }
@@ -621,6 +621,9 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     protected void transferItemEnergy(Level level, BlockPos pos) {
         ItemStack stack = this.energySlot.getItem(0);
         if (stack.isEmpty()) {
+            return;
+        }
+        if (stack.getItem() instanceof BatteryItem battery && battery.isFull(stack)) {
             return;
         }
         if (this.energy < this.spec.energyCapacity()) {

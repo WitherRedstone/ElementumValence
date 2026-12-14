@@ -9,15 +9,16 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.LongSupplier;
 
 public final class EnergyBlockItems {
 
-    private record Entry(BlockEntityType<?> type, long capacity) {
+    private record Entry(BlockEntityType<?> type, LongSupplier capacity) {
     }
 
     private static final Map<Item, Entry> ENTRIES = new HashMap<>();
 
-    public static void register(Item item, BlockEntityType<?> type, long capacity) {
+    public static void register(Item item, BlockEntityType<?> type, LongSupplier capacity) {
         ENTRIES.put(item, new Entry(type, capacity));
     }
 

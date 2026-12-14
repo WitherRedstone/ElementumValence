@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import java.util.function.IntSupplier;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import org.jetbrains.annotations.Nullable;
 
@@ -18,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class FluidPipeBlock extends AbstractPipeBlock {
 
-    public FluidPipeBlock(Properties properties, int capacity, int transferRate) {
+    public FluidPipeBlock(Properties properties, IntSupplier capacity, IntSupplier transferRate) {
         super(properties, capacity, transferRate);
     }
 

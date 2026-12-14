@@ -307,15 +307,15 @@ public interface EVItems {
     /** 电池框架 */
     DeferredItem<Item> BATTERY_FRAME = ITEMS.registerItem("battery_frame", Item::new, Item.Properties::new);
     /** 锂电池（可充电，最大 50000 FE） */
-    DeferredItem<BatteryItem> LITHIUM_ION_BATTERY = ITEMS.registerItem("lithium_ion_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("lithium_ion_battery"), EVServerConfig.batteryRecharge("lithium_ion_battery")), Item.Properties::new);
+    DeferredItem<BatteryItem> LITHIUM_ION_BATTERY = ITEMS.registerItem("lithium_ion_battery", props -> new BatteryItem(props, "lithium_ion_battery", 50000L, 0L), Item.Properties::new);
     /** 氚电池（自充能，最大 500000 FE，每 tick 50 FE） */
-    DeferredItem<BatteryItem> TRITIUM_BATTERY = ITEMS.registerItem("tritium_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("tritium_battery"), EVServerConfig.batteryRecharge("tritium_battery")), Item.Properties::new);
+    DeferredItem<BatteryItem> TRITIUM_BATTERY = ITEMS.registerItem("tritium_battery", props -> new BatteryItem(props, "tritium_battery", 500000L, 50L), Item.Properties::new);
     /** 放射性同位素电池（自充能，最大 4000000 FE，每 tick 500 FE） */
-    DeferredItem<BatteryItem> RADIOISOTOPE_BATTERY = ITEMS.registerItem("radioisotope_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("radioisotope_battery"), EVServerConfig.batteryRecharge("radioisotope_battery")), Item.Properties::new);
+    DeferredItem<BatteryItem> RADIOISOTOPE_BATTERY = ITEMS.registerItem("radioisotope_battery", props -> new BatteryItem(props, "radioisotope_battery", 4000000L, 500L), Item.Properties::new);
     /** 氟离子电池（自充能，最大 52000000 FE，每 tick 2400 FE） */
-    DeferredItem<BatteryItem> FLUORIDE_ION_BATTERY = ITEMS.registerItem("fluoride_ion_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("fluoride_ion_battery"), EVServerConfig.batteryRecharge("fluoride_ion_battery")), Item.Properties::new);
+    DeferredItem<BatteryItem> FLUORIDE_ION_BATTERY = ITEMS.registerItem("fluoride_ion_battery", props -> new BatteryItem(props, "fluoride_ion_battery", 52000000L, 2400L), Item.Properties::new);
     /** 量子电池（自充能，最大 240000000 FE，每 tick 6400 FE） */
-    DeferredItem<BatteryItem> QUANTUM_BATTERY = ITEMS.registerItem("quantum_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("quantum_battery"), EVServerConfig.batteryRecharge("quantum_battery")), Item.Properties::new);
+    DeferredItem<BatteryItem> QUANTUM_BATTERY = ITEMS.registerItem("quantum_battery", props -> new BatteryItem(props, "quantum_battery", 240000000L, 6400L), Item.Properties::new);
     /** 创造电池（无限电量） */
     DeferredItem<BatteryItem> CREATIVE_BATTERY = ITEMS.registerItem("creative_battery", BatteryItem::creative, Item.Properties::new);
 

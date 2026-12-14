@@ -17,10 +17,10 @@ public class ItemBatteryEnergyHandler implements EnergyHandler {
     private final long capacity;
     private final boolean creative;
 
-    public ItemBatteryEnergyHandler(ItemAccess access, long capacity, boolean creative) {
+    public ItemBatteryEnergyHandler(ItemAccess access, BatteryItem battery, boolean creative) {
         this.access = access;
         this.validItem = access.getResource().getItem();
-        this.capacity = capacity;
+        this.capacity = battery.getCapacity();
         this.creative = creative;
     }
 

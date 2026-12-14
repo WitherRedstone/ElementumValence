@@ -6,6 +6,7 @@ import com.chinaex123.elementum_valence.api.machine.MachineSpec;
 import com.chinaex123.elementum_valence.client.menu.EnergyCellMenu;
 import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
+import com.chinaex123.elementum_valence.common.item.BatteryItem;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
 import com.chinaex123.elementum_valence.common.util.machine.IOType;
 import net.minecraft.core.BlockPos;
@@ -25,11 +26,11 @@ import org.jetbrains.annotations.Nullable;
 public class EnergyCellBlockEntity extends AbstractMachineBlockEntity {
 
     public static int defaultCapacity() {
-        return EVServerConfig.ENERGY_CELL_CAPACITY.get();
+        return EVServerConfig.safeGet(EVServerConfig.ENERGY_CELL_CAPACITY, 50_0000);
     }
 
     public static int transferRate() {
-        return EVServerConfig.ENERGY_CELL_TRANSFER_RATE.get();
+        return EVServerConfig.safeGet(EVServerConfig.ENERGY_CELL_TRANSFER_RATE, 1_0000);
     }
 
     public static final int INPUT_SLOT = 0;
@@ -77,7 +78,8 @@ public class EnergyCellBlockEntity extends AbstractMachineBlockEntity {
         this.cellToItem();
         for (int i = 0; i < this.itemSlots.getContainerSize(); i++) {
             ItemStack stack = this.itemSlots.getItem(i);
-            if (stack.getItem() instanceof com.chinaex123.elementum_valence.common.item.BatteryItem battery) {
+            if (stack.getItem() instanceof BatteryItem battery
+                    && !battery.isFull(stack)) {
                 battery.recharge(stack);
             }
         }
@@ -86,6 +88,10 @@ public class EnergyCellBlockEntity extends AbstractMachineBlockEntity {
     private void itemToCell() {
         ItemStack stack = this.itemSlots.getItem(INPUT_SLOT);
         if (stack.isEmpty() || this.energy >= this.spec.energyCapacity()) {
+            return;
+        }
+        if (stack.getItem() instanceof BatteryItem battery
+                && battery.isFull(stack)) {
             return;
         }
         long room = this.spec.energyCapacity() - this.energy;
@@ -100,6 +106,9 @@ public class EnergyCellBlockEntity extends AbstractMachineBlockEntity {
     private void cellToItem() {
         ItemStack stack = this.itemSlots.getItem(OUTPUT_SLOT);
         if (stack.isEmpty() || this.energy <= 0) {
+            return;
+        }
+        if (stack.getItem() instanceof BatteryItem battery2 && battery2.isFull(stack)) {
             return;
         }
         int want = (int) Math.min(this.energy, transferRate());

@@ -26,6 +26,7 @@ public interface EVDataComponents {
             DATA_COMPONENT_TYPES.register("energy",
                     () -> DataComponentType.<Long>builder()
                             .persistent(Codec.LONG)
+                            .ignoreSwapAnimation()
                             .networkSynchronized(ByteBufCodecs.VAR_LONG)
                             .build());
 

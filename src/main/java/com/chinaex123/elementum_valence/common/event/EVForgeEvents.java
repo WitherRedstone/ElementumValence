@@ -42,13 +42,13 @@ public final class EVForgeEvents {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
         event.registerItem(Capabilities.Energy.ITEM,
-                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.defaultCapacity()),
+                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.ENERGY_CELL.get(), () -> (long) EnergyCellBlockEntity.defaultCapacity()),
                 EVItems.ENERGY_CELL.get());
         event.registerItem(Capabilities.Energy.ITEM,
-                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), Integer.MAX_VALUE),
+                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), () -> (long) Integer.MAX_VALUE),
                 EVItems.CREATIVE_ENERGY_CELL.get());
-        EnergyBlockItems.register(EVItems.ENERGY_CELL.get(), EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.defaultCapacity());
-        EnergyBlockItems.register(EVItems.CREATIVE_ENERGY_CELL.get(), EVBlockEntities.CREATIVE_ENERGY_CELL.get(), Integer.MAX_VALUE);
+        EnergyBlockItems.register(EVItems.ENERGY_CELL.get(), EVBlockEntities.ENERGY_CELL.get(), () -> (long) EnergyCellBlockEntity.defaultCapacity());
+        EnergyBlockItems.register(EVItems.CREATIVE_ENERGY_CELL.get(), EVBlockEntities.CREATIVE_ENERGY_CELL.get(), () -> (long) Integer.MAX_VALUE);
 
         event.registerItem(Capabilities.Energy.ITEM,
                 (stack, access) -> ((BatteryItem) stack.getItem()).createEnergyHandler(access),
@@ -101,7 +101,7 @@ public final class EVForgeEvents {
     public static void onEntityTick(EntityTickEvent.Post event) {
         if (event.getEntity() instanceof ItemEntity itemEntity) {
             ItemStack stack = itemEntity.getItem();
-            if (stack.getItem() instanceof BatteryItem battery) {
+            if (stack.getItem() instanceof BatteryItem battery && !battery.isFull(stack)) {
                 battery.recharge(stack);
             }
         }

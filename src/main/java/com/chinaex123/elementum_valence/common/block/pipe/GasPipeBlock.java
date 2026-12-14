@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import java.util.function.IntSupplier;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -18,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class GasPipeBlock extends AbstractPipeBlock {
 
-    public GasPipeBlock(Properties properties, int capacity, int transferRate) {
+    public GasPipeBlock(Properties properties, IntSupplier capacity, IntSupplier transferRate) {
         super(properties, capacity, transferRate);
     }
 

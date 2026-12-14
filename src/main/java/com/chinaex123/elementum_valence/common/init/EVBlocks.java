@@ -127,52 +127,52 @@ public interface EVBlocks {
     // ==================== 管道 ====================
     /** 能量管道（钢） */
     DeferredBlock<EnergyPipeBlock> STEEL_ENERGY_PIPE = BLOCKS.registerBlock("steel_energy_pipe",
-            props -> new EnergyPipeBlock(props, EVServerConfig.pipeCapacity("steel", "energy_pipe"), EVServerConfig.pipeTransferRate("steel", "energy_pipe")), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, () -> EVServerConfig.pipeCapacity("steel", "energy_pipe"), () -> EVServerConfig.pipeTransferRate("steel", "energy_pipe")), EVBlocks::pipeProperties);
     /** 能量管道（不锈钢） */
     DeferredBlock<EnergyPipeBlock> STAINLESS_STEEL_ENERGY_PIPE = BLOCKS.registerBlock("stainless_steel_energy_pipe",
-            props -> new EnergyPipeBlock(props, EVServerConfig.pipeCapacity("stainless_steel", "energy_pipe"), EVServerConfig.pipeTransferRate("stainless_steel", "energy_pipe")), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, () -> EVServerConfig.pipeCapacity("stainless_steel", "energy_pipe"), () -> EVServerConfig.pipeTransferRate("stainless_steel", "energy_pipe")), EVBlocks::pipeProperties);
     /** 能量管道（钛合金） */
     DeferredBlock<EnergyPipeBlock> TITANIUM_GRADE_ENERGY_PIPE = BLOCKS.registerBlock("titanium_grade_energy_pipe",
-            props -> new EnergyPipeBlock(props, EVServerConfig.pipeCapacity("titanium_grade", "energy_pipe"), EVServerConfig.pipeTransferRate("titanium_grade", "energy_pipe")), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, () -> EVServerConfig.pipeCapacity("titanium_grade", "energy_pipe"), () -> EVServerConfig.pipeTransferRate("titanium_grade", "energy_pipe")), EVBlocks::pipeProperties);
     /** 能量管道（钕） */
     DeferredBlock<EnergyPipeBlock> NEODYMIUM_ENERGY_PIPE = BLOCKS.registerBlock("neodymium_energy_pipe",
-            props -> new EnergyPipeBlock(props, EVServerConfig.pipeCapacity("neodymium", "energy_pipe"), EVServerConfig.pipeTransferRate("neodymium", "energy_pipe")), EVBlocks::pipeProperties);
+            props -> new EnergyPipeBlock(props, () -> EVServerConfig.pipeCapacity("neodymium", "energy_pipe"), () -> EVServerConfig.pipeTransferRate("neodymium", "energy_pipe")), EVBlocks::pipeProperties);
     /** 物品管道（铜） */
     DeferredBlock<ItemPipeBlock> STEEL_ITEM_PIPE = BLOCKS.registerBlock("steel_item_pipe",
-            props -> new ItemPipeBlock(props, EVServerConfig.pipeCapacity("steel", "item_pipe"), EVServerConfig.pipeTransferRate("steel", "item_pipe")), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, () -> EVServerConfig.pipeCapacity("steel", "item_pipe"), () -> EVServerConfig.pipeTransferRate("steel", "item_pipe")), EVBlocks::pipeProperties);
     /** 物品管道（不锈钢） */
     DeferredBlock<ItemPipeBlock> STAINLESS_STEEL_ITEM_PIPE = BLOCKS.registerBlock("stainless_steel_item_pipe",
-            props -> new ItemPipeBlock(props, EVServerConfig.pipeCapacity("stainless_steel", "item_pipe"), EVServerConfig.pipeTransferRate("stainless_steel", "item_pipe")), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, () -> EVServerConfig.pipeCapacity("stainless_steel", "item_pipe"), () -> EVServerConfig.pipeTransferRate("stainless_steel", "item_pipe")), EVBlocks::pipeProperties);
     /** 物品管道（钛合金） */
     DeferredBlock<ItemPipeBlock> TITANIUM_GRADE_ITEM_PIPE = BLOCKS.registerBlock("titanium_grade_item_pipe",
-            props -> new ItemPipeBlock(props, EVServerConfig.pipeCapacity("titanium_grade", "item_pipe"), EVServerConfig.pipeTransferRate("titanium_grade", "item_pipe")), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, () -> EVServerConfig.pipeCapacity("titanium_grade", "item_pipe"), () -> EVServerConfig.pipeTransferRate("titanium_grade", "item_pipe")), EVBlocks::pipeProperties);
     /** 物品管道（钕） */
     DeferredBlock<ItemPipeBlock> NEODYMIUM_ITEM_PIPE = BLOCKS.registerBlock("neodymium_item_pipe",
-            props -> new ItemPipeBlock(props, EVServerConfig.pipeCapacity("neodymium", "item_pipe"), EVServerConfig.pipeTransferRate("neodymium", "item_pipe")), EVBlocks::pipeProperties);
+            props -> new ItemPipeBlock(props, () -> EVServerConfig.pipeCapacity("neodymium", "item_pipe"), () -> EVServerConfig.pipeTransferRate("neodymium", "item_pipe")), EVBlocks::pipeProperties);
     /** 流体管道（铜） */
     DeferredBlock<FluidPipeBlock> STEEL_FLUID_PIPE = BLOCKS.registerBlock("steel_fluid_pipe",
-            props -> new FluidPipeBlock(props, EVServerConfig.pipeCapacity("steel", "fluid_pipe"), EVServerConfig.pipeTransferRate("steel", "fluid_pipe")), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, () -> EVServerConfig.pipeCapacity("steel", "fluid_pipe"), () -> EVServerConfig.pipeTransferRate("steel", "fluid_pipe")), EVBlocks::pipeProperties);
     /** 流体管道（不锈钢） */
     DeferredBlock<FluidPipeBlock> STAINLESS_STEEL_FLUID_PIPE = BLOCKS.registerBlock("stainless_steel_fluid_pipe",
-            props -> new FluidPipeBlock(props, EVServerConfig.pipeCapacity("stainless_steel", "fluid_pipe"), EVServerConfig.pipeTransferRate("stainless_steel", "fluid_pipe")), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, () -> EVServerConfig.pipeCapacity("stainless_steel", "fluid_pipe"), () -> EVServerConfig.pipeTransferRate("stainless_steel", "fluid_pipe")), EVBlocks::pipeProperties);
     /** 流体管道（钛合金） */
     DeferredBlock<FluidPipeBlock> TITANIUM_GRADE_FLUID_PIPE = BLOCKS.registerBlock("titanium_grade_fluid_pipe",
-            props -> new FluidPipeBlock(props, EVServerConfig.pipeCapacity("titanium_grade", "fluid_pipe"), EVServerConfig.pipeTransferRate("titanium_grade", "fluid_pipe")), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, () -> EVServerConfig.pipeCapacity("titanium_grade", "fluid_pipe"), () -> EVServerConfig.pipeTransferRate("titanium_grade", "fluid_pipe")), EVBlocks::pipeProperties);
     /** 流体管道（钕） */
     DeferredBlock<FluidPipeBlock> NEODYMIUM_FLUID_PIPE = BLOCKS.registerBlock("neodymium_fluid_pipe",
-            props -> new FluidPipeBlock(props, EVServerConfig.pipeCapacity("neodymium", "fluid_pipe"), EVServerConfig.pipeTransferRate("neodymium", "fluid_pipe")), EVBlocks::pipeProperties);
+            props -> new FluidPipeBlock(props, () -> EVServerConfig.pipeCapacity("neodymium", "fluid_pipe"), () -> EVServerConfig.pipeTransferRate("neodymium", "fluid_pipe")), EVBlocks::pipeProperties);
     /** 气体管道（钢） */
     DeferredBlock<GasPipeBlock> STEEL_GAS_PIPE = BLOCKS.registerBlock("steel_gas_pipe",
-            props -> new GasPipeBlock(props, EVServerConfig.pipeCapacity("steel", "gas_pipe"), EVServerConfig.pipeTransferRate("steel", "gas_pipe")), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, () -> EVServerConfig.pipeCapacity("steel", "gas_pipe"), () -> EVServerConfig.pipeTransferRate("steel", "gas_pipe")), EVBlocks::pipeProperties);
     /** 气体管道（不锈钢） */
     DeferredBlock<GasPipeBlock> STAINLESS_STEEL_GAS_PIPE = BLOCKS.registerBlock("stainless_steel_gas_pipe",
-            props -> new GasPipeBlock(props, EVServerConfig.pipeCapacity("stainless_steel", "gas_pipe"), EVServerConfig.pipeTransferRate("stainless_steel", "gas_pipe")), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, () -> EVServerConfig.pipeCapacity("stainless_steel", "gas_pipe"), () -> EVServerConfig.pipeTransferRate("stainless_steel", "gas_pipe")), EVBlocks::pipeProperties);
     /** 气体管道（钛合金） */
     DeferredBlock<GasPipeBlock> TITANIUM_GRADE_GAS_PIPE = BLOCKS.registerBlock("titanium_grade_gas_pipe",
-            props -> new GasPipeBlock(props, EVServerConfig.pipeCapacity("titanium_grade", "gas_pipe"), EVServerConfig.pipeTransferRate("titanium_grade", "gas_pipe")), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, () -> EVServerConfig.pipeCapacity("titanium_grade", "gas_pipe"), () -> EVServerConfig.pipeTransferRate("titanium_grade", "gas_pipe")), EVBlocks::pipeProperties);
     /** 气体管道（钕） */
     DeferredBlock<GasPipeBlock> NEODYMIUM_GAS_PIPE = BLOCKS.registerBlock("neodymium_gas_pipe",
-            props -> new GasPipeBlock(props, EVServerConfig.pipeCapacity("neodymium", "gas_pipe"), EVServerConfig.pipeTransferRate("neodymium", "gas_pipe")), EVBlocks::pipeProperties);
+            props -> new GasPipeBlock(props, () -> EVServerConfig.pipeCapacity("neodymium", "gas_pipe"), () -> EVServerConfig.pipeTransferRate("neodymium", "gas_pipe")), EVBlocks::pipeProperties);
 
     // ==================== 机器 ====================
     /** 物质合金炉 */

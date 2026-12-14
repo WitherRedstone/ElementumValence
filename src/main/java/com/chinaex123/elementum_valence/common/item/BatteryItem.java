@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.common.item;
 
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.common.init.EVDataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -10,35 +11,57 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 
 public class BatteryItem extends EnergyBarItem {
 
-    private final long capacity;
-    private final long rechargePerTick;
+    private final String configId;
+    private final long capacityFallback;
+    private final long rechargeFallback;
     private final boolean creative;
 
-    public BatteryItem(Properties properties, long capacity, long rechargePerTick) {
-        this(properties, capacity, rechargePerTick, false);
+    public BatteryItem(Properties properties, String configId, long capacityFallback, long rechargeFallback) {
+        this(properties, configId, capacityFallback, rechargeFallback, false);
     }
 
-    private BatteryItem(Properties properties, long capacity, long rechargePerTick, boolean creative) {
+    private BatteryItem(Properties properties, String configId, long capacityFallback, long rechargeFallback, boolean creative) {
         super(properties);
-        this.capacity = capacity;
-        this.rechargePerTick = rechargePerTick;
+        this.configId = configId;
+        this.capacityFallback = capacityFallback;
+        this.rechargeFallback = rechargeFallback;
         this.creative = creative;
     }
 
     public static BatteryItem creative(Properties properties) {
-        return new BatteryItem(properties, Long.MAX_VALUE, 0L, true);
+        return new BatteryItem(properties, null, Long.MAX_VALUE, 0L, true);
     }
 
     public EnergyHandler createEnergyHandler(ItemAccess access) {
-        return new ItemBatteryEnergyHandler(access, this.capacity, this.creative);
+        return new ItemBatteryEnergyHandler(access, this, this.creative);
     }
 
     public long getCapacity() {
-        return this.capacity;
+        if (this.creative) {
+            return Long.MAX_VALUE;
+        }
+        if (this.configId != null) {
+            try {
+                return EVServerConfig.batteryCapacity(this.configId);
+            } catch (IllegalStateException notLoadedYet) {
+                return this.capacityFallback;
+            }
+        }
+        return this.capacityFallback;
     }
 
     public long getRechargePerTick() {
-        return this.rechargePerTick;
+        if (this.creative) {
+            return 0L;
+        }
+        if (this.configId != null) {
+            try {
+                return EVServerConfig.batteryRecharge(this.configId);
+            } catch (IllegalStateException notLoadedYet) {
+                return this.rechargeFallback;
+            }
+        }
+        return this.rechargeFallback;
     }
 
     public boolean isCreative() {
@@ -47,16 +70,37 @@ public class BatteryItem extends EnergyBarItem {
 
     public long getStored(ItemStack stack) {
         if (this.creative) {
-            return this.capacity;
+            return getCapacity();
         }
-        return Math.clamp(stack.getOrDefault(EVDataComponents.ENERGY.get(), 0L), 0L, this.capacity);
+        return Math.clamp(stack.getOrDefault(EVDataComponents.ENERGY.get(), 0L), 0L, getCapacity());
     }
 
     public void setStored(ItemStack stack, long value) {
         if (this.creative) {
             return;
         }
-        stack.set(EVDataComponents.ENERGY.get(), Math.clamp(value, 0L, this.capacity));
+        stack.set(EVDataComponents.ENERGY.get(), Math.clamp(value, 0L, getCapacity()));
+    }
+
+    public boolean isFull(ItemStack stack) {
+        long capacity = getCapacity();
+        if (this.creative || capacity <= 0) {
+            return true;
+        }
+        return getStored(stack) >= capacity;
+    }
+
+    /**
+     * 电池在手中自动充能时能量组件每 tick 变化，默认会触发“换手/下移”动画。
+     * 这里忽略能量组件之外的差异，避免充能时模型抖动。
+     */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        if (!slotChanged && ItemStack.matchesIgnoringComponents(oldStack, newStack,
+                type -> type == EVDataComponents.ENERGY.get())) {
+            return false;
+        }
+        return super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
     }
 
     @Override
@@ -65,28 +109,30 @@ public class BatteryItem extends EnergyBarItem {
     }
 
     public void recharge(ItemStack stack) {
-        if (this.creative || this.rechargePerTick <= 0) {
+        long perTick = getRechargePerTick();
+        if (this.creative || perTick <= 0) {
             return;
         }
+        long capacity = getCapacity();
         long stored = getStored(stack);
-        if (stored >= this.capacity) {
+        if (stored >= capacity) {
             return;
         }
-        setStored(stack, Math.min(this.capacity, stored + this.rechargePerTick));
+        setStored(stack, Math.min(capacity, stored + perTick));
     }
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return this.capacity > 0;
+        return getCapacity() > 0;
     }
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        if (this.capacity <= 0) {
+        long capacity = getCapacity();
+        if (capacity <= 0) {
             return 0;
         }
-        long stored = getStored(stack);
-        return (int) Math.round(13.0D * stored / this.capacity);
+        return (int) Math.round(13.0D * getStored(stack) / capacity);
     }
 
     @Override

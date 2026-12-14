@@ -26,12 +26,12 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.util.function.IntSupplier;
+
 /**
  * 管道方块基类。
  * <p>
  * 连接状态、碰撞箱、抽取面切换（扳手潜行右键循环）。
- * 强制断开的配置保存在方块实体（{@link PipeFaceConfig}）里，不占用方块状态属性，
- * 避免每个方块的状态组合数量爆炸导致启动时分配上百万个 BlockState。
  */
 public abstract class AbstractPipeBlock extends Block implements EntityBlock {
     public static final BooleanProperty[] CONNECTIONS = new BooleanProperty[6];
@@ -54,18 +54,18 @@ public abstract class AbstractPipeBlock extends Block implements EntityBlock {
             Block.box(11, 5, 5, 16, 11, 11),
     };
 
-    private final int pipeCapacity;
-    private final int pipeTransferRate;
+    private final IntSupplier pipeCapacity;
+    private final IntSupplier pipeTransferRate;
 
     public int getPipeCapacity() {
-        return this.pipeCapacity;
+        return this.pipeCapacity.getAsInt();
     }
 
     public int getPipeTransferRate() {
-        return this.pipeTransferRate;
+        return this.pipeTransferRate.getAsInt();
     }
 
-    protected AbstractPipeBlock(Properties properties, int pipeCapacity, int pipeTransferRate) {
+    protected AbstractPipeBlock(Properties properties, IntSupplier pipeCapacity, IntSupplier pipeTransferRate) {
         super(properties);
         this.pipeCapacity = pipeCapacity;
         this.pipeTransferRate = pipeTransferRate;

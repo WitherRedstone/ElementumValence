@@ -133,6 +133,22 @@ public class EVServerConfig {
         return PIPE_TRANSFER.get(material + "." + type).get();
     }
 
+    public static int safeGet(ModConfigSpec.IntValue value, int fallback) {
+        try {
+            return value.get();
+        } catch (IllegalStateException notLoadedYet) {
+            return fallback;
+        }
+    }
+
+    public static long safeGet(ModConfigSpec.LongValue value, long fallback) {
+        try {
+            return value.get();
+        } catch (IllegalStateException notLoadedYet) {
+            return fallback;
+        }
+    }
+
     public static long batteryCapacity(String id) {
         return BATTERY_CAPACITY.get(id).get();
     }
