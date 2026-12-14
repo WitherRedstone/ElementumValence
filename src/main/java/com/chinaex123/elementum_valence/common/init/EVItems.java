@@ -4,6 +4,9 @@ import com.chinaex123.elementum_core.util.CustomRarity;
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.common.block.FertilizerType;
 import com.chinaex123.elementum_valence.common.item.FertilizerItem;
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
+import com.chinaex123.elementum_valence.common.item.BatteryItem;
+import com.chinaex123.elementum_valence.common.item.EnergyCellItem;
 import com.chinaex123.elementum_valence.common.item.PipeBlockItem;
 import com.chinaex123.elementum_valence.common.item.VariantSoilItem;
 import com.chinaex123.elementum_valence.common.item.WrenchItem;
@@ -16,7 +19,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public interface EVItems {
     DeferredRegister.Items ITEMS = DeferredRegister.createItems(ElementumValence.MODID);
-
     // ==================== 变种土 ====================
     /** 泥炭土 */
     DeferredItem<BlockItem> PEAT_SOIL = ITEMS.registerItem("peat_soil", props -> new BlockItem(EVBlocks.PEAT_SOIL.get(), props), Item.Properties::new);
@@ -155,9 +157,9 @@ public interface EVItems {
     /** 创造储气罐 */
     DeferredItem<BlockItem> CREATIVE_GAS_TANK = ITEMS.registerItem("creative_gas_tank", props -> new BlockItem(EVBlocks.CREATIVE_GAS_TANK.get(), props), Item.Properties::new);
     /** 储能舱 */
-    DeferredItem<BlockItem> ENERGY_CELL = ITEMS.registerItem("energy_cell", props -> new BlockItem(EVBlocks.ENERGY_CELL.get(), props), Item.Properties::new);
+    DeferredItem<BlockItem> ENERGY_CELL = ITEMS.registerItem("energy_cell", props -> new EnergyCellItem(EVBlocks.ENERGY_CELL.get(), props), Item.Properties::new);
     /** 创造储能舱 */
-    DeferredItem<BlockItem> CREATIVE_ENERGY_CELL = ITEMS.registerItem("creative_energy_cell", props -> new BlockItem(EVBlocks.CREATIVE_ENERGY_CELL.get(), props), Item.Properties::new);
+    DeferredItem<BlockItem> CREATIVE_ENERGY_CELL = ITEMS.registerItem("creative_energy_cell", props -> new EnergyCellItem(EVBlocks.CREATIVE_ENERGY_CELL.get(), props), Item.Properties::new);
     /** 氢氧合成器 */
     DeferredItem<BlockItem> OXYHYDROGEN_SYNTHESIZER = ITEMS.registerItem("oxyhydrogen_synthesizer", props -> new BlockItem(EVBlocks.OXYHYDROGEN_SYNTHESIZER.get(), props), Item.Properties::new);
 
@@ -304,18 +306,18 @@ public interface EVItems {
     // ==================== 电池 ====================
     /** 电池框架 */
     DeferredItem<Item> BATTERY_FRAME = ITEMS.registerItem("battery_frame", Item::new, Item.Properties::new);
-    /** 锂离子电池 */
-    DeferredItem<Item> LITHIUM_ION_BATTERY = ITEMS.registerItem("lithium_ion_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
-    /** 氚电池 */
-    DeferredItem<Item> TRITIUM_BATTERY = ITEMS.registerItem("tritium_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
-    /** 放射性同位素电池 */
-    DeferredItem<Item> RADIOISOTOPE_BATTERY = ITEMS.registerItem("radioisotope_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
-    /** 氟离子电池 */
-    DeferredItem<Item> FLUORIDE_ION_BATTERY = ITEMS.registerItem("fluoride_ion_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
-    /** 量子电池 */
-    DeferredItem<Item> QUANTUM_BATTERY = ITEMS.registerItem("quantum_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
-    /** 创造电池 */
-    DeferredItem<Item> CREATIVE_BATTERY = ITEMS.registerItem("creative_battery", Item::new, () -> new Item.Properties().durability(1).rarity(Rarity.RARE));
+    /** 锂电池（可充电，最大 50000 FE） */
+    DeferredItem<BatteryItem> LITHIUM_ION_BATTERY = ITEMS.registerItem("lithium_ion_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("lithium_ion_battery"), EVServerConfig.batteryRecharge("lithium_ion_battery")), Item.Properties::new);
+    /** 氚电池（自充能，最大 500000 FE，每 tick 50 FE） */
+    DeferredItem<BatteryItem> TRITIUM_BATTERY = ITEMS.registerItem("tritium_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("tritium_battery"), EVServerConfig.batteryRecharge("tritium_battery")), Item.Properties::new);
+    /** 放射性同位素电池（自充能，最大 4000000 FE，每 tick 500 FE） */
+    DeferredItem<BatteryItem> RADIOISOTOPE_BATTERY = ITEMS.registerItem("radioisotope_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("radioisotope_battery"), EVServerConfig.batteryRecharge("radioisotope_battery")), Item.Properties::new);
+    /** 氟离子电池（自充能，最大 52000000 FE，每 tick 2400 FE） */
+    DeferredItem<BatteryItem> FLUORIDE_ION_BATTERY = ITEMS.registerItem("fluoride_ion_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("fluoride_ion_battery"), EVServerConfig.batteryRecharge("fluoride_ion_battery")), Item.Properties::new);
+    /** 量子电池（自充能，最大 240000000 FE，每 tick 6400 FE） */
+    DeferredItem<BatteryItem> QUANTUM_BATTERY = ITEMS.registerItem("quantum_battery", props -> new BatteryItem(props, EVServerConfig.batteryCapacity("quantum_battery"), EVServerConfig.batteryRecharge("quantum_battery")), Item.Properties::new);
+    /** 创造电池（无限电量） */
+    DeferredItem<BatteryItem> CREATIVE_BATTERY = ITEMS.registerItem("creative_battery", BatteryItem::creative, Item.Properties::new);
 
     // ==================== 管道 ====================
     /** 能量管道（钢） */

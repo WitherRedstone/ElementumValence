@@ -15,14 +15,14 @@ public final class TooltipStyles {
     /** 「储能」标签样式。 */
     public static Style energyStoredLabelStyle = color(ChatFormatting.GREEN);
 
-    /** 「容量」标签样式（储能舱、储液罐、储气罐共用）。 */
+    /** 「容量」标签样式。 */
     public static Style energyCapacityLabelStyle = color(ChatFormatting.AQUA);
 
     /** 储液罐的回退标签「流体」样式。 */
-    public static Style fluidStoredLabelStyle = color(ChatFormatting.GRAY);
+    public static Style fluidStoredLabelStyle = color(ChatFormatting.BLUE);
 
     /** 储气罐的回退标签「气体」样式。 */
-    public static Style gasStoredLabelStyle = color(ChatFormatting.GRAY);
+    public static Style gasStoredLabelStyle = color(ChatFormatting.DARK_PURPLE);
 
     /** 流体名称的默认样式。 */
     public static Style fluidNameStyle = color(ChatFormatting.BLUE);

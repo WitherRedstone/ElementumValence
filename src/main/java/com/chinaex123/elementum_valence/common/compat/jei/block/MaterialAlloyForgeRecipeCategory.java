@@ -63,7 +63,7 @@ public class MaterialAlloyForgeRecipeCategory extends AbstractMachineRecipeCateg
         MaterialAlloyForgeRecipe recipe = holder.value();
         this.drawBackground(graphics);
         this.drawFluidBar(graphics, recipe.fluidOutputCopy(), FLUID_X + 3, FLUID_Y,
-                FLUID_WIDTH, FLUID_HEIGHT, MaterialAlloyForgeBlockEntity.FLUID_CAPACITY);
+                FLUID_WIDTH, FLUID_HEIGHT, MaterialAlloyForgeBlockEntity.fluidCapacity());
         this.drawEnergyBar(graphics, recipe.totalEnergy(), MaterialAlloyForgeBlockEntity.MAX_ENERGY);
         this.drawProcessingTime(graphics, EVTimeUtils.formatTicks(recipe.cookingTime()), 78, 48);
     }
@@ -74,7 +74,7 @@ public class MaterialAlloyForgeRecipeCategory extends AbstractMachineRecipeCateg
         this.addEnergyWidget(builder, recipe.totalEnergy(), recipe.energyPerTick());
         if (recipe.hasFluidOutput()) {
             this.addFluidWidget(builder, recipe.fluidOutputCopy(), FLUID_X + 3, FLUID_Y,
-                    FLUID_WIDTH, FLUID_HEIGHT, MaterialAlloyForgeBlockEntity.FLUID_CAPACITY);
+                    FLUID_WIDTH, FLUID_HEIGHT, MaterialAlloyForgeBlockEntity.fluidCapacity());
         }
     }
 }

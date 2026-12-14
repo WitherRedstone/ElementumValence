@@ -27,13 +27,15 @@ import java.util.Optional;
 public class MaterialAlloyForgeBlockEntity extends AbstractMachineBlockEntity {
 
     public static final int MAX_ENERGY = 1_0000;
-    public static final int FLUID_CAPACITY = 8000;
+    public static int fluidCapacity() {
+        return EVServerConfig.ALLOY_FORGE_FLUID_CAPACITY.get();
+    }
     public static final int INPUT_SLOTS = 6;
     public static final int OUTPUT_SLOTS = 6;
 
     public MaterialAlloyForgeBlockEntity(BlockPos pos, BlockState state) {
         super(EVBlockEntities.MATERIAL_ALLOY_FORGE.get(), pos, state,
-                new MachineSpec(EVServerConfig.ALLOY_FORGE_ENERGY_CAPACITY.get(), FLUID_CAPACITY, 0,
+                new MachineSpec(EVServerConfig.ALLOY_FORGE_ENERGY_CAPACITY.get(), fluidCapacity(), 0,
                         INPUT_SLOTS, OUTPUT_SLOTS, 6, true, false));
     }
 

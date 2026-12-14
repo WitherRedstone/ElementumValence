@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "elementum_valence:item/circuit/battery/fluoride_ion_battery/fluoride_ion_battery_0"
+  }
+}

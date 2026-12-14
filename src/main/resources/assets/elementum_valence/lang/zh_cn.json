@@ -350,5 +350,6 @@
   "tooltip.elementum_valence.unlimited": "无限",
   "config.jade.plugin_elementum_valence.fluid_tank": "储液罐",
   "tooltip.elementum_valence.fluid_stored": "流体",
-  "tooltip.elementum_valence.gas_stored": "气体"
+  "tooltip.elementum_valence.gas_stored": "气体",
+  "tooltip.elementum_valence.battery_recharge": "自恢复"
 }

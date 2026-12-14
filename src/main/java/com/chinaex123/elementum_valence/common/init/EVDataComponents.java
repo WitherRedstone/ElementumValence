@@ -21,6 +21,14 @@ public interface EVDataComponents {
                             .networkSynchronized(ByteBufCodecs.VAR_INT)
                             .build());
 
+    /** 电池 FE 存储 */
+    DeferredHolder<DataComponentType<?>, DataComponentType<Long>> ENERGY =
+            DATA_COMPONENT_TYPES.register("energy",
+                    () -> DataComponentType.<Long>builder()
+                            .persistent(Codec.LONG)
+                            .networkSynchronized(ByteBufCodecs.VAR_LONG)
+                            .build());
+
     static void register(IEventBus eventBus) {
         DATA_COMPONENT_TYPES.register(eventBus);
     }

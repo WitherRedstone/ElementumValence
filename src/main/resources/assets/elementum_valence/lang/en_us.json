@@ -350,5 +350,6 @@
   "tooltip.elementum_valence.unlimited": "Unlimited",
   "config.jade.plugin_elementum_valence.fluid_tank": "Fluid Tanks",
   "tooltip.elementum_valence.fluid_stored": "Fluid",
-  "tooltip.elementum_valence.gas_stored": "Gas"
+  "tooltip.elementum_valence.gas_stored": "Gas",
+  "tooltip.elementum_valence.battery_recharge": "Recharge"
 }

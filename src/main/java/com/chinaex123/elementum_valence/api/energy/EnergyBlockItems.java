@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public final class EnergyBlockItems {
 
@@ -18,6 +19,10 @@ public final class EnergyBlockItems {
 
     public static void register(Item item, BlockEntityType<?> type, long capacity) {
         ENTRIES.put(item, new Entry(type, capacity));
+    }
+
+    public static Set<Item> registeredItems() {
+        return Set.copyOf(ENTRIES.keySet());
     }
 
     @Nullable

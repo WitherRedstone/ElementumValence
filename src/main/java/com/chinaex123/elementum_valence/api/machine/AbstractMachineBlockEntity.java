@@ -6,16 +6,17 @@ import com.chinaex123.elementum_core.api.gas.IGasHandler;
 import com.chinaex123.elementum_core.api.gas.IGasProvider;
 import com.chinaex123.elementum_core.init.ECCapabilities;
 import com.chinaex123.elementum_core.init.ECGas;
+import com.chinaex123.elementum_valence.api.energy.ItemEnergyHelper;
+import com.chinaex123.elementum_valence.common.item.BatteryItem;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
 import com.chinaex123.elementum_valence.common.util.machine.IOType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -26,6 +27,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -36,7 +38,6 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
-import com.chinaex123.elementum_valence.api.energy.ItemEnergyHelper;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -114,8 +115,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 case MAX_PROGRESS_INDEX -> currentProcessTime;
                 case FLUID_AMOUNT_INDEX -> spec.hasFluid() ? fluidOutput.amount() : 0;
                 case FLUID_CAPACITY_INDEX -> spec.fluidCapacity();
-                case FLUID_ID_INDEX ->
-                        spec.hasFluid() && !fluidOutput.isEmpty() ? BuiltInRegistries.FLUID.getId(fluidOutput.getFluid()) : 0;
+                case FLUID_ID_INDEX -> spec.hasFluid() && !fluidOutput.isEmpty() ? BuiltInRegistries.FLUID.getId(fluidOutput.getFluid()) : 0;
                 case POS_X_INDEX -> AbstractMachineBlockEntity.this.getBlockPos().getX();
                 case POS_Y_INDEX -> AbstractMachineBlockEntity.this.getBlockPos().getY();
                 case POS_Z_INDEX -> AbstractMachineBlockEntity.this.getBlockPos().getZ();
@@ -463,8 +463,28 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
             be.transferItemEnergy(level, pos);
         }
         be.updateRedstonePulse(level, pos);
+        be.tickBatteries();
         if (be.isRedstoneAllowed(level, pos)) {
             be.processRecipe((ServerLevel) level, pos);
+        }
+    }
+
+    protected void tickBatteries() {
+        for (int i = 0; i < this.inventory.getContainerSize(); i++) {
+            ItemStack stack = this.inventory.getItem(i);
+            if (stack.getItem() instanceof BatteryItem battery) {
+                battery.recharge(stack);
+            }
+        }
+        ItemStack energyItem = this.energySlot.getItem(0);
+        if (energyItem.getItem() instanceof BatteryItem battery) {
+            battery.recharge(energyItem);
+        }
+        for (int i = 0; i < this.upgradeInventory.getContainerSize(); i++) {
+            ItemStack stack = this.upgradeInventory.getItem(i);
+            if (stack.getItem() instanceof BatteryItem battery) {
+                battery.recharge(stack);
+            }
         }
     }
 

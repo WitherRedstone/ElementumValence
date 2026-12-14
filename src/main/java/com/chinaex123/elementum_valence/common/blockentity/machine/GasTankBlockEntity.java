@@ -3,6 +3,7 @@ package com.chinaex123.elementum_valence.common.blockentity.machine;
 import com.chinaex123.elementum_core.api.gas.GasStack;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.MachineSpec;
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.client.menu.GasTankMenu;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
@@ -20,12 +21,14 @@ import org.jetbrains.annotations.Nullable;
 
 public class GasTankBlockEntity extends AbstractMachineBlockEntity {
 
-    public static final int CAPACITY = 6_4000;
+    public static int defaultCapacity() {
+        return EVServerConfig.GAS_TANK_CAPACITY.get();
+    }
 
     protected final int capacity;
 
     public GasTankBlockEntity(BlockPos pos, BlockState state) {
-        this(EVBlockEntities.GAS_TANK.get(), pos, state, CAPACITY);
+        this(EVBlockEntities.GAS_TANK.get(), pos, state, defaultCapacity());
     }
 
     protected GasTankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity) {

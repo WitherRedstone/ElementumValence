@@ -29,7 +29,7 @@ public final class MekEnergyCompat implements EnergyCompat {
         }
         EnergyCompatUtils.registerItemCapabilities(event, EVItems.ENERGY_CELL.get(),
                 (stack, context) -> new FeToStrictHandler(new BlockItemEnergyHandler(
-                        stack, EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.CAPACITY)));
+                        stack, EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.defaultCapacity())));
         EnergyCompatUtils.registerItemCapabilities(event, EVItems.CREATIVE_ENERGY_CELL.get(),
                 (stack, context) -> new FeToStrictHandler(new BlockItemEnergyHandler(
                         stack, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), Integer.MAX_VALUE)));

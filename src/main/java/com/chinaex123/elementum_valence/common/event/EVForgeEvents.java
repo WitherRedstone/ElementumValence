@@ -8,17 +8,21 @@ import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.machine.EnergyCellBlockEntity;
 import com.chinaex123.elementum_valence.common.compat.jei.EVRecipeCache;
 import com.chinaex123.elementum_valence.common.compat.mek.MekEnergyCompat;
+import com.chinaex123.elementum_valence.common.item.BatteryItem;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.common.init.EVItems;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
 import com.chinaex123.elementum_valence.common.util.machine.IOType;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
@@ -38,20 +42,28 @@ public final class EVForgeEvents {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
         event.registerItem(Capabilities.Energy.ITEM,
-                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.CAPACITY),
+                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.defaultCapacity()),
                 EVItems.ENERGY_CELL.get());
         event.registerItem(Capabilities.Energy.ITEM,
                 (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), Integer.MAX_VALUE),
                 EVItems.CREATIVE_ENERGY_CELL.get());
-        EnergyBlockItems.register(EVItems.ENERGY_CELL.get(), EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.CAPACITY);
+        EnergyBlockItems.register(EVItems.ENERGY_CELL.get(), EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.defaultCapacity());
         EnergyBlockItems.register(EVItems.CREATIVE_ENERGY_CELL.get(), EVBlockEntities.CREATIVE_ENERGY_CELL.get(), Integer.MAX_VALUE);
+
+        event.registerItem(Capabilities.Energy.ITEM,
+                (stack, access) -> ((BatteryItem) stack.getItem()).createEnergyHandler(access),
+                EVItems.LITHIUM_ION_BATTERY.get(),
+                EVItems.TRITIUM_BATTERY.get(),
+                EVItems.RADIOISOTOPE_BATTERY.get(),
+                EVItems.FLUORIDE_ION_BATTERY.get(),
+                EVItems.QUANTUM_BATTERY.get(),
+                EVItems.CREATIVE_BATTERY.get());
 
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_PIPE.get(), (pipe, side) -> pipe);
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.FLUID_PIPE.get(), (pipe, side) -> pipe);
         event.registerBlockEntity(Capabilities.Item.BLOCK, EVBlockEntities.ITEM_PIPE.get(), (pipe, side) -> pipe);
         event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.GAS_PIPE.get(), (pipe, side) -> pipe);
 
-        // 第三方能量兼容（可选依赖，未安装时不加载对应类）
         if (ModList.get().isLoaded("mekanism")) {
             MekEnergyCompat.init(event);
         }
@@ -83,6 +95,16 @@ public final class EVForgeEvents {
                 return mode == IOMode.OUTPUT || mode == IOMode.BOTH ? machine.extract(amount, transaction) : 0;
             }
         };
+    }
+
+    @SubscribeEvent
+    public static void onEntityTick(EntityTickEvent.Post event) {
+        if (event.getEntity() instanceof ItemEntity itemEntity) {
+            ItemStack stack = itemEntity.getItem();
+            if (stack.getItem() instanceof BatteryItem battery) {
+                battery.recharge(stack);
+            }
+        }
     }
 
     @SubscribeEvent

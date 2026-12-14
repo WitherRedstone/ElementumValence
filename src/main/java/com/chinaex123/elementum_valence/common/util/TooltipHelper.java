@@ -4,6 +4,7 @@ import com.chinaex123.elementum_valence.common.block.machine.EnergyCellBlock;
 import com.chinaex123.elementum_valence.common.block.machine.FluidTankBlock;
 import com.chinaex123.elementum_valence.common.block.machine.GasTankBlock;
 import com.chinaex123.elementum_valence.common.blockentity.machine.EnergyCellBlockEntity;
+import com.chinaex123.elementum_valence.common.item.BatteryItem;
 import com.chinaex123.elementum_valence.common.blockentity.machine.FluidTankBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.machine.GasTankBlockEntity;
 import com.chinaex123.elementum_valence.common.init.EVBlocks;
@@ -28,6 +29,10 @@ import java.util.List;
 public final class TooltipHelper {
 
     public static void addBlockInfo(ItemStack stack, List<Component> tooltip) {
+        if (stack.getItem() instanceof BatteryItem battery) {
+            addBatteryInfo(battery, stack, tooltip);
+            return;
+        }
         if (!(stack.getItem() instanceof BlockItem blockItem)) {
             return;
         }
@@ -42,7 +47,7 @@ public final class TooltipHelper {
                 tooltip.add(line("tooltip.elementum_valence.energy_stored", unlimited()));
                 tooltip.add(line("tooltip.elementum_valence.energy_capacity", unlimited()));
             } else {
-                int capacity = Math.max(energyCapacity, EnergyCellBlockEntity.CAPACITY);
+                int capacity = Math.max(energyCapacity, EnergyCellBlockEntity.defaultCapacity());
                 tooltip.add(storedLine("tooltip.elementum_valence.energy_stored",
                         amount(energy), separator(), amount(capacity), unit(" FE")));
                 tooltip.add(storedLine("tooltip.elementum_valence.energy_capacity",
@@ -54,7 +59,7 @@ public final class TooltipHelper {
         if (block instanceof FluidTankBlock) {
             boolean creative = block == EVBlocks.CREATIVE_FLUID_TANK.get();
             int capacity = creative ? Integer.MAX_VALUE
-                    : Math.max(tagInt(tag, "FluidCapacity", 0), FluidTankBlockEntity.CAPACITY);
+                    : Math.max(tagInt(tag, "FluidCapacity", 0), FluidTankBlockEntity.defaultCapacity());
             long stored = tagLong(tag, "FluidAmount", 0L);
             Component name = fluidName(tagString(tag, "FluidId"));
             if (creative) {
@@ -72,7 +77,7 @@ public final class TooltipHelper {
         if (block instanceof GasTankBlock) {
             boolean creative = block == EVBlocks.CREATIVE_GAS_TANK.get();
             int capacity = creative ? Integer.MAX_VALUE
-                    : Math.max(tagInt(tag, "GasCapacity", 0), GasTankBlockEntity.CAPACITY);
+                    : Math.max(tagInt(tag, "GasCapacity", 0), GasTankBlockEntity.defaultCapacity());
             long stored = tagLong(tag, "GasAmount", 0L);
             Component name = gasName(tagString(tag, "GasName"));
             if (creative) {
@@ -90,6 +95,23 @@ public final class TooltipHelper {
         if (energyCapacity > 0 && energy > 0L) {
             tooltip.add(storedLine("tooltip.elementum_valence.energy_stored",
                     amount(energy), separator(), amount(energyCapacity), unit(" FE")));
+        }
+    }
+
+    private static void addBatteryInfo(BatteryItem battery, ItemStack stack, List<Component> tooltip) {
+        if (battery.isCreative()) {
+            tooltip.add(line("tooltip.elementum_valence.energy_stored", unlimited()));
+            tooltip.add(line("tooltip.elementum_valence.energy_capacity", unlimited()));
+            return;
+        }
+        long capacity = battery.getCapacity();
+        long stored = battery.getStored(stack);
+        tooltip.add(storedLine("tooltip.elementum_valence.energy_stored",
+                amount(stored), separator(), amount(capacity), unit(" FE")));
+        tooltip.add(storedLine("tooltip.elementum_valence.energy_capacity", amount(capacity), unit(" FE")));
+        if (battery.getRechargePerTick() > 0) {
+            tooltip.add(storedLine("tooltip.elementum_valence.battery_recharge",
+                    amount(battery.getRechargePerTick()), separator(), unit("tick")));
         }
     }
 

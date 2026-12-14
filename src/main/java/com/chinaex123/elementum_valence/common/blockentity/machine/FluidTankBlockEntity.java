@@ -2,6 +2,7 @@ package com.chinaex123.elementum_valence.common.blockentity.machine;
 
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.MachineSpec;
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.client.menu.FluidTankMenu;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
@@ -30,14 +31,16 @@ import org.jetbrains.annotations.Nullable;
 
 public class FluidTankBlockEntity extends AbstractMachineBlockEntity {
 
-    public static final int CAPACITY = 6_4000;
+    public static int defaultCapacity() {
+        return EVServerConfig.FLUID_TANK_CAPACITY.get();
+    }
     private static final int TRANSFER_PER_TICK = 1000;
 
     protected final FluidStacksResourceHandler tank;
     protected final int capacity;
 
     public FluidTankBlockEntity(BlockPos pos, BlockState state) {
-        this(EVBlockEntities.FLUID_TANK.get(), pos, state, CAPACITY);
+        this(EVBlockEntities.FLUID_TANK.get(), pos, state, defaultCapacity());
     }
 
     protected FluidTankBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity) {

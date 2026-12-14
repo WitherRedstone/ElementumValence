@@ -4,6 +4,7 @@ import com.chinaex123.elementum_valence.api.energy.ItemEnergyHelper;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.MachineSpec;
 import com.chinaex123.elementum_valence.client.menu.EnergyCellMenu;
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
 import com.chinaex123.elementum_valence.common.util.machine.IOMode;
 import com.chinaex123.elementum_valence.common.util.machine.IOType;
@@ -23,8 +24,13 @@ import org.jetbrains.annotations.Nullable;
 
 public class EnergyCellBlockEntity extends AbstractMachineBlockEntity {
 
-    public static final int CAPACITY = 50_0000;
-    public static final int TRANSFER_RATE = 1_0000;
+    public static int defaultCapacity() {
+        return EVServerConfig.ENERGY_CELL_CAPACITY.get();
+    }
+
+    public static int transferRate() {
+        return EVServerConfig.ENERGY_CELL_TRANSFER_RATE.get();
+    }
 
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT = 1;
@@ -40,7 +46,7 @@ public class EnergyCellBlockEntity extends AbstractMachineBlockEntity {
     };
 
     public EnergyCellBlockEntity(BlockPos pos, BlockState state) {
-        this(EVBlockEntities.ENERGY_CELL.get(), pos, state, CAPACITY);
+        this(EVBlockEntities.ENERGY_CELL.get(), pos, state, defaultCapacity());
     }
 
     protected EnergyCellBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int capacity) {
@@ -67,17 +73,23 @@ public class EnergyCellBlockEntity extends AbstractMachineBlockEntity {
             this.setEnergy(this.spec.energyCapacity());
             this.setChanged();
         }
-        this.transferFromItem();
-        this.transferToItem();
+        this.itemToCell();
+        this.cellToItem();
+        for (int i = 0; i < this.itemSlots.getContainerSize(); i++) {
+            ItemStack stack = this.itemSlots.getItem(i);
+            if (stack.getItem() instanceof com.chinaex123.elementum_valence.common.item.BatteryItem battery) {
+                battery.recharge(stack);
+            }
+        }
     }
 
-    private void transferFromItem() {
+    private void itemToCell() {
         ItemStack stack = this.itemSlots.getItem(INPUT_SLOT);
         if (stack.isEmpty() || this.energy >= this.spec.energyCapacity()) {
             return;
         }
         long room = this.spec.energyCapacity() - this.energy;
-        int want = (int) Math.min(room, TRANSFER_RATE);
+        int want = (int) Math.min(room, transferRate());
         int extracted = ItemEnergyHelper.extract(stack, want);
         if (extracted > 0) {
             this.energy += extracted;
@@ -85,12 +97,12 @@ public class EnergyCellBlockEntity extends AbstractMachineBlockEntity {
         }
     }
 
-    private void transferToItem() {
+    private void cellToItem() {
         ItemStack stack = this.itemSlots.getItem(OUTPUT_SLOT);
         if (stack.isEmpty() || this.energy <= 0) {
             return;
         }
-        int want = (int) Math.min(this.energy, TRANSFER_RATE);
+        int want = (int) Math.min(this.energy, transferRate());
         int inserted = ItemEnergyHelper.receive(stack, want);
         if (inserted > 0) {
             this.energy -= inserted;

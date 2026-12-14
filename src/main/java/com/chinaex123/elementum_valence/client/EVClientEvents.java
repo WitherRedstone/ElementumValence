@@ -1,17 +1,11 @@
 package com.chinaex123.elementum_valence.client;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.client.machine.CreativeFluidTankScreen;
-import com.chinaex123.elementum_valence.client.machine.FluidTankScreen;
-import com.chinaex123.elementum_valence.client.machine.GasTankScreen;
-import com.chinaex123.elementum_valence.client.machine.CreativeGasTankScreen;
-import com.chinaex123.elementum_valence.client.machine.MachineConfigScreen;
-import com.chinaex123.elementum_valence.client.machine.EnergyCellScreen;
-import com.chinaex123.elementum_valence.client.machine.CreativeEnergyCellScreen;
-import com.chinaex123.elementum_valence.client.model.TankItemModelRenderer;
-import com.chinaex123.elementum_valence.client.machine.MaterialAlloyForgeScreen;
+import com.chinaex123.elementum_valence.client.item.BatteryLevelProperty;
+import com.chinaex123.elementum_valence.client.machine.*;
 import com.chinaex123.elementum_valence.client.machine.tank.FluidTankRenderer;
 import com.chinaex123.elementum_valence.client.machine.tank.GasTankRenderer;
+import com.chinaex123.elementum_valence.client.model.TankItemModelRenderer;
 import com.chinaex123.elementum_valence.client.pipe.GasPipeParticles;
 import com.chinaex123.elementum_valence.common.compat.jei.EVRecipeCache;
 import com.chinaex123.elementum_valence.common.init.EVBlockEntities;
@@ -19,11 +13,7 @@ import com.chinaex123.elementum_valence.common.init.EVMenus;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.*;
 
 @EventBusSubscriber(modid = ElementumValence.MODID, value = Dist.CLIENT)
 public final class EVClientEvents {
@@ -38,6 +28,11 @@ public final class EVClientEvents {
         event.register(EVMenus.ENERGY_CELL.get(), EnergyCellScreen::new);
         event.register(EVMenus.CREATIVE_ENERGY_CELL.get(), CreativeEnergyCellScreen::new);
         event.register(EVMenus.MACHINE_CONFIG.get(), MachineConfigScreen::new);
+    }
+
+    @SubscribeEvent
+    public static void registerRangeProperties(RegisterRangeSelectItemModelPropertyEvent event) {
+        event.register(ElementumValence.id("battery_level"), BatteryLevelProperty.MAP_CODEC);
     }
 
     @SubscribeEvent
