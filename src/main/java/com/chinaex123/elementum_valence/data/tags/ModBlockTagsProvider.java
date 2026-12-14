@@ -1,16 +1,12 @@
 package com.chinaex123.elementum_valence.data.tags;
 
-import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.init.EVBlocks;
 import com.chinaex123.elementum_valence.init.EVCommonTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
@@ -72,7 +68,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(EVBlocks.SOLID_FUEL_GENERATOR.key())
                 .add(EVBlocks.DYE_GENERATOR.key())
                 .add(EVBlocks.STEAM_GENERATOR.key())
-                .add(EVBlocks.SOLAR_GENERATOR.key())
+                .add(EVBlocks.SOLAR_PANEL.key())
+                .add(EVBlocks.LARGE_SOLAR_PANEL.key())
                 .add(EVBlocks.STARLIGHT_GENERATOR.key())
                 .add(EVBlocks.WIND_GENERATOR.key())
                 .add(EVBlocks.GAS_GENERATOR.key())
@@ -158,7 +155,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(EVBlocks.SOLID_FUEL_GENERATOR.key())
                 .add(EVBlocks.DYE_GENERATOR.key())
                 .add(EVBlocks.STEAM_GENERATOR.key())
-                .add(EVBlocks.SOLAR_GENERATOR.key())
+                .add(EVBlocks.SOLAR_PANEL.key())
+                .add(EVBlocks.LARGE_SOLAR_PANEL.key())
                 .add(EVBlocks.STARLIGHT_GENERATOR.key())
                 .add(EVBlocks.WIND_GENERATOR.key())
                 .add(EVBlocks.GAS_GENERATOR.key())

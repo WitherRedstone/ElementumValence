@@ -2,13 +2,19 @@ package com.chinaex123.elementum_valence.event;
 
 import com.chinaex123.elementum_core.init.ECCapabilities;
 import com.chinaex123.elementum_valence.ElementumValence;
+import com.chinaex123.elementum_valence.api.energy.BlockItemEnergyHandler;
+import com.chinaex123.elementum_valence.api.energy.EnergyBlockItems;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
+import com.chinaex123.elementum_valence.blockentity.machine.EnergyCellBlockEntity;
 import com.chinaex123.elementum_valence.compat.jei.EVRecipeCache;
+import com.chinaex123.elementum_valence.compat.mek.MekEnergyCompat;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
+import com.chinaex123.elementum_valence.init.EVItems;
 import com.chinaex123.elementum_valence.util.machine.IOMode;
 import com.chinaex123.elementum_valence.util.machine.IOType;
 import net.minecraft.core.Direction;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -31,11 +37,24 @@ public final class EVForgeEvents {
         event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.CREATIVE_GAS_TANK.get(), AbstractMachineBlockEntity::gasHandler);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
+        event.registerItem(Capabilities.Energy.ITEM,
+                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.CAPACITY),
+                EVItems.ENERGY_CELL.get());
+        event.registerItem(Capabilities.Energy.ITEM,
+                (stack, access) -> new BlockItemEnergyHandler(stack, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), Integer.MAX_VALUE),
+                EVItems.CREATIVE_ENERGY_CELL.get());
+        EnergyBlockItems.register(EVItems.ENERGY_CELL.get(), EVBlockEntities.ENERGY_CELL.get(), EnergyCellBlockEntity.CAPACITY);
+        EnergyBlockItems.register(EVItems.CREATIVE_ENERGY_CELL.get(), EVBlockEntities.CREATIVE_ENERGY_CELL.get(), Integer.MAX_VALUE);
 
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.ENERGY_PIPE.get(), (pipe, side) -> pipe);
         event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.FLUID_PIPE.get(), (pipe, side) -> pipe);
         event.registerBlockEntity(Capabilities.Item.BLOCK, EVBlockEntities.ITEM_PIPE.get(), (pipe, side) -> pipe);
         event.registerBlockEntity(ECCapabilities.GAS, EVBlockEntities.GAS_PIPE.get(), (pipe, side) -> pipe);
+
+        // 第三方能量兼容（可选依赖，未安装时不加载对应类）
+        if (ModList.get().isLoaded("mekanism")) {
+            MekEnergyCompat.init(event);
+        }
     }
 
     private static EnergyHandler machineEnergyHandler(AbstractMachineBlockEntity machine, Direction side) {

@@ -96,6 +96,7 @@ dependencies {
     implementation "curse.maven:jei-238222:9885462"
     implementation "curse.maven:mezzconfig-1689768:9527945"
     implementation "curse.maven:jade-324717:9042207"
+    implementation fileTree(dir: 'run/mods', include: ['*.jar'])
 
     localRuntime "curse.maven:advanced-loot-info-1205426:9817742"
     localRuntime "curse.maven:advanced-core-info-1661923:9817735"

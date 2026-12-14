@@ -83,7 +83,9 @@ public interface EVItems {
     /** 蒸汽发电机 */
     DeferredItem<BlockItem> STEAM_GENERATOR = ITEMS.registerItem("steam_generator", props -> new BlockItem(EVBlocks.STEAM_GENERATOR.get(), props), Item.Properties::new);
     /** 太阳能发电机 */
-    DeferredItem<BlockItem> SOLAR_GENERATOR = ITEMS.registerItem("solar_generator", props -> new BlockItem(EVBlocks.SOLAR_GENERATOR.get(), props), Item.Properties::new);
+    DeferredItem<BlockItem> SOLAR_PANEL = ITEMS.registerItem("solar_panel", props -> new BlockItem(EVBlocks.SOLAR_PANEL.get(), props), Item.Properties::new);
+    /** 大型太阳能发电机 */
+    DeferredItem<BlockItem> LARGE_SOLAR_PANEL = ITEMS.registerItem("large_solar_panel", props -> new BlockItem(EVBlocks.LARGE_SOLAR_PANEL.get(), props), Item.Properties::new);
     /** 星辉发电机 */
     DeferredItem<BlockItem> STARLIGHT_GENERATOR = ITEMS.registerItem("starlight_generator", props -> new BlockItem(EVBlocks.STARLIGHT_GENERATOR.get(), props), Item.Properties::new);
     /** 风力发电机 */

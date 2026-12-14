@@ -36,7 +36,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import com.chinaex123.elementum_valence.api.energy.ItemEnergyHelper;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -603,29 +603,19 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         if (stack.isEmpty()) {
             return;
         }
-        EnergyHandler handler = ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM);
-        if (handler == null) {
-            return;
-        }
         if (this.energy < this.spec.energyCapacity()) {
             long room = this.spec.energyCapacity() - this.energy;
-            try (Transaction transaction = Transaction.openRoot()) {
-                int extracted = handler.extract((int) Math.min(room, Integer.MAX_VALUE), transaction);
-                if (extracted > 0) {
-                    this.energy += extracted;
-                    transaction.commit();
-                    this.setChanged();
-                }
+            int extracted = ItemEnergyHelper.extract(stack, (int) Math.min(room, Integer.MAX_VALUE));
+            if (extracted > 0) {
+                this.energy += extracted;
+                this.setChanged();
             }
         }
         if (this.spec.hasEnergySlotOutput() && this.energy > 0) {
-            try (Transaction transaction = Transaction.openRoot()) {
-                int inserted = handler.insert((int) Math.min(this.energy, Integer.MAX_VALUE), transaction);
-                if (inserted > 0) {
-                    this.energy -= inserted;
-                    transaction.commit();
-                    this.setChanged();
-                }
+            int inserted = ItemEnergyHelper.receive(stack, (int) Math.min(this.energy, Integer.MAX_VALUE));
+            if (inserted > 0) {
+                this.energy -= inserted;
+                this.setChanged();
             }
         }
     }

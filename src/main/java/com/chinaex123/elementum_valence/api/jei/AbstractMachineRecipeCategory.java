@@ -23,6 +23,7 @@ import java.util.List;
 
 /**
  * 机器 JEI 配方类别基类。
+ * <p>
  * 统一处理：背景/图标/尺寸、槽位、能量条与提示、流体条与提示、处理时间文本。
  * 子类只需提供贴图、标题、图标、槽位坐标与配方适配。
  */
@@ -75,22 +76,18 @@ public abstract class AbstractMachineRecipeCategory<T> implements IRecipeCategor
         return this.icon;
     }
 
-    /** 绘制背景。 */
     protected void drawBackground(GuiGraphicsExtractor graphics) {
         this.background.draw(graphics, 0, 0);
     }
 
-    /** 添加输入槽。 */
     protected void addInputSlot(IRecipeLayoutBuilder builder, int x, int y, Ingredient ingredient) {
         builder.addSlot(RecipeIngredientRole.INPUT, x, y).add(ingredient);
     }
 
-    /** 添加输出槽。 */
     protected void addOutputSlot(IRecipeLayoutBuilder builder, int x, int y, ItemStack stack) {
         builder.addSlot(RecipeIngredientRole.OUTPUT, x, y).add(stack);
     }
 
-    /** 默认位置绘制能量条（从下往上填充）。 */
     protected void drawEnergyBar(GuiGraphicsExtractor graphics, long energy, long capacity) {
         this.drawEnergyBar(graphics, ENERGY_X, ENERGY_Y, ENERGY_WIDTH, ENERGY_HEIGHT, energy, capacity);
     }
@@ -106,7 +103,6 @@ public abstract class AbstractMachineRecipeCategory<T> implements IRecipeCategor
         graphics.blit(RenderPipelines.GUI_TEXTURED, ENERGY_TEXTURE, x, destY, 0.0F, (float) srcY, width, filled, width, 58);
     }
 
-    /** 绘制流体条（从下往上填充）。 */
     protected void drawFluidBar(GuiGraphicsExtractor graphics, FluidStack fluid, int x, int y, int width, int height, int capacity) {
         if (fluid.isEmpty()) {
             return;
@@ -123,19 +119,16 @@ public abstract class AbstractMachineRecipeCategory<T> implements IRecipeCategor
         graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, top, width, filled, color);
     }
 
-    /** 绘制处理时间文本。 */
     protected void drawProcessingTime(GuiGraphicsExtractor graphics, Component timeText, int x, int y) {
         graphics.text(Minecraft.getInstance().font, timeText, x, y, 0xFF404040, false);
     }
 
-    /** 能量悬停提示控件（默认能量条位置）。 */
     protected void addEnergyWidget(IRecipeExtrasBuilder builder, long totalEnergy, int energyPerTick) {
         builder.addDrawableWidget(this.helpers.getGuiHelper().createBlankDrawable(ENERGY_WIDTH, ENERGY_HEIGHT))
                 .setPosition(ENERGY_X, ENERGY_Y)
                 .setTooltip(Component.translatable("jei.elementum_valence.energy.tooltip", totalEnergy, energyPerTick));
     }
 
-    /** 流体悬停提示控件。 */
     protected void addFluidWidget(IRecipeExtrasBuilder builder, FluidStack fluid, int x, int y, int width, int height, int capacity) {
         if (fluid.isEmpty()) {
             return;

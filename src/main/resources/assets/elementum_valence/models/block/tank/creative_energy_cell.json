@@ -4,8 +4,8 @@
 	"textures": {
 		"2": "elementum_valence:block/inverted_cube_creative",
 		"interior": "elementum_valence:block/tank/energy_cell",
-		"particle": "elementum_valence:block/tank/creative_redstone_block",
-		"redstone": "elementum_valence:block/tank/creative_redstone_block"
+		"redstone": "elementum_valence:block/tank/creative_redstone_block",
+		"particle": "block/redstone_block"
 	},
 	"elements": [
 		{

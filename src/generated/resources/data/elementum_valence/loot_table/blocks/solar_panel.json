@@ -8,11 +8,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "elementum_valence:solar_generator"
+          "name": "elementum_valence:solar_panel"
         }
       ],
       "rolls": 1
     }
   ],
-  "random_sequence": "elementum_valence:blocks/solar_generator"
+  "random_sequence": "elementum_valence:blocks/solar_panel"
 }

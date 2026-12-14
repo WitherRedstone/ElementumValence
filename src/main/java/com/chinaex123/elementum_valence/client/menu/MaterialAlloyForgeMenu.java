@@ -14,9 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 
-/**
- * 物质合金炉菜单。
- */
 public class MaterialAlloyForgeMenu extends AbstractMachineMenu {
 
     private static final int INPUT_SLOT_COUNT = 6;

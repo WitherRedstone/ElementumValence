@@ -7,9 +7,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/**
- * 升级模块窗口：显示升级槽并允许拖动、关闭。
- */
 public class UpgradeConfigOverlay {
     private static final Identifier TEXTURE = ElementumValence.id("textures/gui/config/upgrade_gui.png");
     private static final Identifier CLOSE_NORMAL = ElementumValence.id("textures/gui/slot/close_button.png");

@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.client.menu;
 
+import com.chinaex123.elementum_valence.api.energy.ItemEnergyHelper;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineMenu;
 import com.chinaex123.elementum_valence.init.EVMenus;
@@ -68,10 +69,12 @@ public class EnergyCellMenu extends AbstractMachineMenu {
                 return ItemStack.EMPTY;
             }
         } else if (index < PLAYER_START + 27) {
-            if (!this.moveItemStackTo(stack, PLAYER_START + 27, this.slots.size(), false)) {
+            if (!this.moveToEnergySlots(stack)
+                    && !this.moveItemStackTo(stack, PLAYER_START + 27, this.slots.size(), false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (!this.moveItemStackTo(stack, PLAYER_START, PLAYER_START + 27, false)) {
+        } else if (!this.moveToEnergySlots(stack)
+                && !this.moveItemStackTo(stack, PLAYER_START, PLAYER_START + 27, false)) {
             return ItemStack.EMPTY;
         }
         if (stack.isEmpty()) {
@@ -84,5 +87,13 @@ public class EnergyCellMenu extends AbstractMachineMenu {
         }
         slot.onTake(player, stack);
         return copy;
+    }
+
+    private boolean moveToEnergySlots(ItemStack stack) {
+        if (!ItemEnergyHelper.isEnergyItem(stack)) {
+            return false;
+        }
+        return this.moveItemStackTo(stack, INPUT_SLOT, INPUT_SLOT + 1, false)
+                || this.moveItemStackTo(stack, OUTPUT_SLOT, OUTPUT_SLOT + 1, false);
     }
 }

@@ -2,8 +2,8 @@ package com.chinaex123.elementum_valence.blockentity.machine;
 
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.MachineSpec;
-import com.chinaex123.elementum_valence.config.EVServerConfig;
 import com.chinaex123.elementum_valence.client.menu.MaterialAlloyForgeMenu;
+import com.chinaex123.elementum_valence.config.EVServerConfig;
 import com.chinaex123.elementum_valence.crafting.recipe.MaterialAlloyForgeInput;
 import com.chinaex123.elementum_valence.crafting.recipe.MaterialAlloyForgeRecipe;
 import com.chinaex123.elementum_valence.init.EVBlockEntities;
@@ -24,9 +24,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-/**
- * 物质合金炉方块实体。
- */
 public class MaterialAlloyForgeBlockEntity extends AbstractMachineBlockEntity {
 
     public static final int MAX_ENERGY = 1_0000;
