@@ -96,12 +96,12 @@ public interface EVBlocks {
     /** 大型太阳能发电机 */
     DeferredBlock<Block> LARGE_SOLAR_PANEL = BLOCKS.registerBlock("large_solar_panel", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
-    /** 星辉发电机 */
-    DeferredBlock<Block> STARLIGHT_GENERATOR = BLOCKS.registerBlock("starlight_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
-    /** 风力发电机 */
-    DeferredBlock<Block> WIND_GENERATOR = BLOCKS.registerBlock("wind_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+//    /** 星辉发电机 */
+//    DeferredBlock<Block> STARLIGHT_GENERATOR = BLOCKS.registerBlock("starlight_generator", Block::new, () -> BlockBehaviour.Properties.of()
+//            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+//    /** 风力发电机 */
+//    DeferredBlock<Block> WIND_GENERATOR = BLOCKS.registerBlock("wind_generator", Block::new, () -> BlockBehaviour.Properties.of()
+//            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 燃气发电机 */
     DeferredBlock<Block> GAS_GENERATOR = BLOCKS.registerBlock("gas_generator", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());

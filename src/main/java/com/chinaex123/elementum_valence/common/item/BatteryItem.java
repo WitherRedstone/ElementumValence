@@ -5,6 +5,7 @@ import com.chinaex123.elementum_valence.common.init.EVDataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
@@ -68,6 +69,14 @@ public class BatteryItem extends EnergyBarItem {
         return this.creative;
     }
 
+    public ItemStack createFullStack() {
+        ItemStack stack = new ItemStack(this);
+        if (!this.creative) {
+            setStored(stack, getCapacity());
+        }
+        return stack;
+    }
+
     public long getStored(ItemStack stack) {
         if (this.creative) {
             return getCapacity();
@@ -90,10 +99,6 @@ public class BatteryItem extends EnergyBarItem {
         return getStored(stack) >= capacity;
     }
 
-    /**
-     * 电池在手中自动充能时能量组件每 tick 变化，默认会触发“换手/下移”动画。
-     * 这里忽略能量组件之外的差异，避免充能时模型抖动。
-     */
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         if (!slotChanged && ItemStack.matchesIgnoringComponents(oldStack, newStack,
@@ -105,6 +110,9 @@ public class BatteryItem extends EnergyBarItem {
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
+        if (entity instanceof Player player && player.hasInfiniteMaterials()) {
+            return;
+        }
         recharge(stack);
     }
 

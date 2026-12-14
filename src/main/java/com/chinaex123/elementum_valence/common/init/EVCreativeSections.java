@@ -36,7 +36,7 @@ public final class EVCreativeSections {
 
     private static final Tab MAIN_TAB = new Tab("elementum_valence", "itemGroup.elementum_valence",
             () -> new ItemStack(EVItems.BLACK_SOIL.get()), List.of(
-            // ==================== 方块 ====================
+            // ==================== 鏂瑰潡 ====================
             new Section("blocks", () -> new ItemStack(EVItems.BLACK_SOIL.get()), output -> {
                 output.accept(EVItems.PEAT_SOIL.get());
                 output.accept(EVItems.BLACK_SOIL.get());
@@ -53,7 +53,7 @@ public final class EVCreativeSections {
                 output.accept(EVItems.LOU_SOIL_FARMLAND.get());
                 output.accept(EVItems.FERTILIZED_FARMLAND.get());
             }),
-            // ==================== 机器 ====================
+            // ==================== 鏈哄櫒 ====================
             new Section("machines", () -> new ItemStack(EVItems.MATERIAL_ALLOY_FORGE.get()), output -> {
                 output.accept(EVItems.STEEL_CASING.get());
                 output.accept(EVItems.COMPOSITE_LEAD_GLASS.get());
@@ -74,8 +74,8 @@ public final class EVCreativeSections {
                 output.accept(EVItems.STEAM_GENERATOR.get());
                 output.accept(EVItems.SOLAR_PANEL.get());
                 output.accept(EVItems.LARGE_SOLAR_PANEL.get());
-                output.accept(EVItems.STARLIGHT_GENERATOR.get());
-                output.accept(EVItems.WIND_GENERATOR.get());
+//                output.accept(EVItems.STARLIGHT_GENERATOR.get());
+//                output.accept(EVItems.WIND_GENERATOR.get());
                 output.accept(EVItems.GAS_GENERATOR.get());
                 output.accept(EVItems.LIQUID_FUEL_GENERATOR.get());
                 output.accept(EVItems.THERMOELECTRIC_GENERATOR.get());
@@ -108,7 +108,7 @@ public final class EVCreativeSections {
                 output.accept(EVItems.GAS_TANK.get());
                 output.accept(EVItems.ENERGY_CELL.get());
                 output.accept(EVItems.OXYHYDROGEN_SYNTHESIZER.get());
-                // 多方块机器
+                // 多方块机器?
                 output.accept(EVItems.FLUID_FRACTIONATION_TOWER.get());
                 output.accept(EVItems.PETROLEUM_FRACTIONATION_TOWER.get());
                 output.accept(EVItems.RECTIFICATION_TOWER.get());
@@ -203,11 +203,11 @@ public final class EVCreativeSections {
                 output.accept(EVItems.MODULE_FORCE_LOAD.get());
                 // 电池
                 output.accept(EVItems.BATTERY_FRAME.get());
-                output.accept(EVItems.LITHIUM_ION_BATTERY.get());
-                output.accept(EVItems.TRITIUM_BATTERY.get());
-                output.accept(EVItems.RADIOISOTOPE_BATTERY.get());
-                output.accept(EVItems.FLUORIDE_ION_BATTERY.get());
-                output.accept(EVItems.QUANTUM_BATTERY.get());
+                output.accept(EVItems.LITHIUM_ION_BATTERY.get().createFullStack());
+                output.accept(EVItems.TRITIUM_BATTERY.get().createFullStack());
+                output.accept(EVItems.RADIOISOTOPE_BATTERY.get().createFullStack());
+                output.accept(EVItems.FLUORIDE_ION_BATTERY.get().createFullStack());
+                output.accept(EVItems.QUANTUM_BATTERY.get().createFullStack());
             }),
             // ==================== 创造 ====================
             new Section("creative", () -> new ItemStack(EVItems.CREATIVE_GAS_TANK.get()), EVCreativeSections::addCreativeContainers)

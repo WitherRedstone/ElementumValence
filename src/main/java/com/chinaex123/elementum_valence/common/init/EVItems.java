@@ -88,10 +88,10 @@ public interface EVItems {
     DeferredItem<BlockItem> SOLAR_PANEL = ITEMS.registerItem("solar_panel", props -> new BlockItem(EVBlocks.SOLAR_PANEL.get(), props), Item.Properties::new);
     /** 大型太阳能发电机 */
     DeferredItem<BlockItem> LARGE_SOLAR_PANEL = ITEMS.registerItem("large_solar_panel", props -> new BlockItem(EVBlocks.LARGE_SOLAR_PANEL.get(), props), Item.Properties::new);
-    /** 星辉发电机 */
-    DeferredItem<BlockItem> STARLIGHT_GENERATOR = ITEMS.registerItem("starlight_generator", props -> new BlockItem(EVBlocks.STARLIGHT_GENERATOR.get(), props), Item.Properties::new);
-    /** 风力发电机 */
-    DeferredItem<BlockItem> WIND_GENERATOR = ITEMS.registerItem("wind_generator", props -> new BlockItem(EVBlocks.WIND_GENERATOR.get(), props), Item.Properties::new);
+//    /** 星辉发电机 */
+//    DeferredItem<BlockItem> STARLIGHT_GENERATOR = ITEMS.registerItem("starlight_generator", props -> new BlockItem(EVBlocks.STARLIGHT_GENERATOR.get(), props), Item.Properties::new);
+//    /** 风力发电机 */
+//    DeferredItem<BlockItem> WIND_GENERATOR = ITEMS.registerItem("wind_generator", props -> new BlockItem(EVBlocks.WIND_GENERATOR.get(), props), Item.Properties::new);
     /** 燃气发电机 */
     DeferredItem<BlockItem> GAS_GENERATOR = ITEMS.registerItem("gas_generator", props -> new BlockItem(EVBlocks.GAS_GENERATOR.get(), props), Item.Properties::new);
     /** 燃油发电机 */
