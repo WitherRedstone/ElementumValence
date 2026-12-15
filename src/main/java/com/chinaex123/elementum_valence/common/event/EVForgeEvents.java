@@ -47,6 +47,8 @@ public final class EVForgeEvents {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.CREATIVE_ENERGY_CELL.get(), EVForgeEvents::machineEnergyHandler);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.SOLAR_PANEL.get(), EVForgeEvents::machineEnergyHandler);
         event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.LARGE_SOLAR_PANEL.get(), EVForgeEvents::machineEnergyHandler);
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, EVBlockEntities.HYDRO_GENERATOR.get(), EVForgeEvents::machineEnergyHandler);
+        event.registerBlockEntity(Capabilities.Fluid.BLOCK, EVBlockEntities.HYDRO_GENERATOR.get(), AbstractMachineBlockEntity::fluidHandler);
         event.registerItem(Capabilities.Energy.ITEM, (stack, access) ->
                 new BlockItemEnergyHandler(stack, EVBlockEntities.ENERGY_CELL.get(), () -> (long) EnergyCellBlockEntity.defaultCapacity()), EVItems.ENERGY_CELL.get());
         event.registerItem(Capabilities.Energy.ITEM, (stack, access) ->

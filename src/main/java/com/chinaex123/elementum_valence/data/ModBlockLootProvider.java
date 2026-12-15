@@ -48,6 +48,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(EVBlocks.LOU_SOIL_FARMLAND.get(), createSingleItemTable(EVBlocks.LOU_SOIL.get()));
         add(EVBlocks.FERTILIZED_FARMLAND.get(), createSingleItemTable(Blocks.DIRT));
         add(EVBlocks.PEAT_SOIL.get(), createSingleItemTable(EVItems.WER_PEAT.get(), ContextIntProviders.between(1, 3)));
+        add(EVBlocks.LARGE_SOLAR_PANEL_EXTENSION.get(), LootTable.lootTable());
 
         for (Block block : allBlocks()) {
             if (SPECIAL_DROPS.contains(block)) {

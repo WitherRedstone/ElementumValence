@@ -1,6 +1,7 @@
 package com.chinaex123.elementum_valence.data;
 
 import com.chinaex123.elementum_valence.ElementumValence;
+import com.chinaex123.elementum_valence.data.recipes.HydroGeneratorRecipes;
 import com.chinaex123.elementum_valence.data.recipes.MaterialAlloyForgeRecipes;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -16,5 +17,6 @@ public class ModRecipesProvider extends RecipeProvider {
     @Override
     protected void buildRecipes() {
         MaterialAlloyForgeRecipes.materialAlloyForgeRecipes(this.output);
+        HydroGeneratorRecipes.hydroGeneratorRecipes(this.output);
     }
 }

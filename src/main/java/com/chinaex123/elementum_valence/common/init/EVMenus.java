@@ -1,16 +1,7 @@
 package com.chinaex123.elementum_valence.common.init;
 
 import com.chinaex123.elementum_valence.ElementumValence;
-import com.chinaex123.elementum_valence.client.menu.CreativeFluidTankMenu;
-import com.chinaex123.elementum_valence.client.menu.FluidTankMenu;
-import com.chinaex123.elementum_valence.client.menu.GasTankMenu;
-import com.chinaex123.elementum_valence.client.menu.CreativeGasTankMenu;
-import com.chinaex123.elementum_valence.client.menu.EnergyCellMenu;
-import com.chinaex123.elementum_valence.client.menu.CreativeEnergyCellMenu;
-import com.chinaex123.elementum_valence.client.menu.LargeSolarPanelMenu;
-import com.chinaex123.elementum_valence.client.menu.SolarPanelMenu;
-import com.chinaex123.elementum_valence.client.menu.MachineConfigMenu;
-import com.chinaex123.elementum_valence.client.menu.MaterialAlloyForgeMenu;
+import com.chinaex123.elementum_valence.client.menu.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -60,6 +51,9 @@ public interface EVMenus {
     /** 大型太阳能电池板界面 */
     DeferredHolder<MenuType<?>, MenuType<LargeSolarPanelMenu>> LARGE_SOLAR_PANEL = MENUS.register("large_solar_panel",
             () -> new MenuType<>(LargeSolarPanelMenu::new, FeatureFlags.VANILLA_SET));
+    /** 水力发电机界面 */
+    DeferredHolder<MenuType<?>, MenuType<HydroGeneratorMenu>> HYDRO_GENERATOR = MENUS.register("hydro_generator",
+            () -> new MenuType<>(HydroGeneratorMenu::new, FeatureFlags.VANILLA_SET));
 
     static void register(IEventBus eventBus) {
         MENUS.register(eventBus);

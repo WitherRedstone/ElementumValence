@@ -2,15 +2,7 @@ package com.chinaex123.elementum_valence.common.init;
 
 import com.chinaex123.elementum_valence.ElementumValence;
 import com.chinaex123.elementum_valence.common.blockentity.SoilFarmlandBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.CreativeFluidTankBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.FluidTankBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.GasTankBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.CreativeGasTankBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.EnergyCellBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.CreativeEnergyCellBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.LargeSolarPanelBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.SolarPanelBlockEntity;
-import com.chinaex123.elementum_valence.common.blockentity.machine.MaterialAlloyForgeBlockEntity;
+import com.chinaex123.elementum_valence.common.blockentity.machine.*;
 import com.chinaex123.elementum_valence.common.blockentity.pipe.EnergyPipeBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.pipe.FluidPipeBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.pipe.GasPipeBlockEntity;
@@ -64,6 +56,9 @@ public interface EVBlockEntities {
     /** 大型太阳能电池板方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<LargeSolarPanelBlockEntity>> LARGE_SOLAR_PANEL = BLOCK_ENTITY_TYPES.register("large_solar_panel",
             () -> new BlockEntityType<>(LargeSolarPanelBlockEntity::new, EVBlocks.LARGE_SOLAR_PANEL.get()));
+    /** 水力发电机方块实体 */
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<HydroGeneratorBlockEntity>> HYDRO_GENERATOR = BLOCK_ENTITY_TYPES.register("hydro_generator",
+            () -> new BlockEntityType<>(HydroGeneratorBlockEntity::new, EVBlocks.HYDRO_GENERATOR.get()));
 
     /** 能量管道方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyPipeBlockEntity>> ENERGY_PIPE = BLOCK_ENTITY_TYPES.register("energy_pipe",

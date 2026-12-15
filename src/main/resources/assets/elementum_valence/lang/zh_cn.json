@@ -358,5 +358,7 @@
   "config.jade.plugin_elementum_valence.fluid_tank": "储液罐",
   "tooltip.elementum_valence.fluid_stored": "流体",
   "tooltip.elementum_valence.gas_stored": "气体",
-  "tooltip.elementum_valence.battery_recharge": "自恢复"
+  "tooltip.elementum_valence.battery_recharge": "自恢复",
+  "jei.elementum_valence.hydro_generator.fluid_tooltip": "每 tick 消耗 %s mB 水",
+  "jei.elementum_valence.hydro_generator.energy_tooltip": "每 tick 产生 %s FE"
 }

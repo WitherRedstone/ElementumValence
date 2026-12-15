@@ -1,0 +1,6 @@
+{
+  "type": "elementum_valence:hydro_generator",
+  "energy_per_tick": 1,
+  "fluid": "minecraft:water",
+  "fluid_per_tick": 10
+}

@@ -83,12 +83,6 @@ public class ModModelProvider extends ModelProvider {
         moduleItem(itemModels, EVItems.MODULE_FORCE_LOAD.get(), ModelTemplates.FLAT_ITEM);
         // ==================== 电池 ====================
         batteryItem(itemModels, EVItems.BATTERY_FRAME.get(), ModelTemplates.FLAT_ITEM);
-//        batteryItem(itemModels, EVItems.LITHIUM_ION_BATTERY.get(), ModelTemplates.FLAT_ITEM);
-//        batteryItem(itemModels, EVItems.TRITIUM_BATTERY.get(), ModelTemplates.FLAT_ITEM);
-//        batteryItem(itemModels, EVItems.RADIOISOTOPE_BATTERY.get(), ModelTemplates.FLAT_ITEM);
-//        batteryItem(itemModels, EVItems.FLUORIDE_ION_BATTERY.get(), ModelTemplates.FLAT_ITEM);
-//        batteryItem(itemModels, EVItems.QUANTUM_BATTERY.get(), ModelTemplates.FLAT_ITEM);
-//        batteryItem(itemModels, EVItems.CREATIVE_BATTERY.get(), ModelTemplates.FLAT_ITEM);
 
     }
 
@@ -146,6 +140,8 @@ public class ModModelProvider extends ModelProvider {
             EVBlocks.CREATIVE_ENERGY_CELL.get(),
             EVBlocks.SOLAR_PANEL.get(),
             EVBlocks.LARGE_SOLAR_PANEL.get(),
+            EVBlocks.LARGE_SOLAR_PANEL_EXTENSION.get(),
+            EVBlocks.HYDRO_GENERATOR.get(),
             EVBlocks.STEEL_ENERGY_PIPE.get(),
             EVBlocks.STAINLESS_STEEL_ENERGY_PIPE.get(),
             EVBlocks.TITANIUM_GRADE_ENERGY_PIPE.get(),

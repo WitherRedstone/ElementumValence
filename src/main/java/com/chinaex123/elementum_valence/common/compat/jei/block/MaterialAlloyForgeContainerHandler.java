@@ -1,6 +1,7 @@
 package com.chinaex123.elementum_valence.common.compat.jei.block;
 
 import com.chinaex123.elementum_valence.client.machine.MaterialAlloyForgeScreen;
+import com.chinaex123.elementum_valence.common.compat.jei.EVJeiClickables;
 import com.chinaex123.elementum_valence.common.compat.jei.EVJeiRecipeTypes;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
@@ -19,7 +20,7 @@ public class MaterialAlloyForgeContainerHandler implements IGuiContainerHandler<
         if (screen.isConfigOpen() || screen.isUpgradeOpen()) {
             return List.of();
         }
-        return List.of(IGuiClickableArea.createBasic(PROGRESS_X, PROGRESS_Y, PROGRESS_WIDTH, PROGRESS_HEIGHT,
-                EVJeiRecipeTypes.MATERIAL_ALLOY_FORGE));
+        return EVJeiClickables.soundArea(PROGRESS_X, PROGRESS_Y, PROGRESS_WIDTH, PROGRESS_HEIGHT,
+                EVJeiRecipeTypes.MATERIAL_ALLOY_FORGE);
     }
 }

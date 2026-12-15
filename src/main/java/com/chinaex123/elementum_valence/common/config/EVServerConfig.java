@@ -24,6 +24,9 @@ public class EVServerConfig {
     public static final ModConfigSpec.IntValue LARGE_SOLAR_PANEL_MAX_GENERATION;
     public static final ModConfigSpec.IntValue LARGE_SOLAR_PANEL_MIN_GENERATION;
     public static final ModConfigSpec.IntValue LARGE_SOLAR_PANEL_CHARGE_RATE;
+    public static final ModConfigSpec.IntValue HYDRO_GENERATOR_CAPACITY;
+    public static final ModConfigSpec.IntValue HYDRO_GENERATOR_FLUID_CAPACITY;
+    public static final ModConfigSpec.IntValue HYDRO_GENERATOR_CHARGE_RATE;
 
     // ===== 管道 =====
     private static final String[] PIPE_MATERIALS = {"steel", "stainless_steel", "titanium_grade", "neodymium"};
@@ -88,7 +91,7 @@ public class EVServerConfig {
         SOLAR_PANEL_MAX_GENERATION = builder
                 .comment("正午最大发电量（FE/t）")
                 .comment("Max FE generated per tick at noon")
-                .defineInRange("max_generation", 360, 0, Integer.MAX_VALUE);
+                .defineInRange("max_generation", 480, 0, Integer.MAX_VALUE);
         SOLAR_PANEL_MIN_GENERATION = builder
                 .comment("最小发电量（FE/t）")
                 .comment("Min FE generated per tick")
@@ -103,7 +106,7 @@ public class EVServerConfig {
         LARGE_SOLAR_PANEL_CAPACITY = builder
                 .comment("内部 FE 上限")
                 .comment("Internal FE capacity")
-                .defineInRange("energy_capacity", 120_0000, 0, Integer.MAX_VALUE);
+                .defineInRange("energy_capacity", 128_0000, 0, Integer.MAX_VALUE);
         LARGE_SOLAR_PANEL_MAX_GENERATION = builder
                 .comment("正午最大发电量（FE/t）")
                 .comment("Max FE generated per tick at noon")
@@ -113,6 +116,21 @@ public class EVServerConfig {
                 .comment("Min FE generated per tick")
                 .defineInRange("min_generation", 1280, 0, Integer.MAX_VALUE);
         LARGE_SOLAR_PANEL_CHARGE_RATE = builder
+                .comment("每 tick 给物品充电的 FE 上限")
+                .comment("Max FE per tick charged into the slot item")
+                .defineInRange("charge_rate", 1_0000, 0, Integer.MAX_VALUE);
+        builder.pop();
+
+        builder.comment("水力发电机").push("Hydro Generator");
+        HYDRO_GENERATOR_CAPACITY = builder
+                .comment("内部 FE 上限")
+                .comment("Internal FE capacity")
+                .defineInRange("energy_capacity", 2_4000, 0, Integer.MAX_VALUE);
+        HYDRO_GENERATOR_FLUID_CAPACITY = builder
+                .comment("内部流体罐容量")
+                .comment("Internal fluid tank capacity")
+                .defineInRange("fluid_capacity", 4000, 0, Integer.MAX_VALUE);
+        HYDRO_GENERATOR_CHARGE_RATE = builder
                 .comment("每 tick 给物品充电的 FE 上限")
                 .comment("Max FE per tick charged into the slot item")
                 .defineInRange("charge_rate", 1_0000, 0, Integer.MAX_VALUE);

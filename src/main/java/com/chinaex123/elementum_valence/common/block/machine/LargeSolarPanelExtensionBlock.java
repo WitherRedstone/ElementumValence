@@ -1,5 +1,6 @@
 package com.chinaex123.elementum_valence.common.block.machine;
 
+import com.chinaex123.elementum_valence.common.init.EVBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -68,18 +69,35 @@ public class LargeSolarPanelExtensionBlock extends Block {
     }
 
     @Override
-    public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state,
-                              @Nullable BlockEntity blockEntity, ItemStack tool) {
-        BlockPos centerPos = findCenter(level, pos);
-        if (centerPos != null) {
-            BlockState centerState = level.getBlockState(centerPos);
-            if (centerState.getBlock() instanceof LargeSolarPanelBlock) {
-                BlockEntity centerBe = level.getBlockEntity(centerPos);
-                centerState.getBlock().playerDestroy(level, player, centerPos, centerState, centerBe, tool);
-                level.removeBlock(centerPos, false);
-                return;
-            }
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        BlockState result = super.playerWillDestroy(level, pos, state, player);
+        if (level.isClientSide()) {
+            return result;
         }
+        BlockPos centerPos = findCenter(level, pos);
+        if (centerPos == null) {
+            return result;
+        }
+        BlockState centerState = level.getBlockState(centerPos);
+        if (!(centerState.getBlock() instanceof LargeSolarPanelBlock)) {
+            return result;
+        }
+        if (!player.preventsBlockDrops() && centerState.canHarvestBlock(level, centerPos, player)
+                && level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
+            BlockEntity centerBe = level.getBlockEntity(centerPos);
+            centerState.getBlock().playerDestroy(serverLevel, serverPlayer, centerPos, centerState, centerBe, player.getMainHandItem().copy());
+        }
+        Direction facing = centerState.getValue(LargeSolarPanelBlock.FACING);
+        BlockPos sideA = centerPos.relative(facing.getClockWise());
+        BlockPos sideB = centerPos.relative(facing.getCounterClockWise());
+        level.removeBlock(centerPos, false);
+        if (level.getBlockState(sideA).is(EVBlocks.LARGE_SOLAR_PANEL_EXTENSION.get())) {
+            level.removeBlock(sideA, false);
+        }
+        if (level.getBlockState(sideB).is(EVBlocks.LARGE_SOLAR_PANEL_EXTENSION.get())) {
+            level.removeBlock(sideB, false);
+        }
+        return result;
     }
 
     @Override

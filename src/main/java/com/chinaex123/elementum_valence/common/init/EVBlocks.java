@@ -5,21 +5,12 @@ import com.chinaex123.elementum_valence.common.block.FertilizedFarmlandBlock;
 import com.chinaex123.elementum_valence.common.block.LouSoilFarmlandBlock;
 import com.chinaex123.elementum_valence.common.block.VariantFarmlandBlock;
 import com.chinaex123.elementum_valence.common.block.VariantSoilBlock;
-import com.chinaex123.elementum_valence.common.block.machine.CreativeFluidTankBlock;
-import com.chinaex123.elementum_valence.common.block.machine.FluidTankBlock;
-import com.chinaex123.elementum_valence.common.block.machine.GasTankBlock;
-import com.chinaex123.elementum_valence.common.block.machine.CreativeGasTankBlock;
-import com.chinaex123.elementum_valence.common.block.machine.EnergyCellBlock;
-import com.chinaex123.elementum_valence.common.block.machine.LargeSolarPanelBlock;
-import com.chinaex123.elementum_valence.common.block.machine.LargeSolarPanelExtensionBlock;
-import com.chinaex123.elementum_valence.common.block.machine.SolarPanelBlock;
-import com.chinaex123.elementum_valence.common.block.machine.CreativeEnergyCellBlock;
-import com.chinaex123.elementum_valence.common.block.machine.MaterialAlloyForgeBlock;
-import com.chinaex123.elementum_valence.common.config.EVServerConfig;
+import com.chinaex123.elementum_valence.common.block.machine.*;
 import com.chinaex123.elementum_valence.common.block.pipe.EnergyPipeBlock;
 import com.chinaex123.elementum_valence.common.block.pipe.FluidPipeBlock;
 import com.chinaex123.elementum_valence.common.block.pipe.GasPipeBlock;
 import com.chinaex123.elementum_valence.common.block.pipe.ItemPipeBlock;
+import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -82,11 +73,11 @@ public interface EVBlocks {
 
     // ==================== 发电机 ====================
     /** 水力发电机 */
-    DeferredBlock<Block> HYDRO_GENERATOR = BLOCKS.registerBlock("hydro_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+    DeferredBlock<Block> HYDRO_GENERATOR = BLOCKS.registerBlock("hydro_generator", HydroGeneratorBlock::new, () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 火力发电机 */
     DeferredBlock<Block> SOLID_FUEL_GENERATOR = BLOCKS.registerBlock("solid_fuel_generator", Block::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops());
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 染料发电机 */
     DeferredBlock<Block> DYE_GENERATOR = BLOCKS.registerBlock("dye_generator", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
@@ -98,10 +89,10 @@ public interface EVBlocks {
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 大型太阳能发电机 */
     DeferredBlock<Block> LARGE_SOLAR_PANEL = BLOCKS.registerBlock("large_solar_panel", LargeSolarPanelBlock::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
-    /** 大型太阳能电池板两侧占位碰撞方块（无物品、无模型） */
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+    /** 大型太阳能电池板两侧占位碰撞方块 */
     DeferredBlock<Block> LARGE_SOLAR_PANEL_EXTENSION = BLOCKS.registerBlock("large_solar_panel_extension", LargeSolarPanelExtensionBlock::new, () -> BlockBehaviour.Properties.of()
-            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL));
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).noOcclusion());
 //    /** 星辉发电机 */
 //    DeferredBlock<Block> STARLIGHT_GENERATOR = BLOCKS.registerBlock("starlight_generator", Block::new, () -> BlockBehaviour.Properties.of()
 //            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());

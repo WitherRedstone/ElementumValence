@@ -358,5 +358,7 @@
   "config.jade.plugin_elementum_valence.fluid_tank": "Fluid Tanks",
   "tooltip.elementum_valence.fluid_stored": "Fluid",
   "tooltip.elementum_valence.gas_stored": "Gas",
-  "tooltip.elementum_valence.battery_recharge": "Recharge"
+  "tooltip.elementum_valence.battery_recharge": "Recharge",
+  "jei.elementum_valence.hydro_generator.fluid_tooltip": "Consumes %s mB water per tick",
+  "jei.elementum_valence.hydro_generator.energy_tooltip": "Produces %s FE per tick"
 }

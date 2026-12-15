@@ -5,9 +5,6 @@ import com.chinaex123.elementum_valence.client.item.BatteryLevelProperty;
 import com.chinaex123.elementum_valence.client.machine.*;
 import com.chinaex123.elementum_valence.client.machine.tank.FluidTankRenderer;
 import com.chinaex123.elementum_valence.client.machine.tank.GasTankRenderer;
-import com.chinaex123.elementum_valence.client.menu.SolarPanelMenu;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Inventory;
 import com.chinaex123.elementum_valence.client.model.TankItemModelRenderer;
 import com.chinaex123.elementum_valence.client.pipe.GasPipeParticles;
 import com.chinaex123.elementum_valence.common.compat.jei.EVRecipeCache;
@@ -30,8 +27,9 @@ public final class EVClientEvents {
         event.register(EVMenus.CREATIVE_GAS_TANK.get(), CreativeGasTankScreen::new);
         event.register(EVMenus.ENERGY_CELL.get(), EnergyCellScreen::new);
         event.register(EVMenus.CREATIVE_ENERGY_CELL.get(), CreativeEnergyCellScreen::new);
-        event.register(EVMenus.SOLAR_PANEL.get(), (SolarPanelMenu menu, Inventory inv, Component title) -> new SolarPanelScreen<>(menu, inv, title));
+        event.register(EVMenus.SOLAR_PANEL.get(), SolarPanelScreen::new);
         event.register(EVMenus.LARGE_SOLAR_PANEL.get(), LargeSolarPanelScreen::new);
+        event.register(EVMenus.HYDRO_GENERATOR.get(), HydroGeneratorScreen::new);
         event.register(EVMenus.MACHINE_CONFIG.get(), MachineConfigScreen::new);
     }
 
