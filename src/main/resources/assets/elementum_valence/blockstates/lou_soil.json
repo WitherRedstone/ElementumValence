@@ -2,7 +2,7 @@
   "variants": {
     "": [ 
       {
-        "model": "elementum_valence:block/lou_soil"
+        "model": "elementum_valence:block/peat/lou_soil"
       }
     ]
   }

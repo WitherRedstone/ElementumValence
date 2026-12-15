@@ -49,7 +49,7 @@ public final class EVNetwork {
         if (!(context.player() instanceof ServerPlayer player)) {
             return;
         }
-        if (player.level().getBlockEntity(payload.pos()) instanceof MaterialAlloyForgeBlockEntity forge) {
+        if (player.level().getBlockEntity(payload.pos()) instanceof AbstractMachineBlockEntity machine) {
             IOType[] types = IOType.values();
             Direction[] directions = Direction.values();
             IOMode[] modes = IOMode.values();
@@ -58,8 +58,14 @@ public final class EVNetwork {
                 return;
             }
             int modeOrdinal = Math.clamp(modes.length - 1, 0, payload.mode());
-            forge.setIOMode(directions[payload.direction()], types[payload.ioType()], modes[modeOrdinal]);
-            if (player.containerMenu instanceof MachineConfigMenu configMenu) {
+            IOType type = types[payload.ioType()];
+            Direction direction = directions[payload.direction()];
+            if (machine.isIOModeLocked(direction, type)) {
+                return;
+            }
+            machine.setIOMode(direction, type, modes[modeOrdinal]);
+            if (player.containerMenu instanceof MachineConfigMenu configMenu
+                    && machine instanceof MaterialAlloyForgeBlockEntity forge) {
                 configMenu.refreshFrom(forge);
             }
         }

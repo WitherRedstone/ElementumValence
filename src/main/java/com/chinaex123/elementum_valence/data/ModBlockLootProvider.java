@@ -53,6 +53,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
             if (SPECIAL_DROPS.contains(block)) {
                 continue;
             }
+            if (block == EVBlocks.LARGE_SOLAR_PANEL_EXTENSION.get()) {
+                continue;
+            }
             if (block instanceof AbstractPipeBlock) {
                 dropSelf(block);
             } else if (block instanceof EntityBlock) {

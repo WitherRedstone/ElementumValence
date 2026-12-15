@@ -3,6 +3,7 @@ package com.chinaex123.elementum_valence.common.blockentity.machine;
 import com.chinaex123.elementum_valence.api.machine.AbstractMachineBlockEntity;
 import com.chinaex123.elementum_valence.api.machine.MachineSpec;
 import com.chinaex123.elementum_valence.client.menu.MaterialAlloyForgeMenu;
+import com.chinaex123.elementum_valence.common.block.machine.MaterialAlloyForgeBlock;
 import com.chinaex123.elementum_valence.common.config.EVServerConfig;
 import com.chinaex123.elementum_valence.common.crafting.recipe.MaterialAlloyForgeInput;
 import com.chinaex123.elementum_valence.common.crafting.recipe.MaterialAlloyForgeRecipe;
@@ -18,6 +19,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.jetbrains.annotations.Nullable;
@@ -122,6 +124,22 @@ public class MaterialAlloyForgeBlockEntity extends AbstractMachineBlockEntity {
             this.progress = 0;
         }
         this.setChanged();
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (this.level != null && !(this.level instanceof ServerLevel)) {
+            return;
+        }
+        if (this.level != null) {
+            BlockState state = this.getBlockState();
+            boolean active = this.progress > 0;
+            if (state.hasProperty(MaterialAlloyForgeBlock.ACTIVE) && state.getValue(MaterialAlloyForgeBlock.ACTIVE) != active) {
+                this.level.setBlock(this.worldPosition, state.setValue(MaterialAlloyForgeBlock.ACTIVE, active),
+                        Block.UPDATE_CLIENTS);
+            }
+        }
     }
 
     @Override

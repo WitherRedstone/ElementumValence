@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "elementum_valence:block/fertilized_farmland"
+    "model": "elementum_valence:block/peat/fertilized_farmland"
   }
 }

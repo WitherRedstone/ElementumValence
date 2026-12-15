@@ -33,6 +33,7 @@ public class MachineConfigOverlay {
     private static final Identifier MODE_BUTTON_INPUT_TEXTURE = ElementumValence.id("textures/gui/config/mode_button_input.png");
     private static final Identifier MODE_BUTTON_OUTPUT_TEXTURE = ElementumValence.id("textures/gui/config/mode_button_output.png");
     private static final Identifier MODE_BUTTON_BOTH_TEXTURE = ElementumValence.id("textures/gui/config/mode_button_double_sided.png");
+    private static final Identifier MODE_BUTTON_NO_CLICKING_TEXTURE = ElementumValence.id("textures/gui/config/mode_button_no_clicking.png");
     private static final Identifier CLOSE_NORMAL = ElementumValence.id("textures/gui/slot/close_button.png");
     private static final Identifier CLOSE_HOVERED = ElementumValence.id("textures/gui/slot/close_button_hovered.png");
     private static final Identifier POPUP_NORMAL = ElementumValence.id("textures/gui/slot/auto_eject.png");
@@ -199,7 +200,8 @@ public class MachineConfigOverlay {
             Direction direction = this.directionAt(menu, i);
             IOMode mode = menu.getMode(this.selectedType, direction);
             boolean hovered = this.inRect(mouseX, mouseY, x + bx + BUTTON_OFFSET_X, y + by + BUTTON_OFFSET_Y, BUTTON_SIZE, BUTTON_SIZE);
-            Identifier texture = switch (mode) {
+            boolean locked = menu.isModeLocked(this.selectedType, direction);
+            Identifier texture = locked && mode == IOMode.NONE ? MODE_BUTTON_NO_CLICKING_TEXTURE : switch (mode) {
                 case NONE -> MODE_BUTTON_TEXTURE;
                 case INPUT -> MODE_BUTTON_INPUT_TEXTURE;
                 case OUTPUT -> MODE_BUTTON_OUTPUT_TEXTURE;
@@ -313,6 +315,9 @@ public class MachineConfigOverlay {
             int by = DIRECTION_BUTTON[i][1];
             if (this.inRect(mx, my, x + bx + BUTTON_OFFSET_X, y + by + BUTTON_OFFSET_Y, BUTTON_SIZE, BUTTON_SIZE)) {
                 Direction direction = this.directionAt(menu, i);
+                if (menu.isModeLocked(this.selectedType, direction)) {
+                    return true;
+                }
                 if (button != InputConstants.MOUSE_BUTTON_LEFT && button != InputConstants.MOUSE_BUTTON_RIGHT) {
                     return true;
                 }

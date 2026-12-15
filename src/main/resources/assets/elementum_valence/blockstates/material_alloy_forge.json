@@ -1,1 +1,36 @@
-{"variants":{"facing=north":{"model":"elementum_valence:block/material_alloy_forge","y":0,"uvlock":true},"facing=east":{"model":"elementum_valence:block/material_alloy_forge","y":90,"uvlock":true},"facing=south":{"model":"elementum_valence:block/material_alloy_forge","y":180,"uvlock":true},"facing=west":{"model":"elementum_valence:block/material_alloy_forge","y":270,"uvlock":true}}}
+{
+  "variants": {
+    "facing=north,active=false": {
+      "model": "elementum_valence:block/machine/material_alloy_forge",
+      "y": 0
+    },
+    "facing=east,active=false": {
+      "model": "elementum_valence:block/machine/material_alloy_forge",
+      "y": 90
+    },
+    "facing=south,active=false": {
+      "model": "elementum_valence:block/machine/material_alloy_forge",
+      "y": 180
+    },
+    "facing=west,active=false": {
+      "model": "elementum_valence:block/machine/material_alloy_forge",
+      "y": 270
+    },
+    "facing=north,active=true": {
+      "model": "elementum_valence:block/machine/material_alloy_forge_active",
+      "y": 0
+    },
+    "facing=east,active=true": {
+      "model": "elementum_valence:block/machine/material_alloy_forge_active",
+      "y": 90
+    },
+    "facing=south,active=true": {
+      "model": "elementum_valence:block/machine/material_alloy_forge_active",
+      "y": 180
+    },
+    "facing=west,active=true": {
+      "model": "elementum_valence:block/machine/material_alloy_forge_active",
+      "y": 270
+    }
+  }
+}

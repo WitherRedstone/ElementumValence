@@ -77,7 +77,10 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     public static final int TYPE_MASK_INDEX = 40;
     public static final int REDSTONE_MODE_INDEX = 41;
     public static final int AUTO_PULL_INDEX = 42;
-    public static final int DATA_COUNT = 43;
+    public static final int LOCK_MASK_INDEX = 43;
+    public static final int GENERATION_INDEX = 44;
+    public static final int MAX_GENERATION_INDEX = 45;
+    public static final int DATA_COUNT = 46;
 
     protected final MachineSpec spec;
     protected final SimpleContainer inventory;
@@ -134,6 +137,9 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 case TYPE_MASK_INDEX -> AbstractMachineBlockEntity.this.getTypeMask();
                 case REDSTONE_MODE_INDEX -> AbstractMachineBlockEntity.this.redstoneMode.ordinal();
                 case AUTO_PULL_INDEX -> AbstractMachineBlockEntity.this.autoPull ? 1 : 0;
+                case LOCK_MASK_INDEX -> AbstractMachineBlockEntity.this.getLockMask();
+                case GENERATION_INDEX -> AbstractMachineBlockEntity.this.getGenerationRate();
+                case MAX_GENERATION_INDEX -> AbstractMachineBlockEntity.this.getMaxGenerationRate();
                 default -> 0;
             };
         }
@@ -250,7 +256,38 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
         return this.ioConfig.get(direction).get(type);
     }
 
+    public boolean isIOModeLocked(Direction direction, IOType type) {
+        return false;
+    }
+
+    public int getGenerationRate() {
+        return 0;
+    }
+
+    public int getMaxGenerationRate() {
+        return 0;
+    }
+
+    protected void forceIOMode(Direction direction, IOType type, IOMode mode) {
+        this.ioConfig.get(direction).put(type, mode);
+    }
+
+    private int getLockMask() {
+        int mask = 0;
+        for (IOType type : IOType.values()) {
+            for (Direction direction : Direction.values()) {
+                if (this.isIOModeLocked(direction, type)) {
+                    mask |= 1 << (type.ordinal() * 6 + direction.ordinal());
+                }
+            }
+        }
+        return mask;
+    }
+
     public void setIOMode(Direction direction, IOType type, IOMode mode) {
+        if (this.isIOModeLocked(direction, type)) {
+            return;
+        }
         this.ioConfig.get(direction).put(type, mode);
         this.setChanged();
     }
@@ -1244,6 +1281,9 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
                 .ifPresent(stack -> this.energySlot.setItem(0, stack));
         for (Direction direction : Direction.values()) {
             for (IOType type : IOType.values()) {
+                if (this.isIOModeLocked(direction, type)) {
+                    continue;
+                }
                 int ordinal = input.getIntOr("io_" + direction.ordinal() + "_" + type.ordinal(), 0);
                 IOMode[] modes = IOMode.values();
                 this.ioConfig.get(direction).put(type, modes[Math.clamp(modes.length - 1, 0, ordinal)]);

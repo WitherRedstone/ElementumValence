@@ -8,6 +8,8 @@ import com.chinaex123.elementum_valence.common.blockentity.machine.GasTankBlockE
 import com.chinaex123.elementum_valence.common.blockentity.machine.CreativeGasTankBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.machine.EnergyCellBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.machine.CreativeEnergyCellBlockEntity;
+import com.chinaex123.elementum_valence.common.blockentity.machine.LargeSolarPanelBlockEntity;
+import com.chinaex123.elementum_valence.common.blockentity.machine.SolarPanelBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.machine.MaterialAlloyForgeBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.pipe.EnergyPipeBlockEntity;
 import com.chinaex123.elementum_valence.common.blockentity.pipe.FluidPipeBlockEntity;
@@ -56,6 +58,12 @@ public interface EVBlockEntities {
     /** 创造储能舱方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeEnergyCellBlockEntity>> CREATIVE_ENERGY_CELL = BLOCK_ENTITY_TYPES.register("creative_energy_cell",
             () -> new BlockEntityType<>(CreativeEnergyCellBlockEntity::new, EVBlocks.CREATIVE_ENERGY_CELL.get()));
+    /** 太阳能电池板方块实体 */
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL = BLOCK_ENTITY_TYPES.register("solar_panel",
+            () -> new BlockEntityType<>(SolarPanelBlockEntity::new, EVBlocks.SOLAR_PANEL.get()));
+    /** 大型太阳能电池板方块实体 */
+    DeferredHolder<BlockEntityType<?>, BlockEntityType<LargeSolarPanelBlockEntity>> LARGE_SOLAR_PANEL = BLOCK_ENTITY_TYPES.register("large_solar_panel",
+            () -> new BlockEntityType<>(LargeSolarPanelBlockEntity::new, EVBlocks.LARGE_SOLAR_PANEL.get()));
 
     /** 能量管道方块实体 */
     DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyPipeBlockEntity>> ENERGY_PIPE = BLOCK_ENTITY_TYPES.register("energy_pipe",

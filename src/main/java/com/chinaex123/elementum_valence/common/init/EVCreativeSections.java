@@ -74,7 +74,6 @@ public final class EVCreativeSections {
                 output.accept(EVItems.STEAM_GENERATOR.get());
                 output.accept(EVItems.SOLAR_PANEL.get());
                 output.accept(EVItems.LARGE_SOLAR_PANEL.get());
-//                output.accept(EVItems.STARLIGHT_GENERATOR.get());
 //                output.accept(EVItems.WIND_GENERATOR.get());
                 output.accept(EVItems.GAS_GENERATOR.get());
                 output.accept(EVItems.LIQUID_FUEL_GENERATOR.get());

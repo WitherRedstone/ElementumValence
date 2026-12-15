@@ -2,7 +2,7 @@
   "variants": {
     "": [ 
       {
-        "model": "elementum_valence:block/shajiang_black_soil"
+        "model": "elementum_valence:block/peat/shajiang_black_soil"
       }
     ]
   }

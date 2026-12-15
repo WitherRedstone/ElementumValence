@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"elementum_valence:block/machine/large_solar_panel","y":0},"facing=east":{"model":"elementum_valence:block/machine/large_solar_panel","y":90},"facing=south":{"model":"elementum_valence:block/machine/large_solar_panel","y":180},"facing=west":{"model":"elementum_valence:block/machine/large_solar_panel","y":270}}}

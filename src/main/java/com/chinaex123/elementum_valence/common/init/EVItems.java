@@ -88,8 +88,6 @@ public interface EVItems {
     DeferredItem<BlockItem> SOLAR_PANEL = ITEMS.registerItem("solar_panel", props -> new BlockItem(EVBlocks.SOLAR_PANEL.get(), props), Item.Properties::new);
     /** 大型太阳能发电机 */
     DeferredItem<BlockItem> LARGE_SOLAR_PANEL = ITEMS.registerItem("large_solar_panel", props -> new BlockItem(EVBlocks.LARGE_SOLAR_PANEL.get(), props), Item.Properties::new);
-//    /** 星辉发电机 */
-//    DeferredItem<BlockItem> STARLIGHT_GENERATOR = ITEMS.registerItem("starlight_generator", props -> new BlockItem(EVBlocks.STARLIGHT_GENERATOR.get(), props), Item.Properties::new);
 //    /** 风力发电机 */
 //    DeferredItem<BlockItem> WIND_GENERATOR = ITEMS.registerItem("wind_generator", props -> new BlockItem(EVBlocks.WIND_GENERATOR.get(), props), Item.Properties::new);
     /** 燃气发电机 */
@@ -305,7 +303,7 @@ public interface EVItems {
 
     // ==================== 电池 ====================
     /** 电池框架 */
-    DeferredItem<Item> BATTERY_FRAME = ITEMS.registerItem("battery_frame", Item::new, Item.Properties::new);
+    DeferredItem<Item> BATTERY_FRAME = ITEMS.registerItem("battery_frame", Item::new, () -> new Item.Properties().stacksTo(16));
     /** 锂电池（可充电，最大 50000 FE） */
     DeferredItem<BatteryItem> LITHIUM_ION_BATTERY = ITEMS.registerItem("lithium_ion_battery", props -> new BatteryItem(props, "lithium_ion_battery", 50000L, 0L), Item.Properties::new);
     /** 氚电池（自充能，最大 500000 FE，每 tick 50 FE） */

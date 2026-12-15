@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "elementum_valence:block/humus_soil"
+    "model": "elementum_valence:block/peat/humus_soil"
   }
 }

@@ -2,7 +2,7 @@
   "variants": {
     "": [ 
       {
-        "model": "elementum_valence:block/irrigation_silted_soil"
+        "model": "elementum_valence:block/peat/irrigation_silted_soil"
       }
     ]
   }

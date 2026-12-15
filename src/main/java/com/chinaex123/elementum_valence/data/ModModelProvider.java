@@ -144,6 +144,8 @@ public class ModModelProvider extends ModelProvider {
             EVBlocks.CREATIVE_GAS_TANK.get(),
             EVBlocks.ENERGY_CELL.get(),
             EVBlocks.CREATIVE_ENERGY_CELL.get(),
+            EVBlocks.SOLAR_PANEL.get(),
+            EVBlocks.LARGE_SOLAR_PANEL.get(),
             EVBlocks.STEEL_ENERGY_PIPE.get(),
             EVBlocks.STAINLESS_STEEL_ENERGY_PIPE.get(),
             EVBlocks.TITANIUM_GRADE_ENERGY_PIPE.get(),

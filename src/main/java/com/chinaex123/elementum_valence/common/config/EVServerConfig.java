@@ -16,6 +16,14 @@ public class EVServerConfig {
     public static final ModConfigSpec.IntValue ENERGY_CELL_TRANSFER_RATE;
     public static final ModConfigSpec.IntValue FLUID_TANK_CAPACITY;
     public static final ModConfigSpec.IntValue GAS_TANK_CAPACITY;
+    public static final ModConfigSpec.IntValue SOLAR_PANEL_CAPACITY;
+    public static final ModConfigSpec.IntValue SOLAR_PANEL_MAX_GENERATION;
+    public static final ModConfigSpec.IntValue SOLAR_PANEL_MIN_GENERATION;
+    public static final ModConfigSpec.IntValue SOLAR_PANEL_CHARGE_RATE;
+    public static final ModConfigSpec.IntValue LARGE_SOLAR_PANEL_CAPACITY;
+    public static final ModConfigSpec.IntValue LARGE_SOLAR_PANEL_MAX_GENERATION;
+    public static final ModConfigSpec.IntValue LARGE_SOLAR_PANEL_MIN_GENERATION;
+    public static final ModConfigSpec.IntValue LARGE_SOLAR_PANEL_CHARGE_RATE;
 
     // ===== 管道 =====
     private static final String[] PIPE_MATERIALS = {"steel", "stainless_steel", "titanium_grade", "neodymium"};
@@ -40,7 +48,7 @@ public class EVServerConfig {
         ALLOY_FORGE_ENERGY_CAPACITY = builder
                 .comment("内部 FE 上限")
                 .comment("Internal FE capacity")
-                .defineInRange("energy_capacity", 1_0000, 0, Integer.MAX_VALUE);
+                .defineInRange("energy_capacity", 1_2000, 0, Integer.MAX_VALUE);
         ALLOY_FORGE_FLUID_CAPACITY = builder
                 .comment("内部流体罐容量")
                 .comment("Internal fluid tank capacity")
@@ -70,6 +78,44 @@ public class EVServerConfig {
                 .comment("气体容量")
                 .comment("Gas capacity")
                 .defineInRange("capacity", 6_4000, 0, Integer.MAX_VALUE);
+        builder.pop();
+
+        builder.comment("太阳能电池板").push("Solar Panel");
+        SOLAR_PANEL_CAPACITY = builder
+                .comment("内部 FE 上限")
+                .comment("Internal FE capacity")
+                .defineInRange("energy_capacity", 48_0000, 0, Integer.MAX_VALUE);
+        SOLAR_PANEL_MAX_GENERATION = builder
+                .comment("正午最大发电量（FE/t）")
+                .comment("Max FE generated per tick at noon")
+                .defineInRange("max_generation", 360, 0, Integer.MAX_VALUE);
+        SOLAR_PANEL_MIN_GENERATION = builder
+                .comment("最小发电量（FE/t）")
+                .comment("Min FE generated per tick")
+                .defineInRange("min_generation", 24, 0, Integer.MAX_VALUE);
+        SOLAR_PANEL_CHARGE_RATE = builder
+                .comment("每 tick 给物品充电的 FE 上限")
+                .comment("Max FE per tick charged into the slot item")
+                .defineInRange("charge_rate", 1_0000, 0, Integer.MAX_VALUE);
+        builder.pop();
+
+        builder.comment("大型太阳能电池板").push("Large Solar Panel");
+        LARGE_SOLAR_PANEL_CAPACITY = builder
+                .comment("内部 FE 上限")
+                .comment("Internal FE capacity")
+                .defineInRange("energy_capacity", 120_0000, 0, Integer.MAX_VALUE);
+        LARGE_SOLAR_PANEL_MAX_GENERATION = builder
+                .comment("正午最大发电量（FE/t）")
+                .comment("Max FE generated per tick at noon")
+                .defineInRange("max_generation", 6400, 0, Integer.MAX_VALUE);
+        LARGE_SOLAR_PANEL_MIN_GENERATION = builder
+                .comment("最小发电量（FE/t）")
+                .comment("Min FE generated per tick")
+                .defineInRange("min_generation", 1280, 0, Integer.MAX_VALUE);
+        LARGE_SOLAR_PANEL_CHARGE_RATE = builder
+                .comment("每 tick 给物品充电的 FE 上限")
+                .comment("Max FE per tick charged into the slot item")
+                .defineInRange("charge_rate", 1_0000, 0, Integer.MAX_VALUE);
         builder.pop();
 
         builder.pop();

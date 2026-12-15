@@ -138,6 +138,19 @@ public abstract class AbstractMachineMenu extends AbstractContainerMenu {
         return IOMode.values()[Math.floorMod(this.data.get(index), IOMode.values().length)];
     }
 
+    public int getGenerationRate() {
+        return this.data.get(AbstractMachineBlockEntity.GENERATION_INDEX);
+    }
+
+    public int getMaxGenerationRate() {
+        return this.data.get(AbstractMachineBlockEntity.MAX_GENERATION_INDEX);
+    }
+
+    public boolean isModeLocked(IOType type, Direction direction) {
+        int mask = this.data.get(AbstractMachineBlockEntity.LOCK_MASK_INDEX);
+        return (mask & (1 << (type.ordinal() * 6 + direction.ordinal()))) != 0;
+    }
+
     public List<IOType> getSupportedTypes() {
         int mask = this.data.get(AbstractMachineBlockEntity.TYPE_MASK_INDEX);
         List<IOType> types = new ArrayList<>(4);

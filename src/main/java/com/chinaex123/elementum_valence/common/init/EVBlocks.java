@@ -10,6 +10,9 @@ import com.chinaex123.elementum_valence.common.block.machine.FluidTankBlock;
 import com.chinaex123.elementum_valence.common.block.machine.GasTankBlock;
 import com.chinaex123.elementum_valence.common.block.machine.CreativeGasTankBlock;
 import com.chinaex123.elementum_valence.common.block.machine.EnergyCellBlock;
+import com.chinaex123.elementum_valence.common.block.machine.LargeSolarPanelBlock;
+import com.chinaex123.elementum_valence.common.block.machine.LargeSolarPanelExtensionBlock;
+import com.chinaex123.elementum_valence.common.block.machine.SolarPanelBlock;
 import com.chinaex123.elementum_valence.common.block.machine.CreativeEnergyCellBlock;
 import com.chinaex123.elementum_valence.common.block.machine.MaterialAlloyForgeBlock;
 import com.chinaex123.elementum_valence.common.config.EVServerConfig;
@@ -91,11 +94,14 @@ public interface EVBlocks {
     DeferredBlock<Block> STEAM_GENERATOR = BLOCKS.registerBlock("steam_generator", Block::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 太阳能发电机 */
-    DeferredBlock<Block> SOLAR_PANEL = BLOCKS.registerBlock("solar_panel", Block::new, () -> BlockBehaviour.Properties.of()
+    DeferredBlock<Block> SOLAR_PANEL = BLOCKS.registerBlock("solar_panel", SolarPanelBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
     /** 大型太阳能发电机 */
-    DeferredBlock<Block> LARGE_SOLAR_PANEL = BLOCKS.registerBlock("large_solar_panel", Block::new, () -> BlockBehaviour.Properties.of()
+    DeferredBlock<Block> LARGE_SOLAR_PANEL = BLOCKS.registerBlock("large_solar_panel", LargeSolarPanelBlock::new, () -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+    /** 大型太阳能电池板两侧占位碰撞方块（无物品、无模型） */
+    DeferredBlock<Block> LARGE_SOLAR_PANEL_EXTENSION = BLOCKS.registerBlock("large_solar_panel_extension", LargeSolarPanelExtensionBlock::new, () -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL));
 //    /** 星辉发电机 */
 //    DeferredBlock<Block> STARLIGHT_GENERATOR = BLOCKS.registerBlock("starlight_generator", Block::new, () -> BlockBehaviour.Properties.of()
 //            .mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops());

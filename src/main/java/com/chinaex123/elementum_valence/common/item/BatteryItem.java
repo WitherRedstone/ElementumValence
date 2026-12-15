@@ -22,7 +22,7 @@ public class BatteryItem extends EnergyBarItem {
     }
 
     private BatteryItem(Properties properties, String configId, long capacityFallback, long rechargeFallback, boolean creative) {
-        super(properties);
+        super(properties.stacksTo(1));
         this.configId = configId;
         this.capacityFallback = capacityFallback;
         this.rechargeFallback = rechargeFallback;
