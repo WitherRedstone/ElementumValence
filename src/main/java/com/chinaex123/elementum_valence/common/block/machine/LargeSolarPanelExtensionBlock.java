@@ -120,4 +120,19 @@ public class LargeSolarPanelExtensionBlock extends Block {
         }
         return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
     }
+
+    @Override
+    protected int getLightDampening(BlockState state) {
+        return 0;
+    }
+
+    @Override
+    protected boolean propagatesSkylightDown(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        return 1.0F;
+    }
 }
